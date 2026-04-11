@@ -1,5 +1,6 @@
 "use client"
-
+import Image from "next/image"
+import Link from "next/link"
 import { useState } from "react"
 
 export default function Navbar() {
@@ -11,11 +12,9 @@ export default function Navbar() {
 
         {/* 🔹 LEFT: Logo */}
         <div className="flex items-center">
-          <img
-            src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
-            alt="logo"
-            className="h-6 w-auto"   // 👈 ลดขนาดตรงนี้
-          />
+          <Link href="/">
+            <Image src="/logo.png" alt="logo" width={60} height={50}/>
+          </Link>
           <span className="ml-2 text-white font-bold text-lg">
             Mirai
           </span>
