@@ -11,7 +11,7 @@ export default function Navbar() {
       <nav className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
 
         {/* 🔹 LEFT: Logo */}
-        <div className="flex items-center">
+        <div className="flex items-center gap-3">
           <Link href="/">
             <Image src="/logo.png" alt="logo" width={60} height={50}/>
           </Link>
