@@ -7,21 +7,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="bg-gray-900">
-      <nav className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+    <header className="bg-gray-900 font-semibold text-xs tracking-wide">
+      <nav className="mx-auto max-w-7xl py-3 flex items-center justify-between">
 
         {/* 🔹 LEFT: Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center px-5">
           <Link href="/">
-            <Image src="/logo.png" alt="logo" width={60} height={50}/>
+            <Image src="/logo.png" alt="logo" width={30} height={23} className="invert"/>
           </Link>
-          <span className="ml-2 text-white font-bold text-lg">
-            Mirai
-          </span>
         </div>
 
         {/* 🔹 CENTER: Menu */}
-        <div className="hidden lg:flex gap-10 text-white">
+        <div className="hidden md:flex gap-7 text-white">
 
           {/* Dropdown */}
           <div className="relative">
@@ -33,7 +30,7 @@ export default function Navbar() {
             </button>
 
             {open && (
-              <div className="absolute bg-gray-800 p-4 rounded-xl mt-2 w-48">
+              <div className="absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
                 <a href="#" className="block py-1 hover:text-gray-300">Analytics</a>
                 <a href="#" className="block py-1 hover:text-gray-300">Engagement</a>
                 <a href="#" className="block py-1 hover:text-gray-300">Security</a>
@@ -47,7 +44,7 @@ export default function Navbar() {
         </div>
 
         {/* 🔹 RIGHT: Login */}
-        <div className="text-white">
+        <div className="text-white px-5">
           <a href="#" className="hover:text-gray-300">
             Log in →
           </a>
