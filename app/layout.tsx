@@ -1,9 +1,14 @@
 import Navbar from "@/components/Navbar"
+import { Geist } from "next/font/google"
+
 import "./globals.css"
+const geist = Geist({
+  subsets: ["latin"],
+})
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body className={geist.className}>
 
         <Navbar />
 
