@@ -7,8 +7,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="bg-gray-900 font-semibold text-xs tracking-wide">
-      <nav className="mx-auto max-w-7xl py-3 flex items-center justify-between">
+    <header className="bg-gray-900 font-bold text-[10px] tracking-tight">
+      <nav className="mx-auto max-w-7xl py-5 flex items-center justify-between">
 
         {/* 🔹 LEFT: Logo */}
         <div className="flex items-center px-5">
