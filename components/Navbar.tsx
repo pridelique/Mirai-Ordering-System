@@ -8,7 +8,7 @@ export default function Navbar() {
 
   return (
     <header className="bg-gray-900 font-bold text-[10px] tracking-tight">
-      <nav className="mx-auto max-w-7xl py-5 flex items-center justify-between">
+      <nav className="mx-auto max-w-7xl py-4 flex items-center justify-between">
 
         {/* 🔹 LEFT: Logo */}
         <div className="flex items-center px-5">
@@ -18,7 +18,9 @@ export default function Navbar() {
         </div>
 
         {/* 🔹 CENTER: Menu */}
-        <div className="hidden md:flex gap-7 text-white">
+        <div className="hidden md:flex gap-9 text-white">
+
+          <a href="#" className="hover:text-gray-300">About</a>
 
           {/* Dropdown */}
           <div className="relative">
@@ -31,16 +33,15 @@ export default function Navbar() {
 
             {open && (
               <div className="absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
-                <a href="#" className="block py-1 hover:text-gray-300">Analytics</a>
-                <a href="#" className="block py-1 hover:text-gray-300">Engagement</a>
-                <a href="#" className="block py-1 hover:text-gray-300">Security</a>
+                <a href="#" className="block py-1 hover:text-gray-300">เส้นด้าย</a>
+                <a href="#" className="block py-1 hover:text-gray-300">ผ้าทอ ผ้าถัก</a>
+                <a href="#" className="block py-1 hover:text-gray-300">ตัดเย็บเสื้อผ้า</a>
               </div>
             )}
           </div>
 
-          <a href="#" className="hover:text-gray-300">Features</a>
-          <a href="#" className="hover:text-gray-300">Marketplace</a>
-          <a href="#" className="hover:text-gray-300">Company</a>
+          <a href="#" className="hover:text-gray-300">Contact</a>
+          <a href="#" className="hover:text-gray-300">History</a>
         </div>
 
         {/* 🔹 RIGHT: Login */}
