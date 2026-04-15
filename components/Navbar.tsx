@@ -20,7 +20,7 @@ export default function Navbar() {
         {/* 🔹 CENTER: Menu */}
         <div className="hidden md:flex gap-9 text-white">
 
-          <a href="#" className="hover:text-gray-300">About</a>
+          <Link href="/" className="hover:text-gray-300">About</Link>
 
           {/* Dropdown */}
           <div className="relative">
@@ -33,7 +33,8 @@ export default function Navbar() {
 
             {open && (
               <div className="absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
-                <a href="#" className="block py-1 hover:text-gray-300">เส้นด้าย</a>
+                <a href="#" className="block py-1 hover:text-gray-300">Search</a>
+                <a href="#" className="mt-3 block py-1 hover:text-gray-300">เส้นด้าย</a>
                 <a href="#" className="block py-1 hover:text-gray-300">ผ้าทอ ผ้าถัก</a>
                 <a href="#" className="block py-1 hover:text-gray-300">ตัดเย็บเสื้อผ้า</a>
               </div>
