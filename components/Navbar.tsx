@@ -18,7 +18,7 @@ export default function Navbar() {
         </div>
 
         {/* 🔹 CENTER: Menu */}
-        <div className="hidden md:flex gap-9 text-white">
+        <div className="hidden sm:flex gap-9 text-white">
 
           <Link href="/" className="hover:text-gray-300">About</Link>
 
