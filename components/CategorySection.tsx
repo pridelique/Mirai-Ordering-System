@@ -18,7 +18,7 @@ export default function CategorySection({
 }) {
   return (
     <div id={id} className="scroll-mt-24">
-      <div className="max-w-4xl mx-auto px-5">
+      <div className="max-w-2xl mx-auto px-5">
 
         <h3 className="text-gray-400 mt-7 text-xs sm:text-sm text-left sm:text-center">
           {title}
