@@ -24,7 +24,7 @@ export default function CategorySection({
           {title}
         </p>
 
-        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center lg:gap-10">
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center lg:gap-10 mb-12">
           {items.map((item, i) => (
             <ProductCard key={i} product={item} />
           ))}
