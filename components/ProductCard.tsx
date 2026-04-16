@@ -7,22 +7,21 @@ type Product = {
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="bg-gray-800 p-4 rounded-xl text-white text-sm hover:scale-105 transition max-w-[260px] w-full">
-      
-      <img src={product.image} className="w-full h-36 object-cover rounded-md mb-3" />
+<div className="bg-gray-800 rounded-xl overflow-hidden text-white text-sm hover:scale-105 transition max-w-[260px] w-full">      
+    <img src={product.image} className="w-full h-36 object-cover" />
+      <div className="p-4">
+        <h3 className="text-xs font-semibold text-white">
+          {product.name}
+        </h3>
 
-      <h3 className="text-xs font-semibold text-white">
-        {product.name}
-      </h3>
+        <p className="mt-2 text-gray-400 tracking-tight text-[10px]">
+          {product.description}
+        </p>
 
-      <p className="mt-2 text-gray-400 tracking-tight text-[10px]">
-        {product.description}
-      </p>
-
-      <p className="mt-2 text-xs font-semibold text-indigo-400 text-right">
-        ฿{product.price}
-      </p>
-
+        <p className="mt-2 text-xs font-semibold text-indigo-400 text-right">
+          ฿{product.price}
+        </p>
+      </div>
     </div>
   )
 }

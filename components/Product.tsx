@@ -31,37 +31,37 @@ export default function Product() {
         {
           name: "Cotton Yarn",
           price: 120,
-          image: "/yarn1.jpg",
+          image: "/temp.png",
           description: "เส้นด้ายฝ้ายธรรมชาติ นุ่ม ระบายอากาศดี เหมาะสำหรับงานถักและทอ"
         },
         {
           name: "Polyester Yarn",
           price: 90,
-          image: "/yarn2.jpg",
+          image: "/temp.png",
           description: "ทนทาน ยืดหยุ่นสูง ดูแลรักษาง่าย เหมาะกับงานอุตสาหกรรม"
         },
         {
           name: "Recycled Yarn",
           price: 110,
-          image: "/yarn3.jpg",
+          image: "/temp.png",
           description: "ผลิตจากวัสดุรีไซเคิล เป็นมิตรต่อสิ่งแวดล้อม ลดการใช้ทรัพยากรใหม่"
         },
         {
           name: "Cotton Yarn",
           price: 120,
-          image: "/yarn1.jpg",
+          image: "/temp.png",
           description: "เส้นด้ายฝ้ายธรรมชาติ นุ่ม ระบายอากาศดี เหมาะสำหรับงานถักและทอ"
         },
         {
           name: "Polyester Yarn",
           price: 90,
-          image: "/yarn2.jpg",
+          image: "/temp.png",
           description: "ทนทาน ยืดหยุ่นสูง ดูแลรักษาง่าย เหมาะกับงานอุตสาหกรรม"
         },
         {
           name: "Recycled Yarn",
           price: 110,
-          image: "/yarn3.jpg",
+          image: "/temp.png",
           description: "ผลิตจากวัสดุรีไซเคิล เป็นมิตรต่อสิ่งแวดล้อม ลดการใช้ทรัพยากรใหม่"
         }
       ]}
@@ -74,31 +74,31 @@ export default function Product() {
         {
           name: "Cotton Fabric",
           price: 250,
-          image: "/fabric1.jpg",
+          image: "/temp.png",
           description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น"
         },
         {
           name: "Knitted Fabric",
           price: 220,
-          image: "/fabric2.jpg",
+          image: "/temp.png",
           description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง"
         },
         {
           name: "Eco Fabric",
           price: 300,
-          image: "/fabric3.jpg",
+          image: "/temp.png",
           description: "ผ้าผลิตจากเส้นใยรีไซเคิล เน้นความยั่งยืนและลดผลกระทบต่อสิ่งแวดล้อม"
         },
         {
           name: "Cotton Fabric",
           price: 250,
-          image: "/fabric1.jpg",
+          image: "/temp.png",
           description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น"
         },
         {
           name: "Knitted Fabric",
           price: 220,
-          image: "/fabric2.jpg",
+          image: "/temp.png",
           description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง"
         }
       ]}
@@ -111,37 +111,37 @@ export default function Product() {
         {
           name: "Basic T-Shirt",
           price: 350,
-          image: "/cloth11.png",
+          image: "/temp.png",
           description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส"
         },
         {
           name: "Eco Hoodie",
           price: 890,
-          image: "temp1.png",
+          image: "/temp.png",
           description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก"
         },
         {
           name: "Casual Shirt",
           price: 590,
-          image: "/cloth3.jpg",
+          image: "/temp.png",
           description: "เสื้อเชิ้ตลำลอง ดีไซน์ทันสมัย ใส่ได้ทั้งวันทำงานและวันพักผ่อน"
         },
         {
           name: "Basic T-Shirt",
           price: 350,
-          image: "/cloth1.jpg",
+          image: "/temp.png",
           description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส"
         },
         {
           name: "Eco Hoodie",
           price: 890,
-          image: "/cloth2.jpg",
+          image: "/temp.png",
           description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก"
         },
         {
           name: "Casual Shirt",
           price: 590,
-          image: "/cloth3.jpg",
+          image: "/temp.png",
           description: "เสื้อเชิ้ตลำลอง ดีไซน์ทันสมัย ใส่ได้ทั้งวันทำงานและวันพักผ่อน"
         }
       ]}
