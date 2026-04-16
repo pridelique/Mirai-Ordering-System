@@ -8,6 +8,7 @@ export default function SearchBar() {
     <form className="form">
       <label>
         <input
+          suppressHydrationWarning
           type="text"
           required
           placeholder="Search..."

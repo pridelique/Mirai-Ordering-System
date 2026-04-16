@@ -1,5 +1,12 @@
 import ProductCard from "./ProductCard"
 
+type Product = {
+  name: string
+  price: number
+  image: string
+  description: string
+}
+
 export default function CategorySection({
   id,
   title,
@@ -7,7 +14,7 @@ export default function CategorySection({
 }: {
   id: string
   title: string
-  items: string[]
+  items: Product[]
 }) {
   return (
     <div id={id} className="mt-16 scroll-mt-24">
@@ -17,7 +24,7 @@ export default function CategorySection({
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
         {items.map((item, i) => (
-          <ProductCard key={i} name={item} />
+        <ProductCard key={i} product={item} />
         ))}
       </div>
     </div>

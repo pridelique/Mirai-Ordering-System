@@ -27,19 +27,76 @@ export default function Product() {
     <CategorySection
       id="yarn"
       title="เส้นด้าย"
-      items={["Cotton Yarn", "Polyester Yarn"]}
+      items={[
+        {
+          name: "Cotton Yarn",
+          price: 120,
+          image: "/yarn1.jpg",
+          description: "เส้นด้ายฝ้ายธรรมชาติ นุ่ม ระบายอากาศดี เหมาะสำหรับงานถักและทอ"
+        },
+        {
+          name: "Polyester Yarn",
+          price: 90,
+          image: "/yarn2.jpg",
+          description: "ทนทาน ยืดหยุ่นสูง ดูแลรักษาง่าย เหมาะกับงานอุตสาหกรรม"
+        },
+        {
+          name: "Recycled Yarn",
+          price: 110,
+          image: "/yarn3.jpg",
+          description: "ผลิตจากวัสดุรีไซเคิล เป็นมิตรต่อสิ่งแวดล้อม ลดการใช้ทรัพยากรใหม่"
+        }
+      ]}
     />
 
     <CategorySection
       id="fabric"
       title="ผ้าทอ / ผ้าถัก"
-      items={["Cotton Fabric"]}
+      items={[
+        {
+          name: "Cotton Fabric",
+          price: 250,
+          image: "/fabric1.jpg",
+          description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น"
+        },
+        {
+          name: "Knitted Fabric",
+          price: 220,
+          image: "/fabric2.jpg",
+          description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง"
+        },
+        {
+          name: "Eco Fabric",
+          price: 300,
+          image: "/fabric3.jpg",
+          description: "ผ้าผลิตจากเส้นใยรีไซเคิล เน้นความยั่งยืนและลดผลกระทบต่อสิ่งแวดล้อม"
+        }
+      ]}
     />
 
     <CategorySection
       id="clothing"
       title="เสื้อผ้าสำเร็จรูป"
-      items={["T-shirt"]}
+      items={[
+        {
+          name: "Basic T-Shirt",
+          price: 350,
+          image: "/cloth1.jpg",
+          description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส"
+        },
+        {
+          name: "Eco Hoodie",
+          price: 890,
+          image: "/cloth2.jpg",
+          description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก"
+        },
+        {
+          name: "Casual Shirt",
+          price: 590,
+          image: "/cloth3.jpg",
+          description: "เสื้อเชิ้ตลำลอง ดีไซน์ทันสมัย ใส่ได้ทั้งวันทำงานและวันพักผ่อน"
+        }
+      ]}
     />
   </>
   )
