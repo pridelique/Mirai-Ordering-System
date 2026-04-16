@@ -34,7 +34,7 @@ body {
   --text-color: #949faa;
   --active-color: #1b9bee;
   --width-of-input: 100%;
-  max-width: 400px;
+  max-width: 100px;
   margin: 0 auto;
   --inline-padding-of-input: 1.2em;
   --gap: 0.9rem;

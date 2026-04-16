@@ -3,7 +3,7 @@ import { useState } from "react"
 
 export default function SearchBar() {
   const [value, setValue] = useState("")
-
+  
   return (
     <form className="form">
       <label>
