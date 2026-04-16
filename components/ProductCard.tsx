@@ -11,15 +11,15 @@ export default function ProductCard({ product }: { product: Product }) {
       
       <img src={product.image} className="w-full h-36 object-cover rounded-md mb-3" />
 
-      <h3 className="font-semibold">
+      <h3 className="text-xs font-semibold text-white">
         {product.name}
       </h3>
 
-      <p className="text-gray-400 text-xs mt-1">
+      <p className="mt-2 text-gray-400 tracking-tight text-[10px]">
         {product.description}
       </p>
 
-      <p className="mt-2 font-semibold">
+      <p className="mt-2 text-xs font-semibold text-indigo-400 text-right">
         ฿{product.price}
       </p>
 

@@ -1,6 +1,7 @@
 export default function About() {
   return (
-    <div className="bg-gray-900 py-5">
+  <>
+    <div className="bg-gray-900 mt-18">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* HEADER */}
@@ -73,5 +74,6 @@ export default function About() {
         </div>
       </div>
     </div>
+  </>
   )
 }
