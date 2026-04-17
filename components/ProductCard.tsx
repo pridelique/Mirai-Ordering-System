@@ -41,19 +41,19 @@ export default function ProductCard({ product }: { product: Product }) {
         </button>
 
         {/* quantity */}
-        <div className="flex items-center border border-gray-600 rounded-md overflow-hidden text-[10px]">
+        <div className="bg-gray-700 flex items-center border border-gray-600 rounded-md overflow-hidden text-[10px]">
           <button
             onClick={() => setQty(Math.max(1, qty - 1))}
-            className="px-2 py-1.5 hover:bg-gray-700"
+            className="px-2 py-1.5 hover:bg-gray-600 hover:font-bold"
           >
             -
           </button>
 
-          <span className="px-3">{qty}</span>
+          <span className="px-3 font-bold">{qty}</span>
 
           <button
             onClick={() => setQty(qty + 1)}
-            className="px-2 py-1.5 hover:bg-gray-700"
+            className="px-2 py-1.5 hover:bg-gray-600 hover:font-bold"
           >
             +
           </button>
