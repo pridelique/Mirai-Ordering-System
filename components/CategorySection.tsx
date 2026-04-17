@@ -17,8 +17,8 @@ export default function CategorySection({
   items: Product[]
 }) {
   return (
-    <div id={id} className="scroll-mt-24 sm:ml-20 sm:mr-20 md:ml-0 md:mr-0">
-      <div className="max-w-3xl mx-auto px-5">
+    <div id={id} className="scroll-mt-24 ">
+      <div className="max-w-4xl mx-auto px-5">
 
         <p className="text-gray-400 mt-10 text-xs sm:text-sm text-left sm:text-center ml-1">
           {title}

@@ -13,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const hasQty = qty > 0
 
   return (
-    <div className="bg-gray-800 p-4 rounded-lg text-white text-sm transition max-w-[260px] w-full border border-gray-700 hover:border-gray-400">
+    <div className="bg-gray-800 p-4 rounded-lg text-white text-sm transition max-w-[300px] w-full border border-gray-700 hover:border-gray-400">
       
       <img
         src={product.image}
