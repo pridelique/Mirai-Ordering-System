@@ -7,9 +7,9 @@ type Product = {
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-<div className="bg-gray-800 rounded-xl overflow-hidden text-white text-sm hover:scale-105 transition max-w-[260px] w-full">      
+<div className="bg-gray-800 rounded-lg overflow-hidden text-white text-sm hover:scale-105 transition max-w-[220px] w-full">      
     <img src={product.image} className="w-full h-36 object-cover" />
-      <div className="p-4">
+      <div className="p-3">
         <h3 className="text-xs font-semibold text-white">
           {product.name}
         </h3>

@@ -12,15 +12,15 @@ export default function Navbar() {
 
         {/* 🔹 LEFT: Logo */}
         <div className="flex items-center px-5">
-          <Link href="#about">
+          <a href="#about">
             <Image src="/logo.png" alt="logo" width={30} height={23} className="invert"/>
-          </Link>
+          </a>
         </div>
 
         {/* 🔹 CENTER: Menu */}
         <div className="hidden sm:flex gap-9 text-white">
 
-          <Link href="#about" className="hover:text-gray-300">About</Link>
+          <a href="#about" className="hover:text-gray-300">About</a>
 
           {/* Dropdown */}
           <div className="relative">
