@@ -26,6 +26,12 @@ export default function ProductCard({ product }: { product: Product }) {
       <p className="mt-2 text-gray-400 tracking-tight text-[10px]">
         {product.description}
       </p>
+      <div className="mt-3 flex justify-end">
+        <button className="font-semibold text-[10px] px-3 py-1.5 rounded-md bg-indigo-500 hover:bg-indigo-400 transition">
+          Add to cart
+        </button>
+      </div>
+
 
     </div>
   )
