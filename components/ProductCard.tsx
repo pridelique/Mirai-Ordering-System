@@ -32,36 +32,34 @@ export default function ProductCard({ product }: { product: Product }) {
         {product.description}
       </p>
 
-      {/* 🔹 quantity */}
-      <div className="mt-4">
-        <div className="w-full flex items-center border border-gray-600 rounded-md overflow-hidden text-[10px]">
-          
+      {/* 🔹 quantity + button */}
+      <div className="mt-4 flex items-center gap-2">
+
+        {/* button */}
+        <button className="flex-1 font-bold text-[10px] py-1.5 rounded-sm bg-indigo-500 hover:bg-indigo-400 transition">
+          Add to cart
+        </button>
+
+        {/* quantity */}
+        <div className="flex items-center border border-gray-600 rounded-md overflow-hidden text-[10px]">
           <button
             onClick={() => setQty(Math.max(1, qty - 1))}
-            className="px-3 py-1.5 hover:bg-gray-700"
+            className="px-2 py-1.5 hover:bg-gray-700"
           >
             -
           </button>
 
-          <span className="flex-1 text-center">
-            {qty}
-          </span>
+          <span className="px-3">{qty}</span>
 
           <button
             onClick={() => setQty(qty + 1)}
-            className="px-3 py-1.5 hover:bg-gray-700"
+            className="px-2 py-1.5 hover:bg-gray-700"
           >
             +
           </button>
-
         </div>
-      </div>
 
-      {/* 🔹 button */}
-      <div className="mt-3">
-        <button className="w-full font-bold text-[10px] py-2 rounded-sm bg-indigo-500 hover:bg-indigo-400 transition">
-          Add to cart
-        </button>
+
       </div>
 
     </div>
