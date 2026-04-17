@@ -5,19 +5,16 @@ import CategorySection from "@/components/CategorySection"
 export default function Product() {
   return (
   <>
-    <div id="product" className="bg-gray-900 mt-18">
+    <div id="product" className="bg-gray-900 mt-8">
       <div className="mx-auto max-w-7xl px-6">
 
-        <div className="mb-5">
+        <div className="mb-4">
           <h2 className="text-white font-semibold text-2xl sm:text-3xl text-left sm:text-center tracking-tight">
             Our Products
           </h2>
-          <p className="mt-3 text-xs sm:text-sm text-left sm:text-center text-gray-300 tracking-tight">
-            Search and order here.
-          </p>
         </div>
 
-        <div className="mt-2 flex justify-start sm:justify-center">
+        <div className="flex justify-start sm:justify-center">
           <SearchBar />
         </div>
 

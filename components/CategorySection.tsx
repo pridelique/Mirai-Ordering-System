@@ -17,14 +17,14 @@ export default function CategorySection({
   items: Product[]
 }) {
   return (
-    <div id={id} className="scroll-mt-24 ">
-      <div className="max-w-4xl mx-auto px-5">
+    <div id={id} className="scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-8">
 
-        <p className="text-gray-400 mt-10 text-xs sm:text-sm text-left sm:text-center ml-1">
+        <p className="text-gray-400 mt-2 text-xs sm:text-sm text-left ml-1 tracking-tight">
           {title}
         </p>
 
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center lg:gap-10 mb-12">
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center mb-8">
           {items.map((item, i) => (
             <ProductCard key={i} product={item} />
           ))}
