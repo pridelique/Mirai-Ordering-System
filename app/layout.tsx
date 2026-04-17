@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
 
         <Navbar />
 
-        <main className="p-6">
+        <main className="p-0">
           {children}
         </main>
 

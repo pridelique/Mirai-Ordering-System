@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </p>
       </div>
 
-      <p className="mt-2 text-gray-400 tracking-tight text-[10px]">
+      <p className="mt-2 text-gray-400 tracking-tight text-[10px] h-6">
         {product.description}
       </p>
 
