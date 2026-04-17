@@ -63,7 +63,7 @@ export default function ProductCard({ product }: { product: Product }) {
             -
           </button>
 
-          <span className="px-3 font-bold w-6 text-center">
+          <span className="w-8 flex items-center justify-center font-bold">
             {qty}
           </span>
 
