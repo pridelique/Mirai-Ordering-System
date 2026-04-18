@@ -1,7 +1,7 @@
 export default function About() {
   return (
   <>
-    <div className="bg-gray-800 w-full pt-24 pb-12">
+    <div className="bg-gray-800 w-full pt-24 pb-12 border-b border-gray-600">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* HEADER */}

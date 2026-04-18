@@ -3,24 +3,33 @@ import Link from "next/link"
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 border-t border-gray-800 mt-20">
+    <footer className="bg-gray-800 border-t border-gray-600 mt-20">
       <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-10">
 
         {/* 🔹 LEFT */}
-        <div className="space-y-3">
-          <Image
-            src="/logo.png"
-            alt="logo"
-            width={40}
-            height={30}
-            className="invert"
-          />
+        <div className=" space-y-0">
+          <div className="flex items-end gap-3">
+            <Image
+              src="/logo.png"
+              alt="logo"
+              width={40}
+              height={30}
+              className="invert"
+            />
 
-          <p className="text-gray-400 text-xs">
-            Mirai Textile Co., Ltd.
+            <p className="text-gray-400 text-xs leading-none">
+              Mirai Textile Co., Ltd.
+            </p>
+          </div>
+          <p className="text-white font-semibold text-xs mt-4">Factory 1</p>
+          <p className="block text-gray-400 text-[10px] mt-2 tracking-tight">
+            246 Moo 2 Khaosan Rd, Khet Dusit,
+          </p>
+          <p className="block text-gray-400 text-[10px] tracking-tight">
+            Phra Nakorn District, Bangkok 10200
           </p>
 
-          <p className="text-gray-500 text-[10px]">
+          <p className="text-gray-500 text-[10px] mt-3">
             Email: contact@mirai-textile.com
           </p>
         </div>
