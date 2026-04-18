@@ -5,7 +5,7 @@ import CategorySection from "@/components/CategorySection"
 export default function Product() {
   return (
   <>
-    <div id="product" className="bg-gray-900 mt-8">
+    <div id="product" className="bg-gray-900 mt-8 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-6">
 
         <div className="mb-4">

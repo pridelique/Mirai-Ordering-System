@@ -41,7 +41,7 @@ export default function Navbar() {
             )}
           </div>
 
-          <a href="#" className="hover:text-gray-300">Contact</a>
+          <a href="#footer" className="hover:text-gray-300">Contact</a>
           <a href="#" className="hover:text-gray-300">History</a>
         </div>
 

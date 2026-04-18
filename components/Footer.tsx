@@ -3,8 +3,8 @@ import Link from "next/link"
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-800 border-t border-gray-600 mt-20">
-      <div className="mx-auto max-w-7xl px-8 lg:px-16 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+    <footer id="footer" className="bg-gray-800 border-t border-gray-600 mt-20 scroll-mt-20">
+      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-12 lg:px-16 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-10">
 
         {/* 🔹 LEFT */}
         <div className=" space-y-0">
@@ -21,8 +21,8 @@ export default function Footer() {
               Mirai Textile Co., Ltd.
             </p>
           </div>
-          <p className="text-white font-semibold text-xs mt-4">Factory 1</p>
-          <p className="block text-gray-400 text-[10px] mt-2 tracking-tight">
+          <p className="text-white font-semibold text-[10px] mt-4">Factory 1</p>
+          <p className="block text-gray-400 text-[10px] mt-1 tracking-tight">
             246 Moo 2 Khaosan Rd, Khet Dusit,
           </p>
           <p className="block text-gray-400 text-[10px] tracking-tight">
@@ -35,19 +35,18 @@ export default function Footer() {
         </div>
 
         {/* 🔹 RIGHT (nav 3 columns) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 text-[10px]">
 
           {/* Column 1 */}
-          <div className="space-y-2">
-            <p className="text-white font-semibold">Company</p>
-            <Link href="#about" className="block text-gray-400 hover:text-white">
-              About
+          <div className="space-y-1 text-white font-semibold">
+            <Link href="#about" className="block hover:text-gray-300">
+              About Us
             </Link>
-            <Link href="#product" className="block text-gray-400 hover:text-white">
-              Products
+            <Link href="#product" className="block hover:text-gray-300">
+              Order and Search
             </Link>
-            <Link href="#" className="block text-gray-400 hover:text-white">
-              Contact
+            <Link href="#" className="block hover:text-gray-300">
+              Our Contact
             </Link>
           </div>
 
