@@ -4,7 +4,7 @@ import Link from "next/link"
 export default function Footer() {
   return (
     <footer className="bg-gray-800 border-t border-gray-600 mt-20">
-      <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+      <div className="mx-auto max-w-7xl px-8 lg:px-16 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-10">
 
         {/* 🔹 LEFT */}
         <div className=" space-y-0">
@@ -83,7 +83,7 @@ export default function Footer() {
       </div>
 
       {/* bottom line */}
-      <div className="border-t border-gray-800 py-4 text-center text-[10px] text-gray-500">
+      <div className="border-t border-gray-600 py-4 text-center text-[10px] text-gray-500">
         © {new Date().getFullYear()} Mirai Textile. All rights reserved.
       </div>
     </footer>
