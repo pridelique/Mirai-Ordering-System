@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
 
         {/* 🔹 RIGHT (nav 3 columns) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 text-[10px]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 text-[10px]">
 
           {/* Column 1 */}
           <div className="space-y-1 text-white font-semibold">
@@ -51,30 +51,27 @@ export default function Footer() {
           </div>
 
           {/* Column 2 */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <p className="text-white font-semibold">Products</p>
-            <Link href="#yarn" className="block text-gray-400 hover:text-white">
-              Yarn
+            <Link href="#yarn" className="block text-gray-400">
+              - เส้้นด้าย (Yarn)
             </Link>
-            <Link href="#fabric" className="block text-gray-400 hover:text-white">
-              Fabric
+            <Link href="#fabric" className="block text-gray-400">
+              - ผ้าทอ / ผ้าถัก (Fabric)
             </Link>
-            <Link href="#clothing" className="block text-gray-400 hover:text-white">
-              Clothing
+            <Link href="#clothing" className="block text-gray-400">
+              - เสื้อผ้าสำเร็จรูป (Clothing)
             </Link>
           </div>
 
           {/* Column 3 */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <p className="text-white font-semibold">Support</p>
-            <Link href="#" className="block text-gray-400 hover:text-white">
-              FAQ
+            <Link href="#" className="block text-gray-400">
+              - คำถามที่พบบ่อย (FAQ)
             </Link>
-            <Link href="#" className="block text-gray-400 hover:text-white">
-              Shipping
-            </Link>
-            <Link href="#" className="block text-gray-400 hover:text-white">
-              Help
+            <Link href="#" className="block text-gray-400">
+              - ช่วยเหลือ (Help)
             </Link>
           </div>
 
