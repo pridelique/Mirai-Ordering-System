@@ -54,7 +54,7 @@ export default function Footer() {
           <div className="space-y-1">
             <p className="text-white font-semibold">Products</p>
             <Link href="#yarn" className="block text-gray-400">
-              - เส้้นด้าย (Yarn)
+              - เส้นด้าย (Yarn)
             </Link>
             <Link href="#fabric" className="block text-gray-400">
               - ผ้าทอ / ผ้าถัก (Fabric)
