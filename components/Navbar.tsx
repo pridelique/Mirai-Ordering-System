@@ -5,6 +5,7 @@ import { useState } from "react"
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileProductOpen, setMobileProductOpen] = useState(false)
 
   return (
     <>
@@ -56,9 +57,11 @@ export default function Navbar() {
             {/* mobile hamburger */}
             <button
               onClick={() => setMenuOpen(true)}
-              className="sm:hidden text-xl"
+              className="sm:hidden flex flex-col justify-center gap-1"
             >
-              ☰
+              <span className="block w-4 h-[1.5px] bg-white"></span>
+              <span className="block w-4 h-[1.5px] bg-white"></span>
+              <span className="block w-4 h-[1.5px] bg-white"></span>
             </button>
 
           </div>
@@ -66,37 +69,87 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* 🔥 Sidebar (mobile) */}
+      {/* Sidebar (mobile) */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 flex">
 
-          {/* overlay */}
           <div
             className="absolute inset-0 bg-black/50"
             onClick={() => setMenuOpen(false)}
           />
 
-          {/* sidebar */}
-          <div className="relative ml-auto w-64 bg-gray-900 h-full p-6 text-white space-y-5">
+          <div className="relative ml-auto w-64 bg-gray-800 border-l border-gray-600 h-full pt-3 text-white">
 
             <button
               onClick={() => setMenuOpen(false)}
-              className="text-right w-full"
+              className="absolute top-4 right-6 text-md"
             >
               ✕
             </button>
 
-            <div className="space-y-2">
-              <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-              <a href="#product" onClick={() => setMenuOpen(false)}>Search</a>
-              <a href="#yarn" onClick={() => setMenuOpen(false)}>เส้นด้าย</a>
-              <a href="#fabric" onClick={() => setMenuOpen(false)}>ผ้าทอ</a>
-              <a href="#clothing" onClick={() => setMenuOpen(false)}>เสื้อผ้า</a>
-              <a href="#footer" onClick={() => setMenuOpen(false)}>Contact</a>
-              <a href="#" onClick={() => setMenuOpen(false)}>History</a>
-            </div>
+            <div className="mt-12 space-y-4 border-t border-b border-gray-600 pl-6 pt-8 pb-8">
 
+              <a
+                href="#about"
+                className="block text-xs font-semibold text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition"
+                onClick={() => setMenuOpen(false)}
+              >
+                About
+              </a>
+
+              {/* Product dropdown */}
+              <div>
+                <button
+                  onClick={() => setMobileProductOpen(!mobileProductOpen)}
+                  className="block text-xs font-semibold text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition"                >
+                  Product
+                </button>
+
+                {mobileProductOpen && (
+                  <div className="mt-3  space-y-0 text-[10px] text-gray-300">
+                    <a href="#product" onClick={() => setMenuOpen(false)} className="block hover:text-gray-400">
+                      - ค้นหา (Search)
+                    </a>
+                    <a href="#yarn" onClick={() => setMenuOpen(false)} className="block hover:text-gray-400">
+                      - เส้นด้าย (Yarn)
+                    </a>
+                    <a href="#fabric" onClick={() => setMenuOpen(false)} className="block hover:text-gray-400">
+                      - ผ้าทอ / ผ้าถัก (Fabric)
+                    </a>
+                    <a href="#clothing" onClick={() => setMenuOpen(false)} className="block hover:text-gray-400">
+                      - เสื้อผ้า (Clothing)
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <a
+                href="#footer"
+                className="block text-xs font-semibold text-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                Contact
+              </a>
+
+              <a
+                href="#"
+                className="block text-xs font-semibold text-white"
+                onClick={() => setMenuOpen(false)}
+              >
+                History
+              </a>
+
+            </div>
+            
+            <a
+                href="#"
+                className="block text-xs font-semibold text-white ml-6 pt-8"
+                onClick={() => setMenuOpen(false)}
+              >
+                Log in
+              </a>
           </div>
+          
         </div>
       )}
     </>
