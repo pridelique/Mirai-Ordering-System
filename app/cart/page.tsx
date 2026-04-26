@@ -1,56 +1,107 @@
-"use client"
-
-import Image from "next/image"
-import Link from "next/link"
-
 export default function CartPage() {
   return (
-    <div className="min-h-screen bg-white pt-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-800 text-white pt-24 pb-12">
+      <div className="mx-auto max-w-5xl px-6 lg:px-8">
 
-        {/* Header */}
-        <div className="flex items-start justify-between">
-          <h1 className="text-2xl font-bold text-gray-900">
+        {/* HEADER */}
+        <div className="text-center border-b border-gray-600 pb-6">
+          <h2 className="text-xs sm:text-sm font-semibold text-indigo-400">
+            Mirai Textile
+          </h2>
+
+          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
             Shopping Cart
-          </h1>
+          </p>
 
-          <Link
-            href="/"
-            className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
-          >
-            Continue Shopping →
-          </Link>
+          <p className="mt-3 text-xs sm:text-sm text-gray-300 tracking-tight">
+            Review your selected products before checkout.
+          </p>
         </div>
 
-        {/* Cart items */}
-        <div className="mt-10">
-          <ul role="list" className="divide-y divide-gray-200">
+        {/* CART LIST */}
+        <div className="mt-10 rounded-2xl border border-gray-600 bg-gray-900 p-6 shadow-lg">
+          <ul className="divide-y divide-gray-700">
 
+            {/* ITEM 1 */}
             <li className="flex py-6">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-gray-200">
-                <Image
-                  src="/product1.jpg"
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-gray-700">
+                <img
+                  src="https://tailwindcss.com/plus-assets/img/ecommerce-images/shopping-cart-page-04-product-01.jpg"
                   alt="product"
-                  width={96}
-                  height={96}
                   className="h-full w-full object-cover"
                 />
               </div>
 
               <div className="ml-4 flex flex-1 flex-col">
-                <div className="flex justify-between text-base font-medium text-gray-900">
-                  <h3>Cotton Yarn</h3>
+                <div className="flex justify-between text-sm font-medium text-white">
+                  <h3>Throwback Hip Bag</h3>
                   <p>$90.00</p>
                 </div>
 
-                <p className="mt-1 text-sm text-gray-500">
-                  Premium cotton material
+                <p className="mt-1 text-xs text-gray-400">Salmon</p>
+
+                <div className="flex flex-1 items-end justify-between text-xs">
+                  <p className="text-gray-400">Qty 1</p>
+
+                  <button className="font-medium text-indigo-400 hover:text-indigo-300">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            {/* ITEM 2 */}
+            <li className="flex py-6">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-gray-700">
+                <img
+                  src="https://tailwindcss.com/plus-assets/img/ecommerce-images/shopping-cart-page-04-product-02.jpg"
+                  alt="product"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              <div className="ml-4 flex flex-1 flex-col">
+                <div className="flex justify-between text-sm font-medium text-white">
+                  <h3>Medium Stuff Satchel</h3>
+                  <p>$32.00</p>
+                </div>
+
+                <p className="mt-1 text-xs text-gray-400">Blue</p>
+
+                <div className="flex flex-1 items-end justify-between text-xs">
+                  <p className="text-gray-400">Qty 1</p>
+
+                  <button className="font-medium text-indigo-400 hover:text-indigo-300">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            {/* ITEM 3 */}
+            <li className="flex py-6">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-gray-700">
+                <img
+                  src="https://tailwindcss.com/plus-assets/img/ecommerce-images/shopping-cart-page-04-product-03.jpg"
+                  alt="product"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              <div className="ml-4 flex flex-1 flex-col">
+                <div className="flex justify-between text-sm font-medium text-white">
+                  <h3>Zip Tote Basket</h3>
+                  <p>$140.00</p>
+                </div>
+
+                <p className="mt-1 text-xs text-gray-400">
+                  White and Black
                 </p>
 
-                <div className="flex flex-1 items-end justify-between text-sm">
-                  <p className="text-gray-500">Qty 1</p>
+                <div className="flex flex-1 items-end justify-between text-xs">
+                  <p className="text-gray-400">Qty 1</p>
 
-                  <button className="font-medium text-indigo-600 hover:text-indigo-500">
+                  <button className="font-medium text-indigo-400 hover:text-indigo-300">
                     Remove
                   </button>
                 </div>
@@ -60,21 +111,26 @@ export default function CartPage() {
           </ul>
         </div>
 
-        {/* Summary */}
-        <div className="mt-10 border-t border-gray-200 py-6">
-          <div className="flex justify-between text-base font-medium text-gray-900">
+        {/* SUMMARY */}
+        <div className="mt-8 rounded-2xl border border-gray-600 bg-gray-900 p-6 shadow-lg">
+          <div className="flex justify-between text-sm font-medium">
             <p>Subtotal</p>
-            <p>$90.00</p>
+            <p>$262.00</p>
           </div>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-2 text-xs text-gray-400">
             Shipping and taxes calculated at checkout.
           </p>
 
-          <div className="mt-6">
-            <button className="w-full rounded-md bg-indigo-600 px-6 py-3 text-base font-medium text-white hover:bg-indigo-700">
-              Checkout
-            </button>
+          <button className="mt-6 w-full rounded-lg bg-indigo-500 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-400 transition">
+            Checkout
+          </button>
+
+          <div className="mt-4 text-center text-xs text-gray-400">
+            or{" "}
+            <a href="/" className="font-medium text-indigo-400 hover:text-indigo-300">
+              Continue Shopping →
+            </a>
           </div>
         </div>
 
