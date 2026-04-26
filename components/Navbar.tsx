@@ -1,11 +1,12 @@
 "use client"
 import Image from "next/image"
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileProductOpen, setMobileProductOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   return (
     <>
@@ -33,7 +34,7 @@ export default function Navbar() {
               </button>
 
               {open && (
-                <div className="absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
+                <div className="border border-gray-600 absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
                   <a href="#product" className="block py-1 hover:text-gray-300">Search</a>
                   <a href="#yarn" className="mt-3 block py-1 hover:text-gray-300">เส้นด้าย</a>
                   <a href="#fabric" className="block py-1 hover:text-gray-300">ผ้าทอ</a>
@@ -132,6 +133,13 @@ export default function Navbar() {
                 <p className="ml-6">Contact</p>
               </a>
 
+              <a
+                href="#"
+                className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
+                onClick={() => setMenuOpen(false)}
+              >
+                <p className="ml-6 text-red">Cart</p>
+              </a>
               <a
                 href="#"
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
