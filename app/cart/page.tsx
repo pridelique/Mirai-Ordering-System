@@ -4,7 +4,7 @@ export default function CartPage() {
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
 
         {/* HEADER */}
-        <div className="text-center border-b border-gray-600 pb-6">
+        <div className=" text-left sm:text-center pb-6">
           <h2 className="text-xs sm:text-sm font-semibold text-indigo-400">
             Mirai Textile
           </h2>
@@ -19,7 +19,7 @@ export default function CartPage() {
         </div>
 
         {/* CART LIST */}
-        <div className="mt-10 rounded-2xl border border-gray-600 bg-gray-900 p-6 shadow-lg">
+        <div className="mt-0 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           <ul className="divide-y divide-gray-700">
 
             {/* ITEM 1 */}
@@ -116,7 +116,7 @@ export default function CartPage() {
         </div>
 
         {/* SUMMARY */}
-        <div className="mt-8 rounded-2xl border border-gray-600 bg-gray-900 p-6 shadow-lg">
+        <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
 
           <div className="flex justify-between items-center text-xs font-semibold text-white">
             <p>Subtotal</p>
