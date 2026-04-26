@@ -9,7 +9,7 @@ export default function CartPage() {
             Mirai Textile
           </h2>
 
-          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
             Shopping Cart
           </p>
 
@@ -33,17 +33,19 @@ export default function CartPage() {
               </div>
 
               <div className="ml-4 flex flex-1 flex-col">
-                <div className="flex justify-between text-sm font-medium text-white">
+                <div className="flex justify-between text-xs font-semibold text-white">
                   <h3>Throwback Hip Bag</h3>
-                  <p>$90.00</p>
+                  <p className="text-indigo-400">฿90</p>
                 </div>
 
-                <p className="mt-1 text-xs text-gray-400">Salmon</p>
+                <p className="mt-1 text-[10px] text-gray-400 tracking-tight">
+                  Salmon
+                </p>
 
-                <div className="flex flex-1 items-end justify-between text-xs">
-                  <p className="text-gray-400">Qty 1</p>
+                <div className="flex flex-1 items-end justify-between">
+                  <p className="text-[10px] text-gray-400">Qty 1</p>
 
-                  <button className="font-medium text-indigo-400 hover:text-indigo-300">
+                  <button className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 transition">
                     Remove
                   </button>
                 </div>
@@ -61,17 +63,19 @@ export default function CartPage() {
               </div>
 
               <div className="ml-4 flex flex-1 flex-col">
-                <div className="flex justify-between text-sm font-medium text-white">
+                <div className="flex justify-between text-xs font-semibold text-white">
                   <h3>Medium Stuff Satchel</h3>
-                  <p>$32.00</p>
+                  <p className="text-indigo-400">฿32</p>
                 </div>
 
-                <p className="mt-1 text-xs text-gray-400">Blue</p>
+                <p className="mt-1 text-[10px] text-gray-400 tracking-tight">
+                  Blue
+                </p>
 
-                <div className="flex flex-1 items-end justify-between text-xs">
-                  <p className="text-gray-400">Qty 1</p>
+                <div className="flex flex-1 items-end justify-between">
+                  <p className="text-[10px] text-gray-400">Qty 1</p>
 
-                  <button className="font-medium text-indigo-400 hover:text-indigo-300">
+                  <button className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 transition">
                     Remove
                   </button>
                 </div>
@@ -89,19 +93,19 @@ export default function CartPage() {
               </div>
 
               <div className="ml-4 flex flex-1 flex-col">
-                <div className="flex justify-between text-sm font-medium text-white">
+                <div className="flex justify-between text-xs font-semibold text-white">
                   <h3>Zip Tote Basket</h3>
-                  <p>$140.00</p>
+                  <p className="text-indigo-400">฿140</p>
                 </div>
 
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-[10px] text-gray-400 tracking-tight">
                   White and Black
                 </p>
 
-                <div className="flex flex-1 items-end justify-between text-xs">
-                  <p className="text-gray-400">Qty 1</p>
+                <div className="flex flex-1 items-end justify-between">
+                  <p className="text-[10px] text-gray-400">Qty 1</p>
 
-                  <button className="font-medium text-indigo-400 hover:text-indigo-300">
+                  <button className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 transition">
                     Remove
                   </button>
                 </div>
@@ -113,25 +117,32 @@ export default function CartPage() {
 
         {/* SUMMARY */}
         <div className="mt-8 rounded-2xl border border-gray-600 bg-gray-900 p-6 shadow-lg">
-          <div className="flex justify-between text-sm font-medium">
+
+          <div className="flex justify-between items-center text-xs font-semibold text-white">
             <p>Subtotal</p>
-            <p>$262.00</p>
+            <p className="text-indigo-400">฿262</p>
           </div>
 
-          <p className="mt-2 text-xs text-gray-400">
+          <p className="mt-1 text-[10px] tracking-tight text-gray-400">
             Shipping and taxes calculated at checkout.
           </p>
 
-          <button className="mt-6 w-full rounded-lg bg-indigo-500 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-400 transition">
+          <button className="mt-5 w-full rounded-md bg-indigo-500 py-2 text-xs font-bold text-white hover:bg-indigo-400 transition">
             Checkout
           </button>
 
-          <div className="mt-4 text-center text-xs text-gray-400">
-            or{" "}
-            <a href="/" className="font-medium text-indigo-400 hover:text-indigo-300">
-              Continue Shopping →
-            </a>
+          <div className="mt-4 flex justify-center text-center">
+            <p className="text-[10px] tracking-tight text-gray-400">
+              or{" "}
+              <a
+                href="/"
+                className="font-bold text-indigo-400 hover:text-indigo-300 transition"
+              >
+                Continue Shopping →
+              </a>
+            </p>
           </div>
+
         </div>
 
       </div>
