@@ -16,7 +16,7 @@ export default function Navbar() {
 
           {/* LEFT */}
           <div className="flex items-center px-5">
-            <a href="#about">
+            <Link href="/#about">
               <Image
                 src="/logo.png"
                 alt="logo"
@@ -24,14 +24,14 @@ export default function Navbar() {
                 height={23}
                 className="invert"
               />
-            </a>
+            </Link>
           </div>
 
           {/* CENTER (desktop only) */}
           <div className="hidden sm:flex gap-9 text-white">
-            <a href="#about" className="hover:text-gray-300">
+            <Link href="/#about" className="hover:text-gray-300">
               About
-            </a>
+            </Link>
 
             <div className="relative">
               <button
@@ -43,33 +43,33 @@ export default function Navbar() {
 
               {open && (
                 <div className="border border-gray-600 absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
-                  <a href="#product" className="block py-1 hover:text-gray-300">
+                  <Link href="/#product" className="block py-1 hover:text-gray-300">
                     Search
-                  </a>
-                  <a href="#yarn" className="mt-3 block py-1 hover:text-gray-300">
+                  </Link>
+                  <Link href="/#yarn" className="mt-3 block py-1 hover:text-gray-300">
                     เส้นด้าย
-                  </a>
-                  <a href="#fabric" className="block py-1 hover:text-gray-300">
+                  </Link>
+                  <Link href="/#fabric" className="block py-1 hover:text-gray-300">
                     ผ้าทอ
-                  </a>
-                  <a href="#clothing" className="block py-1 hover:text-gray-300">
+                  </Link>
+                  <Link href="/#clothing" className="block py-1 hover:text-gray-300">
                     เสื้อผ้า
-                  </a>
+                  </Link>
                 </div>
               )}
             </div>
 
-            <a href="#footer" className="hover:text-gray-300">
+            <Link href="/#footer" className="hover:text-gray-300">
               Contact
-            </a>
+            </Link>
             
             <Link href="/cart" className="hover:text-gray-300">
               Cart
             </Link>
 
-            <a href="#" className="hover:text-gray-300">
+            <Link href="#" className="hover:text-gray-300">
               History
-            </a>
+            </Link>
           </div>
 
           {/* RIGHT */}
@@ -113,13 +113,13 @@ export default function Navbar() {
 
             <div className="mt-12 border-t border-b border-gray-600 pt-6 pb-6 mb-6 space-y-2">
 
-              <a
-                href="#about"
+              <Link
+                href="/#about"
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
                 <p className="ml-6">About</p>
-              </a>
+              </Link>
 
               {/* Product dropdown */}
               <div>
@@ -132,48 +132,48 @@ export default function Navbar() {
 
                 {mobileProductOpen && (
                   <div className="mt-1 space-y-0 text-[10px] text-gray-300">
-                    <a
-                      href="#product"
+                    <Link
+                      href="/#product"
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
                       - ค้นหา (Search)
-                    </a>
+                    </Link>
 
-                    <a
-                      href="#yarn"
+                    <Link
+                      href="/#yarn"
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
                       - เส้นด้าย (Yarn)
-                    </a>
+                    </Link>
 
-                    <a
-                      href="#fabric"
+                    <Link
+                      href="/#fabric"
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
                       - ผ้าทอ / ผ้าถัก (Fabric)
-                    </a>
+                    </Link>
 
-                    <a
-                      href="#clothing"
+                    <Link
+                      href="/#clothing"
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
                       - เสื้อผ้า (Clothing)
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>
 
-              <a
-                href="#footer"
+              <Link
+                href="/#footer"
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
                 <p className="ml-6">Contact</p>
-              </a>
+              </Link>
               
               <Link
                 href="/cart"
@@ -183,22 +183,22 @@ export default function Navbar() {
                 <p className="ml-6">Cart</p>
               </Link>
 
-              <a
+              <Link
                 href="#"
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
                 <p className="ml-6">History</p>
-              </a>
+              </Link>
             </div>
 
-            <a
+            <Link
               href="#"
               className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
               onClick={() => setMenuOpen(false)}
             >
               <p className="ml-6">Log in</p>
-            </a>
+            </Link>
 
           </div>
         </div>
