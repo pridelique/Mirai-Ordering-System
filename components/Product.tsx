@@ -29,46 +29,60 @@ export default function Product() {
           name: "Cotton Yarn",
           price: 0,
           image: "/temp.png",
-          description: "ด้ายฝ้ายธรรมชาติ (สอบถามราคาก่อนสั่งซื้อ)",
+          description: "ด้ายฝ้ายธรรมชาติ",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["OE Yarn เบอร์ 7",0], 
+            ["OE Yarn เบอร์ 10",0], 
+            ["Ring Card Yarn เบอร์ 10",0], 
+            ["Ring Card Yarn เบอร์ 20",0], 
+            ["Ring Combed Yarn เบอร์ 30",0], 
+            ["Ring Combed Yarn เบอร์ 40",0] 
           ]
         },
         {
           name: "Polyester Yarn",
           price: 0,
           image: "/temp.png",
-          description: "ด้ายโพลีเอสเตอร์ (สอบถามราคาก่อนสั่งซื้อ)",
+          description: "ด้ายโพลีเอสเตอร์",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["NE เบอร์ 20/1",0], 
+            ["NE เบอร์ 30/1",0], 
+            ["NE เบอร์ 40/1",0]
           ]
         },
         {
           name: "Poly DIY Yarn",
           price: 0,
           image: "/temp.png",
-          description: "ด้ายโพลี DIY (สอบถามราคาก่อนสั่งซื้อ)",
+          description: "ด้ายโพลี DIY",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["DIY 50/72",0], 
+            ["DIY 75/72",0], 
+            ["DIY 150/144",0],
+            ["DIY  Doped Dyed 75/72",0], 
+            ["DDIY  Doped Dyed 150/48",0]
           ]
         },
         {
-          name: "Recycled yarn (RPET)",
+          name: "Recycled Yarn (RPET)",
           price: 0,
           image: "/temp.png",
-          description: "ด้ายรีไซเคิล (สอบถามราคาก่อนสั่งซื้อ)",
+          description: "ด้ายรีไซเคิล ผลิตจากขวดน้ำ PET Bottle",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["DIY 50/72",0], 
+            ["DIY 75/72",0], 
+            ["DIY 75/72/2",0]
           ]
         },
         {
           name: "Functional Yarn",
           price: 0,
           image: "/temp.png",
-          description: "ด้ายพิเศษ (สอบถามราคาก่อนสั่งซื้อ)",
+          description: "ด้ายพิเศษ",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
-          ]}
+            ["Functional Yarn",0]
+          ]
+        }
       ]}
     />
 
@@ -77,21 +91,24 @@ export default function Product() {
       title="ผ้าทอ / ผ้าถัก (Fabric)"
       items={[
         {
-          name: "Cotton Fabric",
-          price: 250,
+          name: "Woven Fabric",
+          price: 0,
           image: "/temp.png",
-          description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น",
+          description: "ผ้าทอ",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["Woven Fabric",0]
           ]
         },
         {
           name: "Knitted Fabric",
-          price: 220,
+          price: 0,
           image: "/temp.png",
-          description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง",
+          description: "ผ้าถัก",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["ผ้าเรียบ Poky Single Jersy",0],
+            ["ผ้าจูติ PIQUE",0],
+            ["ผ้าอินเตอร์ล็อค Interlock",0],
+            ["ผ้า Drytech (Cotton Poly)",0]
           ]
         }
       ]}
@@ -102,22 +119,48 @@ export default function Product() {
       title="เสื้อผ้าสำเร็จรูป (Clothing)"
       items={[
         {
-          name: "Basic T-Shirt",
+          name: "T-shirt",
           price: 350,
           image: "/temp.png",
-          description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส",
+          description: "เสื้อคอกลม",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["แบบ Cotton",0],
+            ["แบบ Poly",0]
           ]
         },
         {
-          name: "Eco Hoodie",
+          name: "Drytech",
           price: 890,
           image: "/temp.png",
-          description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก",
+          description: "เสื้อโปโล",
           products: [
-            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+            ["Drytech เสื้อโปโล",0]
           ]
+        },
+        {
+          name: "Recycled Clothing",
+          price: 890,
+          image: "/temp.png",
+          description: "เสื้อโปโลและเสื้อคอกลม",
+          products: [
+            ["เสื้อโปโล",0],
+            ["เสื้อคอกลม",0]
+          ]
+        },
+        {
+          name: "Shirting Uniform",
+          price: 890,
+          image: "/temp.png",
+          description: "เสื้อเชิ้ต",
+          products: [
+            ["เสื้อเชิ้ต",0]
+          ]
+        },
+        {
+          name: "Custom Clothing",
+          price: 890,
+          image: "/temp.png",
+          description: "เสื้อพิมพ์ลาย",
         }
       ]}
     />

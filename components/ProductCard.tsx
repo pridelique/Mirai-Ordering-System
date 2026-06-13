@@ -5,8 +5,7 @@ type Product = {
   price: number
   image: string
   description: string
-  products?: string[]
-}
+  products?: [string, number][]}
 
 export default function ProductCard({ product }: { product: Product }) {
   const [qty, setQty] = useState(0)
