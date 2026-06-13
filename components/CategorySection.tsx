@@ -5,6 +5,7 @@ type Product = {
   price: number
   image: string
   description: string
+  products?: string[]
 }
 
 export default function CategorySection({

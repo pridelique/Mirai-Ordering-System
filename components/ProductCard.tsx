@@ -5,6 +5,7 @@ type Product = {
   price: number
   image: string
   description: string
+  products?: string[]
 }
 
 export default function ProductCard({ product }: { product: Product }) {

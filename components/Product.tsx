@@ -27,40 +27,48 @@ export default function Product() {
       items={[
         {
           name: "Cotton Yarn",
-          price: 120,
+          price: 0,
           image: "/temp.png",
-          description: "เส้นด้ายฝ้ายธรรมชาติ นุ่ม ระบายอากาศดี เหมาะสำหรับงานถักและทอ"
+          description: "ด้ายฝ้ายธรรมชาติ (สอบถามราคาก่อนสั่งซื้อ)",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         },
         {
           name: "Polyester Yarn",
-          price: 90,
+          price: 0,
           image: "/temp.png",
-          description: "ทนทาน ยืดหยุ่นสูง ดูแลรักษาง่าย เหมาะกับงานอุตสาหกรรม"
+          description: "ด้ายโพลีเอสเตอร์ (สอบถามราคาก่อนสั่งซื้อ)",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         },
         {
-          name: "Recycled Yarn",
-          price: 110,
+          name: "Poly DIY Yarn",
+          price: 0,
           image: "/temp.png",
-          description: "ผลิตจากวัสดุรีไซเคิล เป็นมิตรต่อสิ่งแวดล้อม ลดการใช้ทรัพยากรใหม่"
+          description: "ด้ายโพลี DIY (สอบถามราคาก่อนสั่งซื้อ)",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         },
         {
-          name: "Cotton Yarn",
-          price: 120,
+          name: "Recycled yarn (RPET)",
+          price: 0,
           image: "/temp.png",
-          description: "เส้นด้ายฝ้ายธรรมชาติ นุ่ม ระบายอากาศดี เหมาะสำหรับงานถักและทอ"
+          description: "ด้ายรีไซเคิล (สอบถามราคาก่อนสั่งซื้อ)",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         },
         {
-          name: "Polyester Yarn",
-          price: 90,
+          name: "Functional Yarn",
+          price: 0,
           image: "/temp.png",
-          description: "ทนทาน ยืดหยุ่นสูง ดูแลรักษาง่าย เหมาะกับงานอุตสาหกรรม"
-        },
-        {
-          name: "Recycled Yarn",
-          price: 110,
-          image: "/temp.png",
-          description: "ผลิตจากวัสดุรีไซเคิล เป็นมิตรต่อสิ่งแวดล้อม ลดการใช้ทรัพยากรใหม่"
-        }
+          description: "ด้ายพิเศษ (สอบถามราคาก่อนสั่งซื้อ)",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]}
       ]}
     />
 
@@ -72,31 +80,19 @@ export default function Product() {
           name: "Cotton Fabric",
           price: 250,
           image: "/temp.png",
-          description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น"
+          description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         },
         {
           name: "Knitted Fabric",
           price: 220,
           image: "/temp.png",
-          description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง"
-        },
-        {
-          name: "Eco Fabric",
-          price: 300,
-          image: "/temp.png",
-          description: "ผ้าผลิตจากเส้นใยรีไซเคิล เน้นความยั่งยืนและลดผลกระทบต่อสิ่งแวดล้อม"
-        },
-        {
-          name: "Cotton Fabric",
-          price: 250,
-          image: "/temp.png",
-          description: "ผ้าฝ้ายคุณภาพสูง สัมผัสนุ่ม ใส่สบาย เหมาะสำหรับเสื้อผ้าและงานแฟชั่น"
-        },
-        {
-          name: "Knitted Fabric",
-          price: 220,
-          image: "/temp.png",
-          description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง"
+          description: "ผ้าถักยืดหยุ่นดี เหมาะสำหรับเสื้อยืดและเสื้อผ้าลำลอง",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         }
       ]}
     />
@@ -109,37 +105,19 @@ export default function Product() {
           name: "Basic T-Shirt",
           price: 350,
           image: "/temp.png",
-          description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส"
+          description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         },
         {
           name: "Eco Hoodie",
           price: 890,
           image: "/temp.png",
-          description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก"
-        },
-        {
-          name: "Casual Shirt",
-          price: 590,
-          image: "/temp.png",
-          description: "เสื้อเชิ้ตลำลอง ดีไซน์ทันสมัย ใส่ได้ทั้งวันทำงานและวันพักผ่อน"
-        },
-        {
-          name: "Basic T-Shirt",
-          price: 350,
-          image: "/temp.png",
-          description: "เสื้อยืดดีไซน์เรียบง่าย ใส่สบาย เหมาะกับทุกโอกาส"
-        },
-        {
-          name: "Eco Hoodie",
-          price: 890,
-          image: "/temp.png",
-          description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก"
-        },
-        {
-          name: "Casual Shirt",
-          price: 590,
-          image: "/temp.png",
-          description: "เสื้อเชิ้ตลำลอง ดีไซน์ทันสมัย ใส่ได้ทั้งวันทำงานและวันพักผ่อน"
+          description: "ฮู้ดดี้จากผ้ารีไซเคิล ให้ความอบอุ่น พร้อมรักษ์โลก",
+          products: [
+            "OE Yarn เบอร์ 7", "OE Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 10", "Ring Card Yarn เบอร์ 20", "Ring Combed Yarn เบอร์ 30", "Ring Combed Yarn เบอร์ 40", 
+          ]
         }
       ]}
     />
