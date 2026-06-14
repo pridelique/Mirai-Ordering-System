@@ -1,11 +1,18 @@
 import ProductCard from "./ProductCard"
 import {useState} from "react"
+type SubProduct = {
+  name: string
+  price: number
+  image: string
+}
+
 type Product = {
   name: string
   price: number
   image: string
   description: string
-  products?: [string, number][]}
+  products?: SubProduct[]
+}
 
 export default function CategorySection({
   id,
