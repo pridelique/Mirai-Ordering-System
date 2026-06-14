@@ -1,4 +1,5 @@
 import ProductCard from "./ProductCard"
+import ProductPopup from "./ProductPopup"
 import {useState} from "react"
 type SubProduct = {
   name: string
@@ -37,6 +38,12 @@ export default function CategorySection({
             <ProductCard key={i} product={item} onOpen={() => setSelectedProduct(item)}/>
           ))}
         </div>
+        {selectedProduct && (
+          <ProductPopup
+            product={selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+          />
+        )}
 
       </div>
     </div>
