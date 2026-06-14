@@ -1,5 +1,5 @@
 import ProductCard from "./ProductCard"
-
+import {useState} from "react"
 type Product = {
   name: string
   price: number
@@ -16,6 +16,7 @@ export default function CategorySection({
   title: string
   items: Product[]
 }) {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   return (
     <div id={id} className="scroll-mt-24">
       <div className="max-w-7xl mx-auto px-10 lg:px-16">
@@ -26,7 +27,7 @@ export default function CategorySection({
 
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center mb-8">
           {items.map((item, i) => (
-            <ProductCard key={i} product={item} />
+            <ProductCard key={i} product={item} onOpen={() => setSelectedProduct(item)}/>
           ))}
         </div>
 

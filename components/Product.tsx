@@ -60,7 +60,7 @@ export default function Product() {
             ["DIY 75/72",0], 
             ["DIY 150/144",0],
             ["DIY  Doped Dyed 75/72",0], 
-            ["DDIY  Doped Dyed 150/48",0]
+            ["DIY  Doped Dyed 150/48",0]
           ]
         },
         {
