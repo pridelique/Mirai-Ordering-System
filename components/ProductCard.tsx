@@ -49,7 +49,7 @@ export default function ProductCard({ product, onOpen,
           onClick={onOpen}
           className="
             flex-1 font-bold text-[10px] py-2 rounded-sm transition
-            bg-indigo-500 hover:bg-indigo-400"
+            bg-gray-700 text-gray-400 cursor-pointer hover:bg-gray-600"
         >
           More Information
         </button>

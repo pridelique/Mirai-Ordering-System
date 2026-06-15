@@ -42,7 +42,7 @@
           ✕
         </button>
 
-        <div className="grid sm:grid-cols-2 gap-1 sm:gap-4">
+        <div className="sm:gap-2 grid sm:grid-cols-2">
 
           <div  className="flex items-center justify-center">
             <img
@@ -53,7 +53,7 @@
 
           <div>
 
-            <p className="sm:ml-5 mt-2 sm:mt-0 text-xs sm:text-sm text-left text-gray-300">
+            <p className="sm:ml-5 mt-5 sm:mt-0 text-xs sm:text-sm text-left text-gray-300">
               {product.description}
             </p>
 

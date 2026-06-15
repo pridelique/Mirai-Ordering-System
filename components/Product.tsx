@@ -1,8 +1,32 @@
 "use client"
+import { useState, useEffect } from "react"
 import SearchBar from "@/components/SearchBar"
 import CategorySection from "@/components/CategorySection"
+interface PriceMap {
+  [key: string]: number;
+}
 
 export default function Product() {
+  const [prices, setPrices] = useState<PriceMap>({});
+  useEffect(() => {
+    async function fetchPrices() {
+      try {
+        const res = await fetch('/api/prices');
+        const data = await res.json();
+        if (!data.error) {
+          setPrices(data);
+        }
+      } catch (err) {
+        console.error("Error fetching prices:", err);
+      }
+    }
+    fetchPrices();
+  }, []);
+  const getPrice = (productName: string, defaultPrice: number = 0): number => {
+    return prices[productName] !== undefined ? prices[productName] : defaultPrice;
+  };
+
+
   return (
     <>
       <div id="product" className="bg-gray-900 mt-8 scroll-mt-20">
@@ -33,12 +57,12 @@ export default function Product() {
             image: "/temp.png",
             description: "ด้ายฝ้ายธรรมชาติ",
             products: [
-              { name: "OE Yarn เบอร์ 7", price: 0, image: "/temp.png" },
-              { name: "OE Yarn เบอร์ 10", price: 0, image: "/temp.png" },
-              { name: "Ring Card Yarn เบอร์ 10", price: 0, image: "/temp.png" },
-              { name: "Ring Card Yarn เบอร์ 20", price: 0, image: "/temp.png" },
-              { name: "Ring Combed Yarn เบอร์ 30", price: 0, image: "/temp.png" },
-              { name: "Ring Combed Yarn เบอร์ 40", price: 0, image: "/temp.png" }
+              { name: "OE Yarn เบอร์ 7", price: getPrice("OE Yarn เบอร์ 7"), image: "/temp.png" },
+              { name: "OE Yarn เบอร์ 10", price: getPrice("OE Yarn เบอร์ 10"), image: "/temp.png" },
+              { name: "Ring Card Yarn เบอร์ 10", price: getPrice("Ring Card Yarn เบอร์ 10"), image: "/temp.png" },
+              { name: "Ring Card Yarn เบอร์ 20", price: getPrice("Ring Card Yarn เบอร์ 20"), image: "/temp.png" },
+              { name: "Ring Combed Yarn เบอร์ 30", price: getPrice("Ring Combed Yarn เบอร์ 30"), image: "/temp.png" },
+              { name: "Ring Combed Yarn เบอร์ 40", price: getPrice("Ring Combed Yarn เบอร์ 40"), image: "/temp.png" }
             ]
           },
           {
@@ -47,9 +71,9 @@ export default function Product() {
             image: "/temp.png",
             description: "ด้ายโพลีเอสเตอร์",
             products: [
-              { name: "NE เบอร์ 20/1", price: 0, image: "/temp.png" },
-              { name: "NE เบอร์ 30/1", price: 0, image: "/temp.png" },
-              { name: "NE เบอร์ 40/1", price: 0, image: "/temp.png" }
+              { name: "NE เบอร์ 20/1", price: getPrice("NE เบอร์ 20/1"), image: "/temp.png" },
+              { name: "NE เบอร์ 30/1", price: getPrice("NE เบอร์ 30/1"), image: "/temp.png" },
+              { name: "NE เบอร์ 40/1", price: getPrice("NE เบอร์ 40/1"), image: "/temp.png" }
             ]
           },
           {
@@ -58,11 +82,11 @@ export default function Product() {
             image: "/temp.png",
             description: "ด้ายโพลี DIY",
             products: [
-              { name: "DIY 50/72", price: 0, image: "/temp.png" },
-              { name: "DIY 75/72", price: 0, image: "/temp.png" },
-              { name: "DIY 150/144", price: 0, image: "/temp.png" },
-              { name: "DIY Doped Dyed 75/72", price: 0, image: "/temp.png" },
-              { name: "DIY Doped Dyed 150/48", price: 0, image: "/temp.png" }
+              { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/temp.png" },
+              { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/temp.png" },
+              { name: "DIY 150/144", price: getPrice("DIY 150/144"), image: "/temp.png" },
+              { name: "DIY Doped Dyed 75/72", price: getPrice("DIY Doped Dyed 75/72"), image: "/temp.png" },
+              { name: "DIY Doped Dyed 150/48", price: getPrice("DIY Doped Dyed 150/48"), image: "/temp.png" }
             ]
           },
           {
@@ -71,9 +95,9 @@ export default function Product() {
             image: "/temp.png",
             description: "ด้ายรีไซเคิล ผลิตจากขวดน้ำ PET Bottle",
             products: [
-              { name: "DIY 50/72", price: 0, image: "/temp.png" },
-              { name: "DIY 75/72", price: 0, image: "/temp.png" },
-              { name: "DIY 75/72/2", price: 0, image: "/temp.png" }
+              { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/temp.png" },
+              { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/temp.png" },
+              { name: "DIY 75/72/2", price: getPrice("DIY 75/72/2"), image: "/temp.png" }
             ]
           },
           {
@@ -82,7 +106,7 @@ export default function Product() {
             image: "/temp.png",
             description: "ด้ายพิเศษ",
             products: [
-              { name: "Functional Yarn", price: 0, image: "/temp.png" }
+              { name: "Functional Yarn", price: getPrice("Functional Yarn"), image: "/temp.png" }
             ]
           }
         ]}
@@ -99,7 +123,7 @@ export default function Product() {
             image: "/temp.png",
             description: "ผ้าทอ",
             products: [
-              { name: "Woven Fabric", price: 0, image: "/temp.png" }
+              { name: "Woven Fabric", price: getPrice("Woven Fabric"), image: "/temp.png" }
             ]
           },
           {
@@ -108,10 +132,10 @@ export default function Product() {
             image: "/temp.png",
             description: "ผ้าถัก",
             products: [
-              { name: "ผ้าเรียบ Poky Single Jersy", price: 0, image: "/temp.png" },
-              { name: "ผ้าจูติ PIQUE", price: 0, image: "/temp.png" },
-              { name: "ผ้าอินเตอร์ล็อค Interlock", price: 0, image: "/temp.png" },
-              { name: "ผ้า Drytech (Cotton Poly)", price: 0, image: "/temp.png" }
+              { name: "ผ้าเรียบ Poky Single Jersy", price: getPrice("ผ้าเรียบ Poky Single Jersy"), image: "/temp.png" },
+              { name: "ผ้าจูติ PIQUE", price: getPrice("ผ้าจูติ PIQUE"), image: "/temp.png" },
+              { name: "ผ้าอินเตอร์ล็อค Interlock", price: getPrice("ผ้าอินเตอร์ล็อค Interlock"), image: "/temp.png" },
+              { name: "ผ้า Drytech (Cotton Poly)", price: getPrice("ผ้า Drytech (Cotton Poly)"), image: "/temp.png" }
             ]
           }
         ]}
@@ -128,8 +152,8 @@ export default function Product() {
             image: "/temp.png",
             description: "เสื้อคอกลม",
             products: [
-              { name: "แบบ Cotton", price: 0, image: "/temp.png" },
-              { name: "แบบ Poly", price: 0, image: "/temp.png" }
+              { name: "แบบ Cotton", price: getPrice("แบบ Cotton"), image: "/temp.png" },
+              { name: "แบบ Poly", price: getPrice("แบบ Poly"), image: "/temp.png" }
             ]
           },
           {
@@ -138,7 +162,7 @@ export default function Product() {
             image: "/temp.png",
             description: "เสื้อโปโล",
             products: [
-              { name: "Drytech เสื้อโปโล", price: 0, image: "/temp.png" }
+              { name: "Drytech เสื้อโปโล", price: getPrice("Drytech เสื้อโปโล"), image: "/temp.png" }
             ]
           },
           {
@@ -147,8 +171,8 @@ export default function Product() {
             image: "/temp.png",
             description: "เสื้อโปโลและเสื้อคอกลม",
             products: [
-              { name: "เสื้อโปโล", price: 0, image: "/temp.png" },
-              { name: "เสื้อคอกลม", price: 0, image: "/temp.png" }
+              { name: "เสื้อโปโล", price: getPrice("เสื้อโปโล"), image: "/temp.png" },
+              { name: "เสื้อคอกลม", price: getPrice("เสื้อคอกลม"), image: "/temp.png" }
             ]
           },
           {
@@ -157,7 +181,7 @@ export default function Product() {
             image: "/temp.png",
             description: "เสื้อเชิ้ต",
             products: [
-              { name: "เสื้อเชิ้ต", price: 0, image: "/temp.png" }
+              { name: "เสื้อเชิ้ต", price: getPrice("เสื้อเชิ้ต"), image: "/temp.png" }
             ]
           },
           {
@@ -166,7 +190,7 @@ export default function Product() {
             image: "/temp.png",
             description: "เสื้อพิมพ์ลาย",
             products: [
-              { name: "เสื้อพิมพ์ลาย Custom", price: 0, image: "/temp.png" }
+              { name: "เสื้อพิมพ์ลาย Custom", price: getPrice("เสื้อพิมพ์ลาย Custom"), image: "/temp.png" }
             ]
           }
         ]}
