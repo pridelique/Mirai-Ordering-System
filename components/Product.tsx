@@ -82,9 +82,9 @@ export default function Product() {
             image: "/temp.png",
             description: "ด้ายโพลี DIY",
             products: [
-              { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/temp.png" },
-              { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/temp.png" },
-              { name: "DIY 150/144", price: getPrice("DIY 150/144"), image: "/temp.png" },
+              { name: "Poly DIY 50/72", price: getPrice("Poly DIY 50/72"), image: "/temp.png" },
+              { name: "Poly DIY 75/72", price: getPrice("Poly DIY 75/72"), image: "/temp.png" },
+              { name: "Poly DIY 150/144", price: getPrice("Poly DIY 150/144"), image: "/temp.png" },
               { name: "DIY Doped Dyed 75/72", price: getPrice("DIY Doped Dyed 75/72"), image: "/temp.png" },
               { name: "DIY Doped Dyed 150/48", price: getPrice("DIY Doped Dyed 150/48"), image: "/temp.png" }
             ]
