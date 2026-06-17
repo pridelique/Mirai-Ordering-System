@@ -1,30 +1,59 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const SHEET_ID = '1UJMYNqMcfV0TiH0oR5EOdM49pVS4jS3D_CSv3Hua1Bc';
+const TAB_NAME = 'Users';
+
+export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
     Credentials({
-      name: "Credentials",
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
-
-        const adminEmail = "admin@test.com"
-        const adminPassword = "password123"
-
-        if (credentials?.email === adminEmail && credentials?.password === adminPassword) {
-
-          return { id: "1", name: "Admin Mirai", email: adminEmail }
+        if (!credentials?.email || !credentials?.password) {
+          return null;
         }
-        
 
-        return null
+        try {
+          const checkUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${TAB_NAME}`;
+          const res = await fetch(checkUrl, { cache: 'no-store' }); 
+          const text = await res.text();
+          
+          const jsonData = JSON.parse(text.substring(47, text.length - 2));
+          const rows = jsonData.table.rows;
+
+
+          const matchedUserRow = rows.find((row: any) => row.c[1]?.v === credentials.email);
+
+          if (!matchedUserRow) {
+            return null;
+          }
+
+          const dbName = matchedUserRow.c[0]?.v;
+          const dbEmail = matchedUserRow.c[1]?.v;
+
+          const dbPassword = matchedUserRow.c[2]?.v ? matchedUserRow.c[2]?.v.toString() : "";
+
+          if (credentials.password === dbPassword) {
+            return {
+              id: dbEmail,
+              name: dbName,
+              email: dbEmail,
+            };
+          }
+
+          return null;
+
+        } catch (error) {
+          console.error("Login Auth Error:", error);
+          return null;
+        }
       }
     })
   ],
   pages: {
-    signIn: "/login", 
+    signIn: '/login',
   }
 })
