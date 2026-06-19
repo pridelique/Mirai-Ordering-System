@@ -27,7 +27,7 @@ export default function LoginPage() {
         setError("อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง")
         setIsLoading(false) 
       } else {
-        router.push("/product") 
+        router.push("/#about") 
       }
     } catch (err) {
       setError("เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง")

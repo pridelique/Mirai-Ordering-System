@@ -76,7 +76,7 @@ export default function Navbar() {
           <div className="text-white px-5">
 
             {/* desktop */}
-            <a href="#" className="hidden sm:block hover:text-gray-300">
+            <a href="/login" className="hidden sm:block hover:text-gray-300">
               Log in →
             </a>
 
@@ -193,7 +193,7 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="#"
+              href="/login"
               className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
               onClick={() => setMenuOpen(false)}
             >
