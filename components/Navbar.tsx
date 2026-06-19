@@ -3,11 +3,15 @@
 import Image from "next/image"
 import { useState } from "react"
 import Link from "next/link"
+import { useSession, signOut } from "next-auth/react"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileProductOpen, setMobileProductOpen] = useState(false)
+  const { data: session, status } = useSession()
+
+  if (status === "loading") return <div>Loading...</div>
 
   return (
     <>
@@ -76,9 +80,25 @@ export default function Navbar() {
           <div className="text-white px-5">
 
             {/* desktop */}
-            <a href="/login" className="hidden sm:block hover:text-gray-300">
-              Log in →
-            </a>
+            
+
+            <div>
+              {session ? (
+                <div className="hidden sm:block">
+                  <span>สวัสดี, {session.user?.name}</span>
+                  <button 
+                    onClick={() => signOut()} 
+                    className="hidden sm:block hover:text-gray-300"
+                  >
+                    Log Out
+                  </button>
+                </div>
+              ) : (
+                <Link href="/login" className="hidden sm:block hover:text-gray-300">
+                  Log In
+                </Link>
+              )}
+            </div>
 
             {/* mobile hamburger */}
             <button
@@ -191,14 +211,26 @@ export default function Navbar() {
                 <p className="ml-6">History</p>
               </Link>
             </div>
+            {session && <div className="py-2 ml-6 text-xs font-semibold text-gray-300">สวัสดี, {session.user?.name}</div>}
 
-            <Link
-              href="/login"
-              className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
-              onClick={() => setMenuOpen(false)}
-            >
-              <p className="ml-6">Log in</p>
-            </Link>
+            <div>
+              {session ? (
+                <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
+                  <button 
+                    onClick={() => signOut()} 
+                    className=" ml-6 block rounded-lg hover:bg-gray-700 transition"
+                  >
+                    Log Out
+                  </button>
+                </div>
+              ) : (
+                <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
+                <Link href="/login" className="ml-6">
+                  Log In
+                </Link>
+                </div>
+              )}
+            </div>
 
           </div>
         </div>
