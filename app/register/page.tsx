@@ -51,7 +51,7 @@ export default function RegisterPage() {
         }, 2000)
       }
     } catch (err) {
-      setError("เกิดข้อผิดพลาดทางเทคนิค กรุณาลองใหม่ภายหลัง")
+      setError("เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง")
       setIsLoading(false)
     }
   }
@@ -135,7 +135,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 mt-6
+            className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-6
               ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             {isLoading ? "Loading..." : "Register"}
