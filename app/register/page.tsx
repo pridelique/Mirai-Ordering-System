@@ -57,15 +57,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-900 px-4">
-      <div className="w-full max-w-md space-y-8 rounded-2xl bg-gray-800 p-8 shadow-xl border border-gray-700">
+    <div className="mt-8 flex min-h-screen items-center justify-center bg-gray-900 px-4">
+      <div className="px-6 bg-gray-800 p-4 rounded-lg text-white text-sm transition max-w-[300px] w-full border border-gray-600 hover:border-gray-400">
         
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-white">ลงทะเบียนสมาชิก</h2>
-          <p className="mt-2 text-sm text-gray-400">สร้างบัญชีผู้ใช้ใหม่สำหรับระบบ Mirai</p>
+          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">Register</h2>
         </div>
 
-        <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
+        <form className="mt-2" onSubmit={handleSubmit}>
           
           {error && (
             <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
@@ -79,14 +78,14 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <div className="space-y-4">
+          <div className="space-y-2 mb-2">
             <div>
-              <label className="text-sm font-medium text-gray-300 block mb-1">ชื่อ-นามสกุล</label>
+              <label className="tracking-tight text-sm text-gray-300 block">ชื่อ-นามสกุล</label>
               <input
                 type="text"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="สมชาย สายลม"
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                placeholder="โปรดกรอกชื่อ-นามสกุล"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 disabled={isLoading}
@@ -94,12 +93,12 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 block mb-1">อีเมล</label>
+              <label className="text-sm text-gray-300 block tracking-tight">อีเมล</label>
               <input
                 type="email"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="somchai@example.com"
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                placeholder="Mirai@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
@@ -107,11 +106,11 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 block mb-1">รหัสผ่าน (6 ตัวขึ้นไป)</label>
+              <label className="text-sm text-gray-300 block tracking-tight">รหัสผ่าน (6 ตัวขึ้นไป)</label>
               <input
                 type="password"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -120,11 +119,11 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-300 block mb-1">ยืนยันรหัสผ่านอีกครั้ง</label>
+              <label className="text-sm text-gray-300 block tracking-tight">ยืนยันรหัสผ่านอีกครั้ง</label>
               <input
                 type="password"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
                 placeholder="••••••••"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
@@ -136,15 +135,15 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className={`w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 mt-6
+            className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 mt-6
               ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           >
-            {isLoading ? "กำลังบันทึกข้อมูล..." : "ลงทะเบียนสมาชิก"}
+            {isLoading ? "Loading..." : "Register"}
           </button>
 
-          <div className="text-center text-sm pt-2">
+          <div className="text-right text-[10px] pt-2 mb-4">
             <a href="/login" className="text-gray-400 hover:text-white transition-colors">
-              ← กลับไปหน้าเข้าสู่ระบบ
+              ← Back To Log In
             </a>
           </div>
         </form>
