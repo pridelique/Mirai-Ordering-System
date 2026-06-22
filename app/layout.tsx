@@ -5,6 +5,7 @@ import { Inter } from "next/font/google"
 import { Manrope } from "next/font/google"
 import type { ReactNode } from "react"
 import { SessionProvider } from "next-auth/react"
+import { CartProvider } from "@/app/context/CartContext"
 
 import "./globals.css"
 
@@ -24,11 +25,14 @@ export default function RootLayout({
     <html lang="en">
       <body className={manrope.className}>
         <SessionProvider>
+          <CartProvider>
           <Navbar />
 
           <main className="p-0">
             {children}
           </main>
+
+          </CartProvider>
         </SessionProvider>
       </body>
     </html>
