@@ -1,11 +1,13 @@
 "use client"
-import { useState } from "react"
 
-export default function SearchBar() {
-  const [value, setValue] = useState("")
-  
+interface SearchBarProps {
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+export default function SearchBar({ value, onChange }: SearchBarProps) {
   return (
-    <form className="form">
+    <form className="form" onSubmit={(e) => e.preventDefault()}>
       <label>
         <input
           suppressHydrationWarning
@@ -14,7 +16,7 @@ export default function SearchBar() {
           placeholder="Search..."
           className="input"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={onChange}
         />
       </label>
 
@@ -25,7 +27,12 @@ export default function SearchBar() {
       <button
         type="button"
         className="close-btn"
-        onClick={() => setValue("")}
+        onClick={() => {
+          const event = {
+            target: { value: "" }
+          } as React.ChangeEvent<HTMLInputElement>;
+          onChange(event);
+        }}
       >
         ✕
       </button>
