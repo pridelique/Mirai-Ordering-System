@@ -71,7 +71,7 @@ export default function Navbar() {
               Cart
             </Link>
 
-            <Link href="#" className="hover:text-gray-300">
+            <Link href="/history" className="hover:text-gray-300">
               History
             </Link>
           </div>
@@ -204,7 +204,7 @@ export default function Navbar() {
               </Link>
 
               <Link
-                href="#"
+                href="/history"
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
