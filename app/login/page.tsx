@@ -18,9 +18,10 @@ export default function LoginPage() {
 
     try {
       const result = await signIn("credentials", {
-        redirect: false, 
+        redirect: false,
         email,
         password,
+        redirectTo: "/#about"
       })
 
       if (result?.error) {
@@ -28,6 +29,7 @@ export default function LoginPage() {
         setIsLoading(false) 
       } else {
         router.push("/#about") 
+        router.refresh()
       }
     } catch (err) {
       setError("เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง")

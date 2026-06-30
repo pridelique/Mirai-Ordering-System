@@ -1,8 +1,7 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
-
-const SHEET_ID = '1UJMYNqMcfV0TiH0oR5EOdM49pVS4jS3D_CSv3Hua1Bc';
-const TAB_NAME = 'Users';
+import { supabase } from "@/app/lib/supabase"
+import bcrypt from "bcryptjs"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -12,47 +11,73 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          return null;
-        }
-
         try {
-          const checkUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${TAB_NAME}`;
-          const res = await fetch(checkUrl, { cache: 'no-store' }); 
-          const text = await res.text();
-          
-          const jsonData = JSON.parse(text.substring(47, text.length - 2));
-          const rows = jsonData.table.rows;
+          const creds = credentials instanceof FormData 
+            ? Object.fromEntries(credentials) 
+            : credentials;
 
+          const email = creds?.email as string;
+          const password = creds?.password as string;
 
-          const matchedUserRow = rows.find((row: any) => row.c[1]?.v === credentials.email);
-
-          if (!matchedUserRow) {
+          if (!email || !password) {
+            console.log("Authorize Status: Missing email or password input.");
             return null;
           }
 
-          const dbName = matchedUserRow.c[0]?.v;
-          const dbEmail = matchedUserRow.c[1]?.v;
+          const { data: user, error } = await supabase
+            .from("users")
+            .select("*")
+            .eq("email", email)
+            .maybeSingle();
 
-          const dbPassword = matchedUserRow.c[2]?.v ? matchedUserRow.c[2]?.v.toString() : "";
-
-          if (credentials.password === dbPassword) {
-            return {
-              id: dbEmail,
-              name: dbName,
-              email: dbEmail,
-            };
+          if (error || !user) {
+            console.log("Authorize Status: User not found in Supabase.");
+            return null;
           }
 
-          return null;
+          const isValidPassword = await bcrypt.compare(
+            password,
+            user.password
+          );
+
+          if (!isValidPassword) {
+            console.log("Authorize Status: Password mismatch.");
+            return null;
+          }
+
+          return {
+            id: user.id.toString(),
+            name: user.name,
+            email: user.email,
+            address: user.address || "",
+          };
 
         } catch (error) {
-          console.error("Login Auth Error:", error);
+          console.error("Login Auth Error via Supabase:", error);
           return null;
         }
       }
     })
   ],
+  callbacks: {
+    async jwt({ token, user, trigger, session }) {
+      if (user) {
+        token.name = user.name;
+        token.address = (user as any).address;
+      }
+      if (trigger === "update" && session?.address !== undefined) {
+        token.address = session.address;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.name = token.name;
+        (session.user as any).address = token.address as string;
+      }
+      return session;
+    }
+  },
   pages: {
     signIn: '/login',
   }

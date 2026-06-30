@@ -9,6 +9,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
+  const [address, setAddress] = useState("")
   
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
@@ -33,10 +34,10 @@ export default function RegisterPage() {
     }
 
     try {
-      const res = await fetch("/api/auth/register", {
+        const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password, address }),
       })
 
       const data = await res.json()
@@ -50,14 +51,14 @@ export default function RegisterPage() {
           router.push("/login")
         }, 2000)
       }
-    } catch (err) {
-      setError("เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง")
+    } catch (err: any) {
+      setError(`เกิดข้อผิดพลาด: ${err.message || "กรุณาลองใหม่ภายหลัง"}`)
       setIsLoading(false)
     }
   }
 
   return (
-    <div className="mt-8 flex min-h-screen items-center justify-center bg-gray-900 px-4">
+    <div className="mt-20 mb-10 flex min-h-screen items-center justify-center bg-gray-900 px-4">
       <div className="px-6 bg-gray-800 p-4 rounded-lg text-white text-sm transition max-w-[300px] w-full border border-gray-600 hover:border-gray-400">
         
         <div className="text-center">
@@ -67,20 +68,20 @@ export default function RegisterPage() {
         <form className="mt-2" onSubmit={handleSubmit}>
           
           {error && (
-            <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
+            <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20 mb-3">
               ⚠️ {error}
             </div>
           )}
 
           {success && (
-            <div className="rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20">
+            <div className="rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20 mb-3">
               ✅ {success}
             </div>
           )}
 
           <div className="space-y-2 mb-2">
             <div>
-              <label className="tracking-tight text-sm text-gray-300 block">ชื่อ-นามสกุล</label>
+              <label className="text-sm text-gray-300 block tracking-tight">ชื่อ-นามสกุล</label>
               <input
                 type="text"
                 required
@@ -101,6 +102,18 @@ export default function RegisterPage() {
                 placeholder="Mirai@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+
+            <div>
+              <label className="text-sm text-gray-300 block tracking-tight">ที่อยู่จัดส่งสินค้า (กรอกภายหลังได้)</label>
+              <textarea
+                rows={2}
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 resize-none"
+                placeholder="บ้านเลขที่, ถนน, ตำบล..."
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
                 disabled={isLoading}
               />
             </div>

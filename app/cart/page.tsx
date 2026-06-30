@@ -24,8 +24,6 @@ export default function CartPage() {
   const router = useRouter()
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
-  const MY_PROMPTPAY_ID = "0812345678" 
-
   useEffect(() => {
     if (session?.user?.email) {
       fetchCart()
@@ -34,7 +32,9 @@ export default function CartPage() {
 
   const handleOpenPayment = () => {
     if (cart.length === 0) return alert("ไม่มีสินค้าในตะกร้าให้ชำระเงินครับ")
-    const payload = generatePromptPayPayload(MY_PROMPTPAY_ID, subtotal)
+    
+    const payload = generatePromptPayPayload(subtotal)
+    
     setQrValue(payload)
     setSlipFile(null)
     setPreviewUrl(null)
@@ -147,7 +147,7 @@ export default function CartPage() {
         <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           <div className="flex justify-between items-center text-xs font-semibold text-white">
             <p>Subtotal</p>
-            <p className="text-indigo-400">฿{subtotal}</p>
+            <p className="text-indigo-400">฿{subtotal.toLocaleString()}</p>
           </div>
           <button 
             onClick={handleOpenPayment}
@@ -181,12 +181,22 @@ export default function CartPage() {
                 </div>
               )}
 
-              <div className="flex flex-col items-center justify-center bg-white p-4 rounded-lg shadow-inner mb-4">
-                <div className="p-1 bg-white border border-gray-200 rounded">
-                  {qrValue && <QRCodeSVG value={qrValue} size={150} />}
+              {/* 🔳 กล่องครอบ QR Code รูปแบบใหม่: ครอปขอบขาวทิ้ง ดันภาพขยายเต็มพื้นที่ */}
+              <div className="flex flex-col items-center justify-center bg-white p-4 rounded-lg shadow-inner mb-4 w-full">
+                <div className="relative bg-white rounded-lg flex items-center justify-center overflow-hidden w-[180px] h-[180px] p-0 border border-gray-200 shadow-sm mx-auto">
+                  {qrValue && (
+                    <div className="absolute inset-0 flex items-center justify-center scale-1000 transform">
+                      <QRCodeSVG 
+                        value={qrValue} 
+                        size={180} 
+                        level="H" 
+                        marginSize={0} 
+                      />
+                    </div>
+                  )}
                 </div>
-                <div className="text-center mt-3 text-gray-900">
-                  <span className="text-[10px] text-gray-500 block font-medium leading-none">ยอดเงินทั้งหมด</span>
+                <div className="text-center mt-3 text-gray-900 border-t border-gray-100 pt-2 w-full">
+                  <span className="text-[10px] text-gray-500 block font-medium leading-none mb-1">ยอดเงินทั้งหมด</span>
                   <span className="text-xl font-extrabold text-indigo-600">฿{subtotal.toLocaleString()}</span>
                 </div>
               </div>

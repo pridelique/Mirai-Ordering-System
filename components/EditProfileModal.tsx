@@ -1,0 +1,172 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { useSession } from "next-auth/react"
+
+interface EditProfileModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
+  const { data: session, update } = useSession()
+  
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [address, setAddress] = useState("")
+  const [password, setPassword] = useState("")
+  
+  const [error, setError] = useState("")
+  const [success, setSuccess] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    if (session?.user && isOpen) {
+      setName(session.user.name || "")
+      setEmail(session.user.email || "")
+      setAddress((session.user as any).address || "")
+    }
+  }, [session, isOpen])
+
+  if (!isOpen) return null
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoading(true)
+    setError("")
+    setSuccess("")
+
+    try {
+      const res = await fetch("/api/user/update", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, address, password }),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        setError(data.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล")
+        setIsLoading(false)
+        return
+      }
+
+      setSuccess("บันทึกข้อมูลเรียบร้อยแล้ว!")
+      setPassword("")
+
+      setTimeout(async () => {
+        onClose() 
+        await update({
+          ...session,
+          user: {
+            ...session?.user,
+            name: name,
+            address: address,
+          }
+        })
+        setSuccess("")
+        setIsLoading(false)
+      }, 1200)
+
+    } catch (err) {
+      setError("เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง")
+      setIsLoading(false)
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-md px-4">
+      <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400">
+        
+        <div className="text-center">
+          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">Profile</h2>
+          <p className="text-[11px] text-gray-400 mt-1">อัปเดตข้อมูลโปรไฟล์และที่อยู่จัดส่งของคุณ</p>
+        </div>
+
+        <form className="mt-4" onSubmit={handleSubmit}>
+          
+          {error && (
+            <div className="mb-3 rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
+              ⚠️ {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="mb-3 rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20">
+              ✅ {success}
+            </div>
+          )}
+
+          <div className="space-y-2 mb-4">
+            <div>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">ชื่อ-นามสกุล</label>
+              <input
+                type="text"
+                required
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+
+            <div>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">อีเมล</label>
+              <input
+                type="email"
+                required
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 opacity-50 cursor-not-allowed"
+                value={email}
+                disabled={true}
+              />
+            </div>
+
+            <div>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">ที่อยู่สำหรับจัดส่ง</label>
+              <textarea
+                rows={2}
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 resize-none text-xs"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+
+            <div className="pt-1">
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">รหัสผ่านใหม่ (ไม่เปลี่ยนให้เว้นว่าง)</label>
+              <input
+                type="password"
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-2
+              ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
+          >
+            {isLoading ? "Loading..." : "Save Changes"}
+          </button>
+
+          <div className="text-center text-[10px] pt-3.5">
+            <button 
+              type="button"
+              onClick={onClose}
+              disabled={isLoading}
+              className="text-gray-400 hover:text-white transition-colors focus:outline-none bg-transparent border-0 cursor-pointer"
+            >
+              ← Cancel & Go Back
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  )
+}

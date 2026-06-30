@@ -4,11 +4,13 @@ import Image from "next/image"
 import { useState } from "react"
 import Link from "next/link"
 import { useSession, signOut } from "next-auth/react"
+import EditProfileModal from "@/components/EditProfileModal"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileProductOpen, setMobileProductOpen] = useState(false)
+  const [isEditOpen, setIsEditOpen] = useState(false)
   const { data: session, status } = useSession()
 
   if (status === "loading") return <div>Loading...</div>
@@ -18,8 +20,8 @@ export default function Navbar() {
       <header className="fixed top-0 left-0 w-full bg-gray-900 font-bold text-[10px] tracking-tight z-50 border-b border-gray-600">
         <nav className="mx-auto max-w-7xl py-4 flex items-center justify-between">
 
-          {/* LEFT */}
-          <div className="flex items-center px-5">
+          {/* LEFT (flex-1 เพื่อคุมพื้นที่ฝั่งซ้าย) */}
+          <div className="flex-1 flex items-center px-5">
             <Link href="/#about">
               <Image
                 src="/logo.png"
@@ -31,8 +33,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* CENTER (desktop only) */}
-          <div className="hidden sm:flex gap-9 text-white">
+          {/* CENTER (desktop only - จัดอยู่ตรงกลางหน้าจอเป๊ะ ๆ ไม่โดนเบียด) */}
+          <div className="hidden sm:flex flex-1 justify-center gap-9 text-white">
             <Link href="/#about" className="hover:text-gray-300">
               About
             </Link>
@@ -46,7 +48,7 @@ export default function Navbar() {
               </button>
 
               {open && (
-                <div className="border border-gray-600 absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium">
+                <div className="border border-gray-600 absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium left-1/2 -translate-x-1/2">
                   <Link href="/#product" className="block py-1 hover:text-gray-300">
                     Search
                   </Link>
@@ -76,19 +78,21 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* RIGHT */}
-          <div className="text-white px-5">
-
-            {/* desktop */}
-            
-
+          {/* RIGHT (flex-1 และ justify-end เพื่อดันปุ่มไปขวาสุด) */}
+          <div className="flex-1 flex justify-end text-white px-5">
             <div>
               {session ? (
-                <div className="hidden sm:block">
+                <div className="hidden sm:flex items-center gap-3">
                   <span>สวัสดี, {session.user?.name}</span>
+                  <button
+                    onClick={() => setIsEditOpen(true)}
+                    className="hover:text-gray-300 text-indigo-400"
+                  >
+                    แก้ไขโปรไฟล์
+                  </button>
                   <button 
                     onClick={() => signOut()} 
-                    className="hidden sm:block hover:text-gray-300"
+                    className="hover:text-gray-300"
                   >
                     Log Out
                   </button>
@@ -211,9 +215,23 @@ export default function Navbar() {
                 <p className="ml-6">History</p>
               </Link>
             </div>
-            {session && <div className="py-2 ml-6 text-xs font-semibold text-gray-300">สวัสดี, {session.user?.name}</div>}
+            
+            {session && (
+              <div className="py-2 ml-6 text-xs font-semibold text-gray-300 flex flex-col gap-2 items-start">
+                <div>สวัสดี, {session.user?.name}</div>
+                <button
+                  onClick={() => {
+                    setMenuOpen(false)
+                    setIsEditOpen(true)
+                  }}
+                  className="text-indigo-400 hover:text-indigo-300 transition"
+                >
+                  [ แก้ไขโปรไฟล์ ]
+                </button>
+              </div>
+            )}
 
-            <div>
+            <div className="mt-2">
               {session ? (
                 <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
                   <button 
@@ -225,9 +243,9 @@ export default function Navbar() {
                 </div>
               ) : (
                 <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
-                <Link href="/login" className="ml-6">
-                  Log In
-                </Link>
+                  <Link href="/login" className="ml-6">
+                    Log In
+                  </Link>
                 </div>
               )}
             </div>
@@ -235,6 +253,11 @@ export default function Navbar() {
           </div>
         </div>
       )}
+
+      <EditProfileModal 
+        isOpen={isEditOpen} 
+        onClose={() => setIsEditOpen(false)} 
+      />
     </>
   )
 }
