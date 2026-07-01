@@ -11,8 +11,9 @@ interface OrderHistoryItem {
   price: number
   quantity: number
   image?: string
-  status: string
+  status: "completed" | "confirmed" | "shipped" | string // รองรับสถานะที่ละเอียดขึ้น
   slip_url: string | null
+  shipping_address?: string | null // เพิ่มช่องแสดงที่อยู่จัดส่ง
   [key: string]: any 
 }
 
@@ -28,11 +29,12 @@ export default function HistoryPage() {
       setIsLoading(true)
       setError("")
       
+      // 🔍 ดึงทุกออเดอร์ที่จ่ายเงินแล้ว (completed), ตรวจสลิปแล้ว (confirmed) และ ส่งของแล้ว (shipped)
       const { data, error: supabaseError } = await supabase
         .from("cart")
         .select("*")
         .eq("user_email", email)
-        .eq("status", "completed")
+        .in("status", ["completed", "confirmed", "shipped"]) 
         .order("id", { ascending: false })
 
       if (supabaseError) throw supabaseError
@@ -60,11 +62,9 @@ export default function HistoryPage() {
 
   const getAndFormatDate = (item: OrderHistoryItem) => {
     const possibleDateStr = item.created_at || item.createdAt || item.updated_at || item.date
-    
     if (!possibleDateStr) return "ไม่ระบุวันที่"
     
     const parsedDate = new Date(possibleDateStr)
-    
     if (isNaN(parsedDate.getTime())) {
       return typeof possibleDateStr === "string" ? possibleDateStr.split("T")[0] : "ไม่ระบุวันที่"
     }
@@ -76,6 +76,36 @@ export default function HistoryPage() {
       hour: "2-digit",
       minute: "2-digit"
     })
+  }
+
+  // 🎨 ฟังก์ชันช่วยเลือกสีและข้อความของแต่ละ Status
+  const renderStatusBadge = (status: string) => {
+    switch (status) {
+      case "completed":
+        return (
+          <span className="text-[10px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded font-medium block w-max">
+            ⏳ รอตรวจสอบสลิป
+          </span>
+        )
+      case "confirmed":
+        return (
+          <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded font-medium block w-max">
+            ✓ ตรวจสอบสลิปสำเร็จ (เตรียมจัดส่ง)
+          </span>
+        )
+      case "shipped":
+        return (
+          <span className="text-[10px] text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded font-medium block w-max">
+            📦 จัดส่งสินค้าเรียบร้อยแล้ว
+          </span>
+        )
+      default:
+        return (
+          <span className="text-[10px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded font-medium block w-max">
+            {status}
+          </span>
+        )
+    }
   }
 
   return (
@@ -105,7 +135,7 @@ export default function HistoryPage() {
             </div>
           ) : orders.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-sm text-gray-400">คุณยังไม่มีประวัติการชำระเงินที่สำเร็จในระบบขณะนี้</p>
+              <p className="text-sm text-gray-400">คุณยังไม่มีประวัติการชำระเงินหรือสั่งซื้อในระบบขณะนี้</p>
               <button 
                 onClick={() => router.push("/")}
                 className="mt-4 text-xs font-semibold text-indigo-400 hover:text-indigo-300 underline bg-transparent border-0 cursor-pointer"
@@ -133,24 +163,34 @@ export default function HistoryPage() {
                         <div className="flex items-start justify-between text-xs font-semibold text-white">
                           <h3 className="truncate pr-2">{item.item_name}</h3>
                         </div>
-                        <p className="text-[10px] text-gray-400 mt-1">Qty {item.quantity}</p>
-                        <p className="text-[10px] text-emerald-400 mt-0.5 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded w-max">
-                          ✓ ชำระเงินเรียบร้อยแล้ว
-                        </p>
+                        <p className="text-[10px] text-gray-400 mt-0.5">Qty {item.quantity}</p>
+                        
+                        {/* 🏷️ แสดงป้ายสเตตัสแยกสีตามกระบวนการส่ง */}
+                        <div className="mt-2">
+                          {renderStatusBadge(item.status)}
+                        </div>
+
+                        {/* 🏠 แสดงที่อยู่จัดส่งพ่วงท้ายเข้าไปด้านล่างเพื่อให้ลูกค้าอุ่นใจ */}
+                        {item.shipping_address && (
+                          <p className="text-[10px] text-gray-400 mt-2 bg-gray-800/50 p-1.5 rounded border border-gray-700 max-w-md truncate">
+                            📍 ที่อยู่จัดส่ง: <span className="text-gray-300">{item.shipping_address}</span>
+                          </p>
+                        )}
                       </div>
                       
-                      <div className="mt-2 sm:mt-0">
+                      <div className="mt-3">
                         <p className="text-[9px] text-gray-500">รหัสออเดอร์: #{item.id}</p>
                         <p className="text-[9px] text-gray-400">วันที่ซื้อ: {getAndFormatDate(item)}</p> 
                       </div>
                     </div>
                   </div>
 
+                  {/* ฝั่งขวา: ยอดรวม และ รูปสลิปโอนเงิน */}
                   <div className="flex flex-col items-end justify-between self-stretch h-full min-w-[100px]">
                     <p className="text-xs font-bold text-indigo-400">฿{(item.price * item.quantity).toLocaleString()}</p>
                     
                     {item.slip_url ? (
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 border border-gray-600 rounded-lg overflow-hidden bg-gray-950 relative group">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 border border-gray-600 rounded-lg overflow-hidden bg-gray-950 relative group mt-2">
                         <img 
                           src={item.slip_url} 
                           alt="Slip Attachment" 
@@ -166,7 +206,7 @@ export default function HistoryPage() {
                         </a>
                       </div>
                     ) : (
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 border border-dashed border-gray-700 rounded-lg flex items-center justify-center bg-gray-950">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 border border-dashed border-gray-700 rounded-lg flex items-center justify-center bg-gray-950 mt-2">
                         <span className="text-[8px] text-gray-600 text-center">ไม่มีสลิป</span>
                       </div>
                     )}

@@ -21,6 +21,10 @@ export default function CartPage() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
 
+  // 🏠 State ตัวเลือกที่อยู่จัดส่ง
+  const [addressOption, setAddressOption] = useState<"profile" | "custom">("profile")
+  const [customAddress, setCustomAddress] = useState("")
+
   const router = useRouter()
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
@@ -32,6 +36,9 @@ export default function CartPage() {
 
   const handleOpenPayment = () => {
     if (cart.length === 0) return alert("ไม่มีสินค้าในตะกร้าให้ชำระเงินครับ")
+    if (addressOption === "custom" && !customAddress.trim()) {
+      return alert("กรุณากรอกที่อยู่จัดส่งที่ต้องการให้เรียบร้อยก่อนครับ")
+    }
     
     const payload = generatePromptPayPayload(subtotal)
     
@@ -60,10 +67,29 @@ export default function CartPage() {
     setError("")
     setSuccess("")
     try {
+      let finalAddress = ""
+
+      // 🔍 ดึงข้อมูลที่อยู่ตามออปชันที่เลือก
+      if (addressOption === "profile") {
+        const { data: userData, error: userError } = await supabase
+          .from("users")
+          .select("address")
+          .eq("email", session.user.email)
+          .single()
+
+        if (userError || !userData?.address) {
+          throw new Error("ไม่พบที่อยู่ในโปรไฟล์ของคุณ กรุณาเลือกเปลี่ยนเป็น 'กำหนดที่อยู่เอง'")
+        }
+        finalAddress = userData.address
+      } else {
+        finalAddress = customAddress
+      }
+
+      // 📤 1. อัปโหลดรูปสลิปไปยัง Storage
       const fileExt = slipFile.name.split('.').pop()
       const fileName = `${session.user.email}_${Date.now()}.${fileExt}`
 
-      const { data: uploadData, error: uploadError } = await supabase.storage
+      const { error: uploadError } = await supabase.storage
         .from('slips')
         .upload(fileName, slipFile)
 
@@ -73,11 +99,13 @@ export default function CartPage() {
         .from('slips')
         .getPublicUrl(fileName)
 
+      // 📝 2. อัปเดตข้อมูลเข้าตาราง cart ของ user คนนี้ทันที
       const { error: updateError } = await supabase
         .from("cart")
         .update({ 
           status: "completed",
-          slip_url: publicUrl 
+          slip_url: publicUrl,
+          shipping_address: finalAddress 
         })
         .eq("user_email", session.user.email)
         .eq("status", "pending")
@@ -94,7 +122,7 @@ export default function CartPage() {
 
     } catch (err: any) {
       console.error("Upload Error Detail:", err)
-      setError("เกิดข้อผิดพลาดในการอัปโหลดไฟล์หรือบันทึกข้อมูล กรุณาลองใหม่")
+      setError(err.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่")
     } finally {
       setIsSending(false)
     }
@@ -111,6 +139,7 @@ export default function CartPage() {
           )}
         </div>
 
+        {/* ตะกร้าสินค้า */}
         <div className="mt-0 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           {cart.length === 0 ? (
             <div className="text-center py-12">
@@ -144,6 +173,50 @@ export default function CartPage() {
           )}
         </div>
 
+        {/* 🚛 กล่องเลือกที่อยู่จัดส่งสินค้า */}
+        <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
+          <h3 className="text-sm font-semibold text-white mb-4">ข้อมูลการจัดส่งสินค้า</h3>
+          
+          <div className="space-y-3">
+            <label className="flex items-center space-x-3 cursor-pointer">
+              <input 
+                type="radio" 
+                name="addressOption" 
+                value="profile"
+                checked={addressOption === "profile"}
+                onChange={() => setAddressOption("profile")}
+                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700"
+              />
+              <span className="text-xs text-gray-200">ส่งตามที่อยู่โปรไฟล์ตัวเอง (ระบบจะดึงอัตโนมัติจากฐานข้อมูล)</span>
+            </label>
+
+            <label className="flex items-center space-x-3 cursor-pointer">
+              <input 
+                type="radio" 
+                name="addressOption" 
+                value="custom"
+                checked={addressOption === "custom"}
+                onChange={() => setAddressOption("custom")}
+                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700"
+              />
+              <span className="text-xs text-gray-200">กำหนดและพิมพ์ที่อยู่จัดส่งใหม่เอง</span>
+            </label>
+          </div>
+
+          {addressOption === "custom" && (
+            <div className="mt-4">
+              <textarea
+                rows={3}
+                value={customAddress}
+                onChange={(e) => setCustomAddress(e.target.value)}
+                placeholder="กรอกชื่อ-นามสกุล เบอร์โทรศัพท์ และที่อยู่สำหรับจัดส่งให้ละเอียด..."
+                className="w-full rounded-md border border-gray-600 bg-gray-800 p-2.5 text-xs text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* ยอดรวมและปุ่มชำระเงิน */}
         <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           <div className="flex justify-between items-center text-xs font-semibold text-white">
             <p>Subtotal</p>
@@ -159,6 +232,7 @@ export default function CartPage() {
         </div>
       </div>
 
+      {/* QR Code Modal Popup */}
       {showQRModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/80 backdrop-blur-sm px-4">
           <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400">
@@ -181,7 +255,7 @@ export default function CartPage() {
                 </div>
               )}
 
-              {/* 🔳 กล่องครอบ QR Code รูปแบบใหม่: ครอปขอบขาวทิ้ง ดันภาพขยายเต็มพื้นที่ */}
+              {/* 🔳 ส่วนกล่องครอบ QR Code ปรับกลับมาเป็นสเปกเดิม scale-1000 ให้เรียบร้อยครับ */}
               <div className="flex flex-col items-center justify-center bg-white p-4 rounded-lg shadow-inner mb-4 w-full">
                 <div className="relative bg-white rounded-lg flex items-center justify-center overflow-hidden w-[180px] h-[180px] p-0 border border-gray-200 shadow-sm mx-auto">
                   {qrValue && (

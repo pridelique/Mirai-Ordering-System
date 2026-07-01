@@ -19,10 +19,8 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 w-full bg-gray-900 font-bold text-[10px] tracking-tight z-50 border-b border-gray-600">
         <nav className="mx-auto max-w-7xl py-4 flex items-center justify-between">
-
-          {/* LEFT (flex-1 เพื่อคุมพื้นที่ฝั่งซ้าย) */}
-          <div className="flex-1 flex items-center px-5">
-            <Link href="/#about">
+          <div className="flex-1 flex items-center gap-4 px-5">
+            <Link href="/#about" className="shrink-0">
               <Image
                 src="/logo.png"
                 alt="logo"
@@ -31,10 +29,15 @@ export default function Navbar() {
                 className="invert"
               />
             </Link>
+            
+            {session && (
+              <span className="text-white text-[10px] truncate sm:max-w-none">
+                Hello, {session.user?.name}
+              </span>
+            )}
           </div>
 
-          {/* CENTER (desktop only - จัดอยู่ตรงกลางหน้าจอเป๊ะ ๆ ไม่โดนเบียด) */}
-          <div className="hidden sm:flex flex-1 justify-center gap-9 text-white">
+          <div className="hidden sm:flex justify-center gap-9 text-white">
             <Link href="/#about" className="hover:text-gray-300">
               About
             </Link>
@@ -48,17 +51,25 @@ export default function Navbar() {
               </button>
 
               {open && (
-                <div className="border border-gray-600 absolute bg-gray-800 p-4 rounded-xl mt-2 w-48 font-medium left-1/2 -translate-x-1/2">
-                  <Link href="/#product" className="block py-1 hover:text-gray-300">
+                <div className="border border-gray-600 absolute bg-gray-800  p-4 rounded-xl mt-2 w-48 font-medium left-1/2 -translate-x-1/2 ">
+                  
+                  <button
+                    onClick={() => setOpen(false)}
+                    className="absolute top-4 right-5 text-gray-400 hover:text-white transition font-bold text-[11px] bg-transparent border-0 cursor-pointer"
+                  >
+                    ✕
+                  </button>
+
+                  <Link href="/#product" className="block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
                     Search
                   </Link>
-                  <Link href="/#yarn" className="mt-3 block py-1 hover:text-gray-300">
+                  <Link href="/#yarn" className="mt-3 block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
                     เส้นด้าย
                   </Link>
-                  <Link href="/#fabric" className="block py-1 hover:text-gray-300">
+                  <Link href="/#fabric" className="block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
                     ผ้าทอ
                   </Link>
-                  <Link href="/#clothing" className="block py-1 hover:text-gray-300">
+                  <Link href="/#clothing" className="block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
                     เสื้อผ้า
                   </Link>
                 </div>
@@ -78,17 +89,15 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* RIGHT (flex-1 และ justify-end เพื่อดันปุ่มไปขวาสุด) */}
-          <div className="flex-1 flex justify-end text-white px-5">
+          <div className="flex-1 flex justify-end text-white px-5 font-bold tracking-tight">
             <div>
               {session ? (
                 <div className="hidden sm:flex items-center gap-3">
-                  <span>สวัสดี, {session.user?.name}</span>
                   <button
                     onClick={() => setIsEditOpen(true)}
-                    className="hover:text-gray-300 text-indigo-400"
+                    className="hover:text-gray-300 "
                   >
-                    แก้ไขโปรไฟล์
+                    Edit Profile
                   </button>
                   <button 
                     onClick={() => signOut()} 
@@ -104,7 +113,6 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* mobile hamburger */}
             <button
               onClick={() => setMenuOpen(true)}
               className="sm:hidden flex flex-col justify-center gap-1"
@@ -145,7 +153,6 @@ export default function Navbar() {
                 <p className="ml-6">About</p>
               </Link>
 
-              {/* Product dropdown */}
               <div>
                 <button
                   onClick={() => setMobileProductOpen(!mobileProductOpen)}
@@ -216,20 +223,22 @@ export default function Navbar() {
               </Link>
             </div>
             
-            {session && (
-              <div className="py-2 ml-6 text-xs font-semibold text-gray-300 flex flex-col gap-2 items-start">
-                <div>สวัสดี, {session.user?.name}</div>
-                <button
-                  onClick={() => {
-                    setMenuOpen(false)
-                    setIsEditOpen(true)
-                  }}
-                  className="text-indigo-400 hover:text-indigo-300 transition"
-                >
-                  [ แก้ไขโปรไฟล์ ]
-                </button>
-              </div>
-            )}
+            
+            <div className="mt-2">
+              {session && (
+                <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false)
+                      setIsEditOpen(true)
+                    }}
+                    className="ml-6 block rounded-lg hover:bg-gray-700 transition"
+                  >
+                    Edit Profile
+                  </button>
+                </div>
+              )}
+            </div>
 
             <div className="mt-2">
               {session ? (
