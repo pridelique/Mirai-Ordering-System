@@ -1,3 +1,4 @@
+"use client"
 export default function About() {
   return (
   <>
@@ -25,7 +26,9 @@ export default function About() {
           {/* ITEM */}
           <div className="relative pl-14">
             <div className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-lg bg-gray-700 text-white">
-              🌱
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v13.5m0 0a3.375 3.375 0 1 0 3.375-3.375H12m0 3.375a3.375 3.375 0 1 1-3.375-3.375H12M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9a9 9 0 0 1-9 9c-4.97 0-9-4.03-9-9Z" />
+                </svg>
             </div>
             <h3 className="text-xs font-semibold text-white">
               Eco-Friendly Materials
@@ -37,7 +40,9 @@ export default function About() {
 
           <div className="relative pl-14">
             <div className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-lg bg-gray-700 text-white">
-              🧵
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h18M3 20h18M6 4v16M18 4v16M9 7h6M9 11h6M9 15h6" />
+                </svg>
             </div>
             <h3 className="text-xs font-semibold text-white">
               Premium Quality Fabric
@@ -49,7 +54,9 @@ export default function About() {
 
           <div className="relative pl-14">
             <div className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-lg bg-gray-700 text-white">
-              🏭
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 21V6a2.25 2.25 0 0 1 2.25-2.25h9a2.25 2.25 0 0 1 2.25 2.25v15M9 7.5h1.5M9 10.5h1.5M9 13.5h1.5M13.5 7.5H15M13.5 10.5H15M13.5 13.5H15" />
+                </svg>
             </div>
             <h3 className="text-xs font-semibold text-white">
               Reliable Production
@@ -61,7 +68,9 @@ export default function About() {
 
           <div className="relative pl-14">
             <div className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-lg bg-gray-700 text-white">
-              📦
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
             </div>
             <h3 className="text-xs font-semibold text-white">
               Versatile Products

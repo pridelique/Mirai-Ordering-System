@@ -256,7 +256,7 @@ export default function CartPage() {
               )}
 
               {/* 🔳 ส่วนกล่องครอบ QR Code ปรับกลับมาเป็นสเปกเดิม scale-1000 ให้เรียบร้อยครับ */}
-              <div className="flex flex-col items-center justify-center bg-white p-4 rounded-lg shadow-inner mb-4 w-full">
+              <div className="mx-auto flex flex-col items-center justify-center bg-white pt-4 pb-2 rounded-lg shadow-inner mb-4 w-full max-w-[220px]">
                 <div className="relative bg-white rounded-lg flex items-center justify-center overflow-hidden w-[180px] h-[180px] p-0 border border-gray-200 shadow-sm mx-auto">
                   {qrValue && (
                     <div className="absolute inset-0 flex items-center justify-center scale-1000 transform">
@@ -269,8 +269,8 @@ export default function CartPage() {
                     </div>
                   )}
                 </div>
-                <div className="text-center mt-3 text-gray-900 border-t border-gray-100 pt-2 w-full">
-                  <span className="text-[10px] text-gray-500 block font-medium leading-none mb-1">ยอดเงินทั้งหมด</span>
+                <div className="text-center  text-gray-900 border-t border-gray-100 pt-2 w-full">
+                  
                   <span className="text-xl font-extrabold text-indigo-600">฿{subtotal.toLocaleString()}</span>
                 </div>
               </div>

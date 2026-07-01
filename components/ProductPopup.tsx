@@ -46,45 +46,116 @@ export default function ProductPopup({
   }
 
   return (
-    <div className="fixed max-h-1xl inset-0 z-50 bg-black/70 flex items-center justify-center p-10">
-      <div className="bg-gray-900 rounded-xl w-full md:max-w-2xl p-8 relative border border-gray-600">
-        <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
-        <div className="sm:gap-2 grid sm:grid-cols-2">
+      <div className="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-10">
+      
+      <div className="bg-gray-800 rounded-lg w-full md:max-w-2xl p-6 sm:p-8 relative border border-gray-600 hover:border-gray-400 text-white text-sm transition-all duration-200 shadow-xl">
+        
+        <button 
+          onClick={onClose} 
+          className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors text-md focus:outline-none"
+        >
+          ✕
+        </button>
+
+        <div className="gap-6 grid sm:grid-cols-2">
           <div className="flex items-center justify-center">
-            <img src={selectedSubProduct?.image || product.image} className="w-full h-40 sm:h-80 object-cover rounded-lg" />
+            <img 
+              src={selectedSubProduct?.image || product.image} 
+              className="w-full h-48 sm:h-72 object-cover rounded-lg border border-gray-700 shadow-inner" 
+              alt={product.name}
+            />
           </div>
-          <div>
-            <p className="sm:ml-5 mt-5 sm:mt-0 text-xs sm:text-sm text-left text-gray-300">{product.description}</p>
-            <h2 className="sm:ml-5 text-2xl sm:text-3xl text-left font-semibold tracking-tight text-white">{product.name}</h2>
-            <div className="sm:ml-5 mt-3">
-              <p className="text-xs sm:text-sm text-left mb-2">Select Product</p>
-              <div className="flex flex-wrap gap-2">
-                {product.products?.map((item) => (
-                  <button
-                    key={item.name}
-                    onClick={() => setSelectedSubProduct(item)}
-                    className={`px-2 py-1.5 text-sm border text-[10px] rounded-sm transition ${selectedSubProduct?.name === item.name ? "bg-indigo-500 border-indigo-500 text-white" : "bg-gray-800 border-gray-700 text-gray-300"}`}
+
+          <div className="flex flex-col justify-between">
+            <div>
+              <p className="text-[11px] text-gray-400 tracking-tight mb-1">
+                {product.description}
+              </p>
+              
+              <h2 className="text-2xl font-semibold tracking-tight text-white mb-4">
+                {product.name}
+              </h2>
+
+              {product.products && product.products.length > 0 && (
+                <div className="mt-3">
+                  <label className="text-sm text-gray-300 block tracking-tight mb-2">
+                    Select Product
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {product.products.map((item) => {
+                      const isSelected = selectedSubProduct?.name === item.name
+                      return (
+                        <button
+                          key={item.name}
+                          onClick={() => setSelectedSubProduct(item)}
+                          className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all duration-200 focus:outline-none ${
+                            isSelected
+                              ? "bg-indigo-500 border-indigo-500 text-white shadow-sm"
+                              : "bg-gray-700 border-gray-600 text-gray-300 hover:border-gray-400 hover:text-white"
+                          }`}
+                        >
+                          {item.name}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6 space-y-4">
+              <div className="flex items-baseline justify-between border-t border-gray-700/50 pt-3">
+                <span className="text-xs text-gray-400">Total Price</span>
+                <p className="text-xl font-semibold text-indigo-400">
+                  ฿{(selectedSubProduct?.price ?? product.price) * qty}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                
+                <div className="flex items-center border border-gray-600 bg-gray-700 rounded-lg overflow-hidden h-10 transition-colors duration-200 hover:border-gray-400">
+                  <button 
+                    type="button"
+                    onClick={() => setQty(Math.max(0, qty - 1))} 
+                    className="px-3 h-full hover:bg-gray-600 text-gray-300 hover:text-white transition-colors font-semibold"
                   >
-                    {item.name}
+                    -
                   </button>
-                ))}
+                  <span className="w-8 text-center font-semibold text-sm select-none">
+                    {qty}
+                  </span>
+                  <button 
+                    type="button"
+                    onClick={() => setQty(qty + 1)} 
+                    className="px-3 h-full hover:bg-gray-600 text-gray-300 hover:text-white transition-colors font-semibold"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button 
+                  onClick={handleConfirmAdd} 
+                  disabled={qty === 0} 
+                  className={`flex-1 h-10 rounded-lg bg-indigo-500 px-4 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:bg-gray-700 disabled:text-gray-400 disabled:cursor-not-allowed disabled:opacity-50`}
+                >
+                  Add to cart
+                </button>
               </div>
-            </div>
-            <div className="sm:ml-5 mt-6">
-              <p className="text-xl font-semibold text-indigo-400">฿{(selectedSubProduct?.price ?? product.price) * qty}</p>
-            </div>
-            <div className="sm:ml-5 mt-4 flex items-center gap-2">
-              <button onClick={handleConfirmAdd} disabled={qty === 0} className="flex-1 font-bold text-[10px] py-1.5 rounded-sm transition bg-indigo-500 hover:bg-indigo-400 text-white disabled:bg-gray-700 disabled:text-gray-400 disabled:cursor-not-allowed">
-                Add to cart
-              </button>
-              <div className="flex items-center border border-gray-600 bg-gray-700 rounded-md overflow-hidden text-[10px]">
-                <button onClick={() => setQty(Math.max(0, qty - 1))} className="px-2 py-1.5 hover:bg-gray-600">-</button>
-                <span className="w-8 flex items-center justify-center font-bold">{qty}</span>
-                <button onClick={() => setQty(qty + 1)} className="px-2 py-1.5 hover:bg-gray-600">+</button>
+
+              <div className="text-center text-[10px] pt-1">
+                <button 
+                  type="button"
+                  onClick={onClose}
+                  className="text-gray-400 hover:text-white transition-colors focus:outline-none bg-transparent border-0 cursor-pointer"
+                >
+                  ← Cancel & Go Back
+                </button>
               </div>
+
             </div>
           </div>
         </div>
+
       </div>
     </div>
   )
