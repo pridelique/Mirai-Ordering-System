@@ -11,9 +11,9 @@ interface OrderHistoryItem {
   price: number
   quantity: number
   image?: string
-  status: "completed" | "confirmed" | "shipped" | string // รองรับสถานะที่ละเอียดขึ้น
+  status: "completed" | "confirmed" | "shipped" | string 
   slip_url: string | null
-  shipping_address?: string | null // เพิ่มช่องแสดงที่อยู่จัดส่ง
+  shipping_address?: string | null 
   [key: string]: any 
 }
 
@@ -29,7 +29,7 @@ export default function HistoryPage() {
       setIsLoading(true)
       setError("")
       
-      // 🔍 ดึงทุกออเดอร์ที่จ่ายเงินแล้ว (completed), ตรวจสลิปแล้ว (confirmed) และ ส่งของแล้ว (shipped)
+      // จ่ายเงินแล้ว (completed), ตรวจสลิปแล้ว (confirmed) และ ส่งของแล้ว (shipped)
       const { data, error: supabaseError } = await supabase
         .from("cart")
         .select("*")
@@ -78,7 +78,6 @@ export default function HistoryPage() {
     })
   }
 
-  // 🎨 ฟังก์ชันช่วยเลือกสีและข้อความของแต่ละ Status
   const renderStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
@@ -165,12 +164,10 @@ export default function HistoryPage() {
                         </div>
                         <p className="text-[10px] text-gray-400 mt-0.5">Qty {item.quantity}</p>
                         
-                        {/* 🏷️ แสดงป้ายสเตตัสแยกสีตามกระบวนการส่ง */}
                         <div className="mt-2">
                           {renderStatusBadge(item.status)}
                         </div>
 
-                        {/* 🏠 แสดงที่อยู่จัดส่งพ่วงท้ายเข้าไปด้านล่างเพื่อให้ลูกค้าอุ่นใจ */}
                         {item.shipping_address && (
                           <p className="text-[10px] text-gray-400 mt-2 bg-gray-800/50 p-1.5 rounded border border-gray-700 max-w-md truncate">
                             📍 ที่อยู่จัดส่ง: <span className="text-gray-300">{item.shipping_address}</span>
@@ -185,7 +182,6 @@ export default function HistoryPage() {
                     </div>
                   </div>
 
-                  {/* ฝั่งขวา: ยอดรวม และ รูปสลิปโอนเงิน */}
                   <div className="flex flex-col items-end justify-between self-stretch h-full min-w-[100px]">
                     <p className="text-xs font-bold text-indigo-400">฿{(item.price * item.quantity).toLocaleString()}</p>
                     
@@ -218,7 +214,6 @@ export default function HistoryPage() {
           )}
         </div>
 
-        {/* ปุ่มกลับหน้า Cart */}
         <div className="mt-6 flex justify-end">
           <button 
             onClick={() => router.push("/cart")}

@@ -21,7 +21,6 @@ export default function CartPage() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
 
-  // 🏠 State ตัวเลือกที่อยู่จัดส่ง
   const [addressOption, setAddressOption] = useState<"profile" | "custom">("profile")
   const [customAddress, setCustomAddress] = useState("")
 
@@ -69,7 +68,6 @@ export default function CartPage() {
     try {
       let finalAddress = ""
 
-      // 🔍 ดึงข้อมูลที่อยู่ตามออปชันที่เลือก
       if (addressOption === "profile") {
         const { data: userData, error: userError } = await supabase
           .from("users")
@@ -85,7 +83,6 @@ export default function CartPage() {
         finalAddress = customAddress
       }
 
-      // 📤 1. อัปโหลดรูปสลิปไปยัง Storage
       const fileExt = slipFile.name.split('.').pop()
       const fileName = `${session.user.email}_${Date.now()}.${fileExt}`
 
@@ -99,7 +96,6 @@ export default function CartPage() {
         .from('slips')
         .getPublicUrl(fileName)
 
-      // 📝 2. อัปเดตข้อมูลเข้าตาราง cart ของ user คนนี้ทันที
       const { error: updateError } = await supabase
         .from("cart")
         .update({ 
@@ -173,7 +169,7 @@ export default function CartPage() {
           )}
         </div>
 
-        {/* 🚛 กล่องเลือกที่อยู่จัดส่งสินค้า */}
+        {/* กล่องเลือกที่อยู่จัดส่งสินค้า */}
         <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           <h3 className="text-sm font-semibold text-white mb-4">ข้อมูลการจัดส่งสินค้า</h3>
           
@@ -232,7 +228,6 @@ export default function CartPage() {
         </div>
       </div>
 
-      {/* QR Code Modal Popup */}
       {showQRModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/80 backdrop-blur-sm px-4">
           <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400">
@@ -255,7 +250,6 @@ export default function CartPage() {
                 </div>
               )}
 
-              {/* 🔳 ส่วนกล่องครอบ QR Code ปรับกลับมาเป็นสเปกเดิม scale-1000 ให้เรียบร้อยครับ */}
               <div className="mx-auto flex flex-col items-center justify-center bg-white pt-4 pb-2 rounded-lg shadow-inner mb-4 w-full max-w-[220px]">
                 <div className="relative bg-white rounded-lg flex items-center justify-center overflow-hidden w-[180px] h-[180px] p-0 border border-gray-200 shadow-sm mx-auto">
                   {qrValue && (
@@ -269,7 +263,7 @@ export default function CartPage() {
                     </div>
                   )}
                 </div>
-                <div className="text-center  text-gray-900 border-t border-gray-100 pt-2 w-full">
+                <div className="text-center text-gray-900 border-t border-gray-100 pt-2 w-full">
                   
                   <span className="text-xl font-extrabold text-indigo-600">฿{subtotal.toLocaleString()}</span>
                 </div>

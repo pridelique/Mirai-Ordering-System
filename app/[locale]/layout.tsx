@@ -7,7 +7,7 @@ import type { ReactNode } from "react"
 import { SessionProvider } from "next-auth/react"
 import { CartProvider } from "@/app/context/CartContext"
 
-import "./globals.css"
+import "../globals.css"
 
 const geist = Geist({
   subsets: ["latin"],

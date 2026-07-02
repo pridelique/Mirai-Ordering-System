@@ -5,6 +5,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useSession, signOut } from "next-auth/react"
 import EditProfileModal from "@/components/EditProfileModal"
+import LanguageSwitcher from "@/components/LanguageSwitcher" 
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -37,7 +38,7 @@ export default function Navbar() {
             )}
           </div>
 
-          <div className="hidden sm:flex justify-center gap-9 text-white">
+          <div className="hidden sm:flex items-center gap-9 text-white"> {/* 💡 เพิ่ม items-center เพื่อให้ปุ่มจัดกึ่งกลางสวยงาม */}
             <Link href="/#about" className="hover:text-gray-300">
               About
             </Link>
@@ -76,9 +77,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <Link href="/#footer" className="hover:text-gray-300">
-              Contact
-            </Link>
+            <LanguageSwitcher />
             
             <Link href="/cart" className="hover:text-gray-300">
               Cart
@@ -145,6 +144,11 @@ export default function Navbar() {
 
             <div className="mt-12 border-t border-b border-gray-600 pt-6 pb-6 mb-6 space-y-2">
 
+              {/* 🆕 แทนที่ลิงก์ Contact บน Mobile Sidebar ด้วย LanguageSwitcher (จัดระยะชิดซ้ายให้สวยเข้าพวก) */}
+              <div className="pl-5 py-2 flex">
+                <LanguageSwitcher />
+              </div>
+
               <Link
                 href="/#about"
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
@@ -197,14 +201,6 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
-
-              <Link
-                href="/#footer"
-                className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
-                onClick={() => setMenuOpen(false)}
-              >
-                <p className="ml-6">Contact</p>
-              </Link>
               
               <Link
                 href="/cart"
@@ -222,7 +218,6 @@ export default function Navbar() {
                 <p className="ml-6">History</p>
               </Link>
             </div>
-            
             
             <div className="mt-2">
               {session && (

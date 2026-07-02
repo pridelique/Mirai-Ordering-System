@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { supabase } from "@/app/lib/supabase"
-import { auth } from "@/auth" // เช็คตำแหน่งไฟล์ auth.ts หลักของคุณให้ถูกต้อง
+import { auth } from "@/auth" 
 import bcrypt from "bcryptjs"
 
 export async function PUT(request: Request) {

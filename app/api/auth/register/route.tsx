@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { NextResponse } from "next/server";
-import { supabase } from "@/app/lib/supabase"; // เช็คตำแหน่งไฟล์ supabase.ts ของคุณให้ถูกต้อง
+import { supabase } from "@/app/lib/supabase"; 
 import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "กรุณากรอกข้อมูลให้ครบถ้วน" }, { status: 400 });
     }
 
-    // 🔎 1. เช็คว่าอีเมลซ้ำในตาราง users ของ Supabase หรือไม่
+    // เช็คอีเมลซ้ำ
     const { data: existingUser, error: checkError } = await supabase
       .from("users")
       .select("email")
@@ -22,11 +22,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "อีเมลนี้ถูกใช้งานไปแล้ว กรุณาใช้อีเมลอื่น" }, { status: 400 });
     }
 
-    // 🔐 2. แฮชรหัสผ่านเพื่อความปลอดภัยก่อนเซฟลงเบส
+    // แฮชรหัสผ่าน
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password.toString(), salt);
 
-    // 💾 3. ยิงข้อมูลเข้าตาราง users บน Supabase
+    // ข้อมูลเข้าตาราง users บน Supabase
     const { error: insertError } = await supabase
       .from("users")
       .insert([
