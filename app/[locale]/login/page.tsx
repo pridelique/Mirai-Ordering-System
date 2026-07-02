@@ -62,7 +62,7 @@ export default function LoginPage() {
                 type="email"
                 required
                 className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
-                placeholder="Mirai@test.com"
+                placeholder="Mirai@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading} 

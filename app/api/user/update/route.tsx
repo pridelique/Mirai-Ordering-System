@@ -8,19 +8,20 @@ export async function PUT(request: Request) {
     const session = await auth()
     
     if (!session || !session.user?.email) {
-      return NextResponse.json({ message: "ไม่มีสิทธิ์เข้าถึง กรุณาล็อกอินก่อน" }, { status: 401 })
+      return NextResponse.json({ message: "Please log in first" }, { status: 401 })
     }
 
-    const { name, address, password } = await request.json()
+    const { name, phone, address, password } = await request.json()
     const userEmail = session.user.email
 
-    if (!name) {
-      return NextResponse.json({ message: "กรุณากรอกชื่อ-นามสกุล" }, { status: 400 })
+    if (!name || !phone || !address) {
+      return NextResponse.json({ message: "Please enter all information" }, { status: 400 })
     }
 
     const updateData: any = {
       name: name,
-      address: address || ""
+      phone: phone,
+      address: address
     }
 
     if (password && password.trim() !== "") {
@@ -38,10 +39,10 @@ export async function PUT(request: Request) {
       throw error
     }
 
-    return NextResponse.json({ message: "อัปเดตข้อมูลสำเร็จแล้ว" }, { status: 200 })
+    return NextResponse.json({ message: "Update done" }, { status: 200 })
 
   } catch (error) {
     console.error("Update User Error via Supabase:", error)
-    return NextResponse.json({ message: "เกิดข้อผิดพลาดภายในระบบหลังบ้าน" }, { status: 500 })
+    return NextResponse.json({ message: "Please recheck information" }, { status: 500 })
   }
 }

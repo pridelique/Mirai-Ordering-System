@@ -42,37 +42,43 @@
       "logIn": "Log In"
     }
   },
+
   "Cart": {
-    "title": "Shopping Cart",
-    "orderingAs": "Ordering as:",
+    "title": "Your Shopping Cart",
+    "orderingAs": "Ordering as",
     "emptyCartMessage": "Your cart is currently empty.",
-    "qty": "Qty",
+    "qty": "Qty:",
     "removeBtn": "Remove",
     "subtotal": "Subtotal",
-    "checkoutBtn": "Checkout & Pay Now",
-    "successMessage": "Slip uploaded and order placed successfully!",
-    "shipping": {
-      "title": "Shipping Information",
-      "profileAddress": "Ship to profile address",
-      "customAddress": "Specify a custom shipping address",
-      "placeholder": "Enter full name, phone number, and detailed shipping address..."
-    },
-    "modal": {
-      "title": "Payment",
-      "subtitle": "Scan the QR code to pay and upload your receipt",
-      "slipLabel": "Payment Proof (Slip)",
-      "loadingBtn": "Loading...",
-      "confirmBtn": "Confirm Payment",
-      "cancelBtn": "Cancel & Go Back"
-    },
+    "checkoutBtn": "Proceed to Checkout",
+    "successMessage": "Payment verified and order placed successfully!",
     "alerts": {
-      "emptyCart": "There are no items in the cart for checkout.",
-      "emptyAddress": "Please enter your custom shipping address first."
+      "emptyCart": "Your cart is empty.",
+      "emptyCustomFields": "Please fill out the recipient's name, phone number, and shipping address."
     },
     "errors": {
-      "noSlip": "Please upload your transfer slip to confirm.",
-      "noProfileAddress": "No address found in your profile. Please switch to 'Specify a custom shipping address'.",
-      "default": "An error occurred while saving information. Please try again."
+      "default": "An error occurred. Please try again.",
+      "noSlip": "Please upload your transfer slip.",
+      "incompleteProfile": "Your profile information is incomplete. Please select custom shipping info."
+    },
+    "shipping": {
+      "title": "Shipping Information",
+      "profileAddress": "Use default profile info (Name, Phone, and current Address)",
+      "customAddress": "Enter new shipping info for this order",
+      "customName": "Recipient's Full Name",
+      "customPhone": "Phone Number",
+      "customAddressField": "Shipping Address",
+      "placeholderName": "Enter recipient's full name",
+      "placeholderPhone": "Enter contact phone number",
+      "placeholderAddress": "Enter house number, street, district, province, and postal code"
+    },
+    "modal": {
+      "title": "Pay via PromptPay",
+      "subtitle": "Scan the QR code below to transfer and upload your receipt",
+      "slipLabel": "Upload Payment Slip",
+      "confirmBtn": "Confirm Payment",
+      "loadingBtn": "Processing...",
+      "cancelBtn": "Cancel & Go Back"
     }
   },
   "History": {
@@ -123,9 +129,12 @@
       "email": {
         "label": "Email"
       },
+      "phone": {
+        "label": "Phone Number"
+      },
       "address": {
-        "label": "Shipping Address (Optional)",
-        "placeholder": "House number, street, sub-district..."
+        "label": "Shipping Address",
+        "placeholder": "Please enter address"
       },
       "password": {
         "label": "Password (6+ characters)"
@@ -156,6 +165,9 @@
       },
       "email": {
         "label": "Email"
+      },
+      "phone": {
+        "label": "Phone Number"
       },
       "address": {
         "label": "Shipping Address"

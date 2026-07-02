@@ -23,6 +23,9 @@ export default function CartPage() {
   const [success, setSuccess] = useState("")
 
   const [addressOption, setAddressOption] = useState<"profile" | "custom">("profile")
+  
+  const [customName, setCustomName] = useState("")
+  const [customPhone, setCustomPhone] = useState("")
   const [customAddress, setCustomAddress] = useState("")
 
   const router = useRouter()
@@ -37,8 +40,11 @@ export default function CartPage() {
 
   const handleOpenPayment = () => {
     if (cart.length === 0) return alert(t("alerts.emptyCart"))
-    if (addressOption === "custom" && !customAddress.trim()) {
-      return alert(t("alerts.emptyAddress"))
+    
+    if (addressOption === "custom") {
+      if (!customName.trim() || !customPhone.trim() || !customAddress.trim()) {
+        return alert(t("alerts.emptyCustomFields"))
+      }
     }
     
     const payload = generatePromptPayPayload(subtotal)
@@ -68,20 +74,26 @@ export default function CartPage() {
     setError("")
     setSuccess("")
     try {
+      let finalName = ""
+      let finalPhone = ""
       let finalAddress = ""
 
       if (addressOption === "profile") {
         const { data: userData, error: userError } = await supabase
           .from("users")
-          .select("address")
+          .select("name, phone, address")
           .eq("email", session.user.email)
           .single()
 
-        if (userError || !userData?.address) {
-          throw new Error(t("errors.noProfileAddress"))
+        if (userError || !userData?.address || !userData?.name || !userData?.phone) {
+          throw new Error(t("errors.incompleteProfile"))
         }
+        finalName = userData.name
+        finalPhone = userData.phone
         finalAddress = userData.address
       } else {
+        finalName = customName
+        finalPhone = customPhone
         finalAddress = customAddress
       }
 
@@ -103,6 +115,8 @@ export default function CartPage() {
         .update({ 
           status: "completed",
           slip_url: publicUrl,
+          name: finalName,
+          phone: finalPhone,
           shipping_address: finalAddress 
         })
         .eq("user_email", session.user.email)
@@ -173,7 +187,7 @@ export default function CartPage() {
         <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           <h3 className="text-sm font-semibold text-white mb-4">{t("shipping.title")}</h3>
           
-          <div className="space-y-1">
+          <div className="space-y-1 mb-4">
             <label className="flex items-center space-x-3 cursor-pointer">
               <input 
                 type="radio" 
@@ -200,14 +214,39 @@ export default function CartPage() {
           </div>
 
           {addressOption === "custom" && (
-            <div className="mt-2">
-              <textarea
-                rows={3}
-                value={customAddress}
-                onChange={(e) => setCustomAddress(e.target.value)}
-                placeholder={t("shipping.placeholder")}
-                className="w-full rounded-md border border-gray-600 bg-gray-800 p-2.5 text-xs text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
-              />
+            <div className="mt-4 space-y-3 border-t border-gray-700 pt-4">
+              <div>
+                <label className="text-[11px] text-gray-400 block mb-1">{t("shipping.customName")}</label>
+                <input
+                  type="text"
+                  value={customName}
+                  onChange={(e) => setCustomName(e.target.value)}
+                  placeholder={t("shipping.placeholderName")}
+                  className="w-full rounded-md border border-gray-600 bg-gray-800 p-2 text-xs text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] text-gray-400 block mb-1">{t("shipping.customPhone")}</label>
+                <input
+                  type="tel"
+                  value={customPhone}
+                  onChange={(e) => setCustomPhone(e.target.value)}
+                  placeholder={t("shipping.placeholderPhone")}
+                  className="w-full rounded-md border border-gray-600 bg-gray-800 p-2 text-xs text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] text-gray-400 block mb-1">{t("shipping.customAddressField")}</label>
+                <textarea
+                  rows={3}
+                  value={customAddress}
+                  onChange={(e) => setCustomAddress(e.target.value)}
+                  placeholder={t("shipping.placeholderAddress")}
+                  className="w-full rounded-md border border-gray-600 bg-gray-800 p-2 text-xs text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none resize-none"
+                />
+              </div>
             </div>
           )}
         </div>

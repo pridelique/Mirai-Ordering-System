@@ -49,6 +49,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             id: user.id.toString(),
             name: user.name,
             email: user.email,
+            phone: user.phone || "",
             address: user.address || "",
           };
 
@@ -63,16 +64,20 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async jwt({ token, user, trigger, session }) {
       if (user) {
         token.name = user.name;
+        token.phone = (user as any).phone;
         token.address = (user as any).address;
       }
-      if (trigger === "update" && session?.address !== undefined) {
-        token.address = session.address;
+      if (trigger === "update" && session?.user) {
+        if (session.user.name !== undefined) token.name = session.user.name;
+        if (session.user.phone !== undefined) token.phone = session.user.phone;
+        if (session.user.address !== undefined) token.address = session.user.address;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.name = token.name;
+        session.user.name = token.name as string;
+        (session.user as any).phone = token.phone as string;
         (session.user as any).address = token.address as string;
       }
       return session;

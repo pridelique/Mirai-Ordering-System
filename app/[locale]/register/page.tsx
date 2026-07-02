@@ -9,6 +9,7 @@ export default function RegisterPage() {
   
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("") // เพิ่ม State สำหรับเบอร์โทรศัพท์
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [address, setAddress] = useState("")
@@ -39,7 +40,7 @@ export default function RegisterPage() {
         const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, address }),
+        body: JSON.stringify({ name, email, phone, password, address }), // ส่ง phone ไป Backend ด้วย
       })
 
       const data = await res.json()
@@ -108,10 +109,26 @@ export default function RegisterPage() {
               />
             </div>
 
+            {/* ช่องกรอกเบอร์โทรศัพท์ (Required) */}
+            <div>
+              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.phone.label")}</label>
+              <input
+                type="tel"
+                required
+                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                placeholder="xxxxxxxxxx"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+
+            {/* ช่องกรอกที่อยู่ (เปลี่ยนเป็น Required แล้ว) */}
             <div>
               <label className="text-sm text-gray-300 block tracking-tight">{t("fields.address.label")}</label>
               <textarea
                 rows={2}
+                required
                 className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 resize-none"
                 placeholder={t("fields.address.placeholder")}
                 value={address}
