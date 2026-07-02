@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useSession, signOut } from "next-auth/react"
 import EditProfileModal from "@/components/EditProfileModal"
 import LanguageSwitcher from "@/components/LanguageSwitcher" 
+import { useTranslations } from "next-intl"
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -13,8 +14,9 @@ export default function Navbar() {
   const [mobileProductOpen, setMobileProductOpen] = useState(false)
   const [isEditOpen, setIsEditOpen] = useState(false)
   const { data: session, status } = useSession()
+  const t = useTranslations("Navbar")
 
-  if (status === "loading") return <div>Loading...</div>
+  if (status === "loading") return <div>{t("loading")}</div>
 
   return (
     <>
@@ -33,14 +35,14 @@ export default function Navbar() {
             
             {session && (
               <span className="text-white text-[10px] truncate sm:max-w-none">
-                Hello, {session.user?.name}
+                {t("hello")}, {session.user?.name}
               </span>
             )}
           </div>
 
-          <div className="hidden sm:flex items-center gap-9 text-white"> {/* 💡 เพิ่ม items-center เพื่อให้ปุ่มจัดกึ่งกลางสวยงาม */}
+          <div className="hidden sm:flex items-center gap-9 text-white">
             <Link href="/#about" className="hover:text-gray-300">
-              About
+              {t("menu.about")}
             </Link>
 
             <div className="relative">
@@ -48,7 +50,7 @@ export default function Navbar() {
                 onClick={() => setOpen(!open)}
                 className="hover:text-gray-300"
               >
-                Product ▼
+                {t("menu.product")}
               </button>
 
               {open && (
@@ -62,16 +64,16 @@ export default function Navbar() {
                   </button>
 
                   <Link href="/#product" className="block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
-                    Search
+                    {t("products.search")}
                   </Link>
                   <Link href="/#yarn" className="mt-3 block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
-                    เส้นด้าย
+                    {t("products.yarn")}
                   </Link>
                   <Link href="/#fabric" className="block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
-                    ผ้าทอ
+                    {t("products.fabric")}
                   </Link>
                   <Link href="/#clothing" className="block py-1 hover:text-gray-300" onClick={() => setOpen(false)}>
-                    เสื้อผ้า
+                    {t("products.clothing")}
                   </Link>
                 </div>
               )}
@@ -80,11 +82,11 @@ export default function Navbar() {
             <LanguageSwitcher />
             
             <Link href="/cart" className="hover:text-gray-300">
-              Cart
+              {t("menu.cart")}
             </Link>
 
             <Link href="/history" className="hover:text-gray-300">
-              History
+              {t("menu.history")}
             </Link>
           </div>
 
@@ -96,18 +98,18 @@ export default function Navbar() {
                     onClick={() => setIsEditOpen(true)}
                     className="hover:text-gray-300 "
                   >
-                    Edit Profile
+                    {t("auth.editProfile")}
                   </button>
                   <button 
                     onClick={() => signOut()} 
                     className="hover:text-gray-300"
                   >
-                    Log Out
+                    {t("auth.logOut")}
                   </button>
                 </div>
               ) : (
                 <Link href="/login" className="hidden sm:block hover:text-gray-300">
-                  Log In
+                  {t("auth.logIn")}
                 </Link>
               )}
             </div>
@@ -124,17 +126,14 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Sidebar (mobile) */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 flex">
-
           <div
             className="absolute inset-0 bg-black/50"
             onClick={() => setMenuOpen(false)}
           />
 
           <div className="relative ml-auto w-64 bg-gray-800 border-l border-gray-600 h-full pt-3 pl-1 pr-1 text-white">
-
             <button
               onClick={() => setMenuOpen(false)}
               className="absolute top-4 right-6 text-md"
@@ -143,8 +142,6 @@ export default function Navbar() {
             </button>
 
             <div className="mt-12 border-t border-b border-gray-600 pt-6 pb-6 mb-6 space-y-2">
-
-              {/* 🆕 แทนที่ลิงก์ Contact บน Mobile Sidebar ด้วย LanguageSwitcher (จัดระยะชิดซ้ายให้สวยเข้าพวก) */}
               <div className="pl-5 py-2 flex">
                 <LanguageSwitcher />
               </div>
@@ -154,7 +151,7 @@ export default function Navbar() {
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
-                <p className="ml-6">About</p>
+                <p className="ml-6">{t("menu.about")}</p>
               </Link>
 
               <div>
@@ -162,7 +159,7 @@ export default function Navbar() {
                   onClick={() => setMobileProductOpen(!mobileProductOpen)}
                   className="w-full text-left block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 >
-                  <p className="ml-6">Product</p>
+                  <p className="ml-6">{t("menu.product_mobile")}</p>
                 </button>
 
                 {mobileProductOpen && (
@@ -172,7 +169,7 @@ export default function Navbar() {
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
-                      - ค้นหา (Search)
+                      - {t("products.search")}
                     </Link>
 
                     <Link
@@ -180,7 +177,7 @@ export default function Navbar() {
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
-                      - เส้นด้าย (Yarn)
+                      - {t("products.yarn")}
                     </Link>
 
                     <Link
@@ -188,7 +185,7 @@ export default function Navbar() {
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
-                      - ผ้าทอ / ผ้าถัก (Fabric)
+                      - {t("products.fabric")}
                     </Link>
 
                     <Link
@@ -196,7 +193,7 @@ export default function Navbar() {
                       onClick={() => setMenuOpen(false)}
                       className="block hover:text-gray-400 ml-8"
                     >
-                      - เสื้อผ้า (Clothing)
+                      - {t("products.clothing")}
                     </Link>
                   </div>
                 )}
@@ -207,7 +204,7 @@ export default function Navbar() {
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
-                <p className="ml-6">Cart</p>
+                <p className="ml-6">{t("menu.cart")}</p>
               </Link>
 
               <Link
@@ -215,7 +212,7 @@ export default function Navbar() {
                 className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
                 onClick={() => setMenuOpen(false)}
               >
-                <p className="ml-6">History</p>
+                <p className="ml-6">{t("menu.history")}</p>
               </Link>
             </div>
             
@@ -229,7 +226,7 @@ export default function Navbar() {
                     }}
                     className="ml-6 block rounded-lg hover:bg-gray-700 transition"
                   >
-                    Edit Profile
+                    {t("auth.editProfile")}
                   </button>
                 </div>
               )}
@@ -242,13 +239,13 @@ export default function Navbar() {
                     onClick={() => signOut()} 
                     className=" ml-6 block rounded-lg hover:bg-gray-700 transition"
                   >
-                    Log Out
+                    {t("auth.logOut")}
                   </button>
                 </div>
               ) : (
                 <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
                   <Link href="/login" className="ml-6">
-                    Log In
+                    {t("auth.logIn")}
                   </Link>
                 </div>
               )}

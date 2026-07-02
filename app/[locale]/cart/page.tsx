@@ -6,6 +6,7 @@ import { QRCodeSVG } from "qrcode.react"
 import { generatePromptPayPayload } from "@/app/lib/promptpay" 
 import { useRouter } from "next/navigation"
 import { supabase } from "@/app/lib/supabase" 
+import { useTranslations } from "next-intl"
 
 export default function CartPage() {
   const { data: session } = useSession()
@@ -25,6 +26,7 @@ export default function CartPage() {
   const [customAddress, setCustomAddress] = useState("")
 
   const router = useRouter()
+  const t = useTranslations("Cart")
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
   useEffect(() => {
@@ -34,9 +36,9 @@ export default function CartPage() {
   }, [session])
 
   const handleOpenPayment = () => {
-    if (cart.length === 0) return alert("ไม่มีสินค้าในตะกร้าให้ชำระเงินครับ")
+    if (cart.length === 0) return alert(t("alerts.emptyCart"))
     if (addressOption === "custom" && !customAddress.trim()) {
-      return alert("กรุณากรอกที่อยู่จัดส่งที่ต้องการให้เรียบร้อยก่อนครับ")
+      return alert(t("alerts.emptyAddress"))
     }
     
     const payload = generatePromptPayPayload(subtotal)
@@ -59,7 +61,7 @@ export default function CartPage() {
   }
 
   const handleConfirmPayment = async () => {
-    if (!slipFile) return setError("กรุณาอัปโหลดรูปภาพสลิปเพื่อยืนยันก่อนครับ")
+    if (!slipFile) return setError(t("errors.noSlip"))
     if (!session?.user?.email) return
 
     setIsSending(true)
@@ -76,7 +78,7 @@ export default function CartPage() {
           .single()
 
         if (userError || !userData?.address) {
-          throw new Error("ไม่พบที่อยู่ในโปรไฟล์ของคุณ กรุณาเลือกเปลี่ยนเป็น 'กำหนดที่อยู่เอง'")
+          throw new Error(t("errors.noProfileAddress"))
         }
         finalAddress = userData.address
       } else {
@@ -108,7 +110,7 @@ export default function CartPage() {
 
       if (updateError) throw updateError
 
-      setSuccess("อัปโหลดสลิปและสั่งซื้อสำเร็จเรียบร้อยแล้ว!")
+      setSuccess(t("successMessage"))
       await checkout() 
       
       setTimeout(() => {
@@ -118,7 +120,7 @@ export default function CartPage() {
 
     } catch (err: any) {
       console.error("Upload Error Detail:", err)
-      setError(err.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่")
+      setError(err.message || t("errors.default"))
     } finally {
       setIsSending(false)
     }
@@ -129,17 +131,16 @@ export default function CartPage() {
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         <div className="text-left sm:text-center pb-6">
           <h2 className="text-xs sm:text-sm font-semibold text-indigo-400">Mirai Textile</h2>
-          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">Shopping Cart</p>
+          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">{t("title")}</p>
           {session?.user?.email && (
-            <p className="mt-1 text-xs text-indigo-300">Ordering as: <span className="underline">{session.user.email}</span></p>
+            <p className="mt-1 text-xs text-indigo-300">{t("orderingAs")} <span className="underline">{session.user.email}</span></p>
           )}
         </div>
 
-        {/* ตะกร้าสินค้า */}
         <div className="mt-0 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           {cart.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-sm text-gray-400">ไม่มีสินค้าในตะกร้าของคุณในขณะนี้</p>
+              <p className="text-sm text-gray-400">{t("emptyCartMessage")}</p>
             </div>
           ) : (
             <ul className="divide-y divide-gray-700">
@@ -154,12 +155,12 @@ export default function CartPage() {
                       <p className="text-indigo-400">฿{item.price * item.quantity}</p>
                     </div>
                     <div className="flex flex-1 items-end justify-between">
-                      <p className="text-[10px] text-gray-400">Qty {item.quantity}</p>
+                      <p className="text-[10px] text-gray-400">{t("qty")} {item.quantity}</p>
                       <button 
                         onClick={() => removeFromCart(item.id)}
                         className="text-[10px] font-bold text-red-400 hover:text-red-300 transition"
                       >
-                        Remove
+                        {t("removeBtn")}
                       </button>
                     </div>
                   </div>
@@ -169,11 +170,10 @@ export default function CartPage() {
           )}
         </div>
 
-        {/* กล่องเลือกที่อยู่จัดส่งสินค้า */}
         <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
-          <h3 className="text-sm font-semibold text-white mb-4">ข้อมูลการจัดส่งสินค้า</h3>
+          <h3 className="text-sm font-semibold text-white mb-4">{t("shipping.title")}</h3>
           
-          <div className="space-y-3">
+          <div className="space-y-1">
             <label className="flex items-center space-x-3 cursor-pointer">
               <input 
                 type="radio" 
@@ -183,7 +183,7 @@ export default function CartPage() {
                 onChange={() => setAddressOption("profile")}
                 className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700"
               />
-              <span className="text-xs text-gray-200">ส่งตามที่อยู่โปรไฟล์ตัวเอง (ระบบจะดึงอัตโนมัติจากฐานข้อมูล)</span>
+              <span className="text-xs text-gray-200">{t("shipping.profileAddress")}</span>
             </label>
 
             <label className="flex items-center space-x-3 cursor-pointer">
@@ -195,27 +195,26 @@ export default function CartPage() {
                 onChange={() => setAddressOption("custom")}
                 className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700"
               />
-              <span className="text-xs text-gray-200">กำหนดและพิมพ์ที่อยู่จัดส่งใหม่เอง</span>
+              <span className="text-xs text-gray-200">{t("shipping.customAddress")}</span>
             </label>
           </div>
 
           {addressOption === "custom" && (
-            <div className="mt-4">
+            <div className="mt-2">
               <textarea
                 rows={3}
                 value={customAddress}
                 onChange={(e) => setCustomAddress(e.target.value)}
-                placeholder="กรอกชื่อ-นามสกุล เบอร์โทรศัพท์ และที่อยู่สำหรับจัดส่งให้ละเอียด..."
+                placeholder={t("shipping.placeholder")}
                 className="w-full rounded-md border border-gray-600 bg-gray-800 p-2.5 text-xs text-white placeholder-gray-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
               />
             </div>
           )}
         </div>
 
-        {/* ยอดรวมและปุ่มชำระเงิน */}
         <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
           <div className="flex justify-between items-center text-xs font-semibold text-white">
-            <p>Subtotal</p>
+            <p>{t("subtotal")}</p>
             <p className="text-indigo-400">฿{subtotal.toLocaleString()}</p>
           </div>
           <button 
@@ -223,7 +222,7 @@ export default function CartPage() {
             disabled={cart.length === 0}
             className="mt-5 w-full rounded-md bg-indigo-500 py-2 text-xs font-bold text-white hover:bg-indigo-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Checkout & Pay Now
+            {t("checkoutBtn")}
           </button>
         </div>
       </div>
@@ -233,8 +232,8 @@ export default function CartPage() {
           <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400">
             
             <div className="text-center">
-              <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">Payment</h2>
-              <p className="text-[11px] text-gray-400 mt-1">สแกนชำระเงินและอัปโหลดหลักฐาน</p>
+              <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">{t("modal.title")}</h2>
+              <p className="text-[11px] text-gray-400 mt-1">{t("modal.subtitle")}</p>
             </div>
 
             <div className="mt-4">
@@ -264,14 +263,13 @@ export default function CartPage() {
                   )}
                 </div>
                 <div className="text-center text-gray-900 border-t border-gray-100 pt-2 w-full">
-                  
                   <span className="text-xl font-extrabold text-indigo-600">฿{subtotal.toLocaleString()}</span>
                 </div>
               </div>
 
               <div className="space-y-2 mb-4">
                 <div>
-                  <label className="text-sm text-gray-300 block tracking-tight mb-1.5">หลักฐานการโอนเงิน (สลิป)</label>
+                  <label className="text-sm text-gray-300 block tracking-tight mb-1.5">{t("modal.slipLabel")}</label>
                   <input
                     type="file"
                     accept="image/*"
@@ -296,7 +294,7 @@ export default function CartPage() {
                 className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-2
                   ${isSending || !slipFile ? "opacity-50 cursor-not-allowed" : ""}`}
               >
-                {isSending ? "Loading..." : "Confirm Payment"}
+                {isSending ? t("modal.loadingBtn") : t("modal.confirmBtn")}
               </button>
 
               <div className="text-center text-[10px] pt-3.5">
@@ -306,7 +304,7 @@ export default function CartPage() {
                   disabled={isSending}
                   className="text-gray-400 hover:text-white transition-colors focus:outline-none bg-transparent border-0 cursor-pointer"
                 >
-                  ← Cancel & Go Back
+                  ← {t("modal.cancelBtn")}
                 </button>
               </div>
 

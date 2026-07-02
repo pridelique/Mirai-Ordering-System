@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useSession } from "next-auth/react"
+import { useTranslations } from "next-intl"
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface EditProfileModalProps {
 
 export default function EditProfileModal({ isOpen, onClose }: EditProfileModalProps) {
   const { data: session, update } = useSession()
+  const t = useTranslations("ProfileModal")
   
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -46,12 +48,12 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.message || "เกิดข้อผิดพลาดในการอัปเดตข้อมูล")
+        setError(data.message || t("errors.default"))
         setIsLoading(false)
         return
       }
 
-      setSuccess("บันทึกข้อมูลเรียบร้อยแล้ว!")
+      setSuccess(t("successMessage"))
       setPassword("")
 
       setTimeout(async () => {
@@ -69,7 +71,7 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
       }, 1200)
 
     } catch (err) {
-      setError("เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง")
+      setError(t("errors.tryLater"))
       setIsLoading(false)
     }
   }
@@ -79,27 +81,27 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
       <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400">
         
         <div className="text-center">
-          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">Profile</h2>
-          <p className="text-[11px] text-gray-400 mt-1">อัปเดตข้อมูลโปรไฟล์และที่อยู่จัดส่งของคุณ</p>
+          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">{t("title")}</h2>
+          <p className="text-[11px] text-gray-400 mt-1">{t("subtitle")}</p>
         </div>
 
         <form className="mt-4" onSubmit={handleSubmit}>
           
           {error && (
             <div className="mb-3 rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
-              ⚠️ {error}
+              {error}
             </div>
           )}
 
           {success && (
             <div className="mb-3 rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20">
-              ✅ {success}
+              {success}
             </div>
           )}
 
           <div className="space-y-2 mb-4">
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">ชื่อ-นามสกุล</label>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.name.label")}</label>
               <input
                 type="text"
                 required
@@ -111,7 +113,7 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             </div>
 
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">อีเมล</label>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.email.label")}</label>
               <input
                 type="email"
                 required
@@ -122,7 +124,7 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             </div>
 
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">ที่อยู่สำหรับจัดส่ง</label>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.address.label")}</label>
               <textarea
                 rows={2}
                 className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 resize-none text-xs"
@@ -133,7 +135,7 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             </div>
 
             <div className="pt-1">
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">รหัสผ่านใหม่ (ไม่เปลี่ยนให้เว้นว่าง)</label>
+              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.password.label")}</label>
               <input
                 type="password"
                 className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
@@ -151,7 +153,7 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-2
               ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           >
-            {isLoading ? "Loading..." : "Save Changes"}
+            {isLoading ? t("loadingBtn") : t("submitBtn")}
           </button>
 
           <div className="text-center text-[10px] pt-3.5">

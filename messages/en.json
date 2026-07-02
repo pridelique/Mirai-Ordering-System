@@ -2,22 +2,171 @@
   "About": {
     "subTitle": "Mirai Textile",
     "mainTitle": "Weaving a Greener Future",
-    "description": "We create and deliver textile products with a strong commitment to sustainability, quality, and reliability throughout every process.",
+    "description": "We create and deliver textile products with a commitment to sustainability, quality, and reliability at every stage of our operations.",
     "feature1": {
       "title": "Eco-Friendly Materials",
-      "desc": "Made from recycled fabrics and eco-friendly materials, with a focus on sustainability at every stage of production."
+      "desc": "Made from recycled fabrics and environmentally friendly materials, considering sustainability in every step of production."
     },
     "feature2": {
       "title": "Premium Quality Fabric",
-      "desc": "We select high-quality fibers to ensure durable fabrics with an excellent touch that meet all production needs."
+      "desc": "Carefully selected high-quality fibers to provide durable fabrics that feel great and meet all functional needs."
     },
     "feature3": {
       "title": "Reliable Production",
-      "desc": "Operated with trusted manufacturing standards, maintaining strict quality control carefully and consistently across all processes."
+      "desc": "Operated under reliable manufacturing standards with meticulous and consistent quality control throughout the process."
     },
     "feature4": {
       "title": "Versatile Products",
-      "desc": "Covering everything from yarns and fabrics to finished garments, satisfying all your textile demands in one place."
+      "desc": "Covering everything from yarns and fabrics to finished garments, catering to all your textile needs in one place."
+    }
+  },
+  "Navbar": {
+    "loading": "Loading...",
+    "hello": "Hello",
+    "menu": {
+      "about": "About",
+      "product": "Product ▼",
+      "product_mobile": "Product",
+      "cart": "Cart",
+      "history": "History"
+    },
+    "products": {
+      "search": "Search",
+      "yarn": "Yarn",
+      "fabric": "Fabric",
+      "clothing": "Clothing"
+    },
+    "auth": {
+      "editProfile": "Edit Profile",
+      "logOut": "Log Out",
+      "logIn": "Log In"
+    }
+  },
+  "Cart": {
+    "title": "Shopping Cart",
+    "orderingAs": "Ordering as:",
+    "emptyCartMessage": "Your cart is currently empty.",
+    "qty": "Qty",
+    "removeBtn": "Remove",
+    "subtotal": "Subtotal",
+    "checkoutBtn": "Checkout & Pay Now",
+    "successMessage": "Slip uploaded and order placed successfully!",
+    "shipping": {
+      "title": "Shipping Information",
+      "profileAddress": "Ship to profile address",
+      "customAddress": "Specify a custom shipping address",
+      "placeholder": "Enter full name, phone number, and detailed shipping address..."
+    },
+    "modal": {
+      "title": "Payment",
+      "subtitle": "Scan the QR code to pay and upload your receipt",
+      "slipLabel": "Payment Proof (Slip)",
+      "loadingBtn": "Loading...",
+      "confirmBtn": "Confirm Payment",
+      "cancelBtn": "Cancel & Go Back"
+    },
+    "alerts": {
+      "emptyCart": "There are no items in the cart for checkout.",
+      "emptyAddress": "Please enter your custom shipping address first."
+    },
+    "errors": {
+      "noSlip": "Please upload your transfer slip to confirm.",
+      "noProfileAddress": "No address found in your profile. Please switch to 'Specify a custom shipping address'.",
+      "default": "An error occurred while saving information. Please try again."
+    }
+  },
+  "History": {
+    "title": "Order History",
+    "account": "Account:",
+    "loadingMessage": "Fetching your order history...",
+    "emptyHistory": "You have no payment or order history in the system at this time.",
+    "goToHome": "Go back to browse products",
+    "noImage": "No Image",
+    "qty": "Qty",
+    "shippingAddress": "Shipping Address:",
+    "orderId": "Order ID:",
+    "purchaseDate": "Purchase Date:",
+    "viewSlip": "View Details",
+    "noSlip": "No Slip",
+    "noDate": "No Date Provided",
+    "status": {
+      "completed": "Awaiting Slip Verification",
+      "confirmed": "Slip Verified (Preparing to Ship)",
+      "shipped": "Shipped Successfully"
+    },
+    "errors": {
+      "loadFailed": "Unable to load order history. Please try again."
+    }
+  },
+  "Login": {
+    "title": "Log In",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "loadingBtn": "Loading...",
+    "submitBtn": "Log In",
+    "noAccount": "Don't have an account?",
+    "errors": {
+      "invalidCredentials": "Invalid email or password. Please try again.",
+      "default": "An error occurred. Please try again later."
+    }
+  },
+  "Register": {
+    "title": "Register",
+    "loadingBtn": "Loading...",
+    "submitBtn": "Register",
+    "successMessage": "Registration successful! Redirecting to login page...",
+    "fields": {
+      "name": {
+        "label": "Full Name",
+        "placeholder": "Please enter your full name"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "address": {
+        "label": "Shipping Address (Optional)",
+        "placeholder": "House number, street, sub-district..."
+      },
+      "password": {
+        "label": "Password (6+ characters)"
+      },
+      "confirmPassword": {
+        "label": "Confirm Password"
+      }
+    },
+    "validation": {
+      "passwordLength": "Password must be at least 6 characters long.",
+      "passwordMismatch": "Passwords do not match. Please check again."
+    },
+    "errors": {
+      "default": "An error occurred during registration.",
+      "prefix": "Error:",
+      "tryLater": "Please try again later."
+    }
+  },
+  "ProfileModal": {
+    "title": "Profile",
+    "subtitle": "Update your profile details and shipping address",
+    "loadingBtn": "Loading...",
+    "submitBtn": "Save Changes",
+    "successMessage": "Profile updated successfully!",
+    "fields": {
+      "name": {
+        "label": "Full Name"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "address": {
+        "label": "Shipping Address"
+      },
+      "password": {
+        "label": "New Password (Leave blank to keep current)"
+      }
+    },
+    "errors": {
+      "default": "An error occurred while updating your profile.",
+      "tryLater": "An error occurred. Please try again later."
     }
   }
 }

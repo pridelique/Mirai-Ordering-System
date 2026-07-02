@@ -19,5 +19,154 @@
       "title": "ผลิตภัณฑ์ที่หลากหลาย",
       "desc": "ครอบคลุมตั้งแต่เส้นด้าย ผืนผ้า ไปจนถึงเสื้อผ้าสำเร็จรูป รองรับทุกความต้องการด้านสิ่งทอในที่เดียว"
     }
+  },
+  "Navbar": {
+    "loading": "Loading...",
+    "hello": "สวัสดี",
+    "menu": {
+      "about": "เกี่ยวกับเรา",
+      "product": "สินค้า ▼",
+      "product_mobile": "สินค้า",
+      "cart": "รถเข็น",
+      "history": "ประวัติ"
+    },
+    "products": {
+      "search": "ค้นหา (Search)",
+      "yarn": "เส้นด้าย (Yarn)",
+      "fabric": "ผ้าทอ / ผ้าถัก (Fabric)",
+      "clothing": "เสื้อผ้า (Clothing)"
+    },
+    "auth": {
+      "editProfile": "แก้ไขข้อมูล",
+      "logOut": "Log Out",
+      "logIn": "Log In"
+    }
+  },
+  "Cart": {
+    "title": "Shopping Cart",
+    "orderingAs": "Ordering as:",
+    "emptyCartMessage": "ไม่มีสินค้าในตะกร้าของคุณในขณะนี้",
+    "qty": "Qty",
+    "removeBtn": "Remove",
+    "subtotal": "Subtotal",
+    "checkoutBtn": "Checkout & Pay Now",
+    "successMessage": "อัปโหลดสลิปและสั่งซื้อสำเร็จเรียบร้อยแล้ว!",
+    "shipping": {
+      "title": "ข้อมูลการจัดส่งสินค้า",
+      "profileAddress": "ส่งตามที่อยู่โปรไฟล์ตัวเอง",
+      "customAddress": "กำหนดและพิมพ์ที่อยู่จัดส่งใหม่เอง",
+      "placeholder": "กรอกชื่อ-นามสกุล เบอร์โทรศัพท์ และที่อยู่สำหรับจัดส่งให้ละเอียด..."
+    },
+    "modal": {
+      "title": "Payment",
+      "subtitle": "สแกนชำระเงินและอัปโหลดหลักฐาน",
+      "slipLabel": "หลักฐานการโอนเงิน (สลิป)",
+      "loadingBtn": "Loading...",
+      "confirmBtn": "Confirm Payment",
+      "cancelBtn": "Cancel & Go Back"
+    },
+    "alerts": {
+      "emptyCart": "ไม่มีสินค้าในตะกร้าให้ชำระเงินครับ",
+      "emptyAddress": "กรุณากรอกที่อยู่จัดส่งที่ต้องการให้เรียบร้อยก่อนครับ"
+    },
+    "errors": {
+      "noSlip": "กรุณาอัปโหลดรูปภาพสลิปเพื่อยืนยันก่อนครับ",
+      "noProfileAddress": "ไม่พบที่อยู่ในโปรไฟล์ของคุณ กรุณาเลือกเปลี่ยนเป็น 'กำหนดที่อยู่เอง'",
+      "default": "เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่"
+    }
+  },
+  "History": {
+    "title": "Order History",
+    "account": "Account:",
+    "loadingMessage": "กำลังดึงข้อมูลประวัติการสั่งซื้อของคุณ...",
+    "emptyHistory": "คุณยังไม่มีประวัติการชำระเงินหรือสั่งซื้อในระบบขณะนี้",
+    "goToHome": "ไปเลือกดูสินค้าหน้าแรก",
+    "noImage": "No Image",
+    "qty": "Qty",
+    "shippingAddress": "ที่อยู่จัดส่ง:",
+    "orderId": "รหัสออเดอร์:",
+    "purchaseDate": "วันที่ซื้อ:",
+    "viewSlip": "คลิกดูเพิ่มเติม",
+    "noSlip": "ไม่มีสลิป",
+    "noDate": "ไม่ระบุวันที่",
+    "status": {
+      "completed": "รอตรวจสอบสลิป",
+      "confirmed": "ตรวจสอบสลิปสำเร็จ (เตรียมจัดส่ง)",
+      "shipped": "จัดส่งสินค้าเรียบร้อยแล้ว"
+    },
+    "errors": {
+      "loadFailed": "ไม่สามารถโหลดข้อมูลประวัติการสั่งซื้อได้ กรุณาลองใหม่อีกครั้ง"
+    }
+  },
+  "Login": {
+    "title": "Log In",
+    "emailLabel": "อีเมล",
+    "passwordLabel": "รหัสผ่าน",
+    "loadingBtn": "Loading...",
+    "submitBtn": "Log In",
+    "noAccount": "ยังไม่มีบัญชีใช้งาน?",
+    "errors": {
+      "invalidCredentials": "อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง",
+      "default": "เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง"
+    }
+  },
+  "Register": {
+    "title": "Register",
+    "loadingBtn": "Loading...",
+    "submitBtn": "Register",
+    "successMessage": "สมัครสมาชิกสำเร็จแล้ว! กำลังพาท่านไปหน้าเข้าสู่ระบบ...",
+    "fields": {
+      "name": {
+        "label": "ชื่อ-นามสกุล",
+        "placeholder": "โปรดกรอกชื่อ-นามสกุล"
+      },
+      "email": {
+        "label": "อีเมล"
+      },
+      "address": {
+        "label": "ที่อยู่จัดส่งสินค้า (กรอกภายหลังได้)",
+        "placeholder": "บ้านเลขที่, ถนน, ตำบล..."
+      },
+      "password": {
+        "label": "รหัสผ่าน (6 ตัวขึ้นไป)"
+      },
+      "confirmPassword": {
+        "label": "ยืนยันรหัสผ่านอีกครั้ง"
+      }
+    },
+    "validation": {
+      "passwordLength": "รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร",
+      "passwordMismatch": "รหัสผ่านทั้งสองช่องไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง"
+    },
+    "errors": {
+      "default": "เกิดข้อผิดพลาดในการสมัครสมาชิก",
+      "prefix": "เกิดข้อผิดพลาด:",
+      "tryLater": "กรุณาลองใหม่ภายหลัง"
+    }
+  },
+  "ProfileModal": {
+    "title": "Profile",
+    "subtitle": "อัปเดตข้อมูลโปรไฟล์และที่อยู่จัดส่งของคุณ",
+    "loadingBtn": "Loading...",
+    "submitBtn": "Save Changes",
+    "successMessage": "บันทึกข้อมูลเรียบร้อยแล้ว!",
+    "fields": {
+      "name": {
+        "label": "ชื่อ-นามสกุล"
+      },
+      "email": {
+        "label": "อีเมล"
+      },
+      "address": {
+        "label": "ที่อยู่สำหรับจัดส่ง"
+      },
+      "password": {
+        "label": "รหัสผ่านใหม่ (ไม่เปลี่ยนให้เว้นว่าง)"
+      }
+    },
+    "errors": {
+      "default": "เกิดข้อผิดพลาดในการอัปเดตข้อมูล",
+      "tryLater": "เกิดข้อผิดพลาด กรุณาลองใหม่ภายหลัง"
+    }
   }
 }
