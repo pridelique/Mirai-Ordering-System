@@ -25,7 +25,7 @@
     "hello": "สวัสดี",
     "menu": {
       "about": "เกี่ยวกับเรา",
-      "product": "สินค้า ▼",
+      "product": "สินค้า",
       "product_mobile": "สินค้า",
       "cart": "รถเข็น",
       "history": "ประวัติ"

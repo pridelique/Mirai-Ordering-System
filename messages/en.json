@@ -25,7 +25,7 @@
     "hello": "Hello",
     "menu": {
       "about": "About",
-      "product": "Product ▼",
+      "product": "Product",
       "product_mobile": "Product",
       "cart": "Cart",
       "history": "History"
