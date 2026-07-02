@@ -1,1 +1,23 @@
-{}
+{
+  "About": {
+    "subTitle": "Mirai Textile",
+    "mainTitle": "Weaving a Greener Future",
+    "description": "We create and deliver textile products with a strong commitment to sustainability, quality, and reliability throughout every process.",
+    "feature1": {
+      "title": "Eco-Friendly Materials",
+      "desc": "Made from recycled fabrics and eco-friendly materials, with a focus on sustainability at every stage of production."
+    },
+    "feature2": {
+      "title": "Premium Quality Fabric",
+      "desc": "We select high-quality fibers to ensure durable fabrics with an excellent touch that meet all production needs."
+    },
+    "feature3": {
+      "title": "Reliable Production",
+      "desc": "Operated with trusted manufacturing standards, maintaining strict quality control carefully and consistently across all processes."
+    },
+    "feature4": {
+      "title": "Versatile Products",
+      "desc": "Covering everything from yarns and fabrics to finished garments, satisfying all your textile demands in one place."
+    }
+  }
+}
