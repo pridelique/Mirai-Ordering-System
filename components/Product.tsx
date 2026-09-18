@@ -38,59 +38,59 @@ export default function Product() {
         {
           name: "Cotton Yarn",
           price: 0,
-          image: "/temp.png",
+          image: "/cotton_yarn.jpg",
           description: "ด้ายฝ้ายธรรมชาติ",
           products: [
-            { name: "OE Yarn เบอร์ 7", price: getPrice("OE Yarn เบอร์ 7"), image: "/temp.png" },
-            { name: "OE Yarn เบอร์ 10", price: getPrice("OE Yarn เบอร์ 10"), image: "/temp.png" },
-            { name: "Ring Card Yarn เบอร์ 10", price: getPrice("Ring Card Yarn เบอร์ 10"), image: "/temp.png" },
-            { name: "Ring Card Yarn เบอร์ 20", price: getPrice("Ring Card Yarn เบอร์ 20"), image: "/temp.png" },
-            { name: "Ring Combed Yarn เบอร์ 30", price: getPrice("Ring Combed Yarn เบอร์ 30"), image: "/temp.png" },
-            { name: "Ring Combed Yarn เบอร์ 40", price: getPrice("Ring Combed Yarn เบอร์ 40"), image: "/temp.png" }
+            { name: "OE Yarn เบอร์ 7", price: getPrice("OE Yarn เบอร์ 7"), image: "/cotton_yarn.jpg" },
+            { name: "OE Yarn เบอร์ 10", price: getPrice("OE Yarn เบอร์ 10"), image: "/cotton_yarn.jpg" },
+            { name: "Ring Card Yarn เบอร์ 10", price: getPrice("Ring Card Yarn เบอร์ 10"), image: "/cotton_yarn.jpg" },
+            { name: "Ring Card Yarn เบอร์ 20", price: getPrice("Ring Card Yarn เบอร์ 20"), image: "/cotton_yarn.jpg" },
+            { name: "Ring Combed Yarn เบอร์ 30", price: getPrice("Ring Combed Yarn เบอร์ 30"), image: "/cotton_yarn.jpg" },
+            { name: "Ring Combed Yarn เบอร์ 40", price: getPrice("Ring Combed Yarn เบอร์ 40"), image: "/cotton_yarn.jpg" }
           ]
         },
         {
           name: "Polyester Yarn",
           price: 0,
-          image: "/temp.png",
+          image: "/polyester_yarn.jpg",
           description: "ด้ายโพลีเอสเตอร์",
           products: [
-            { name: "NE เบอร์ 20/1", price: getPrice("NE เบอร์ 20/1"), image: "/temp.png" },
-            { name: "NE เบอร์ 30/1", price: getPrice("NE เบอร์ 30/1"), image: "/temp.png" },
-            { name: "NE เบอร์ 40/1", price: getPrice("NE เบอร์ 40/1"), image: "/temp.png" }
+            { name: "NE เบอร์ 20/1", price: getPrice("NE เบอร์ 20/1"), image: "/polyester_yarn.jpg" },
+            { name: "NE เบอร์ 30/1", price: getPrice("NE เบอร์ 30/1"), image: "/polyester_yarn.jpg" },
+            { name: "NE เบอร์ 40/1", price: getPrice("NE เบอร์ 40/1"), image: "/polyester_yarn.jpg" }
           ]
         },
         {
           name: "Poly DIY Yarn",
           price: 0,
-          image: "/temp.png",
+          image: "/poly_diy_yarn.jpg",
           description: "ด้ายโพลี DIY",
           products: [
-            { name: "Poly DIY 50/72", price: getPrice("Poly DIY 50/72"), image: "/temp.png" },
-            { name: "Poly DIY 75/72", price: getPrice("Poly DIY 75/72"), image: "/temp.png" },
-            { name: "Poly DIY 150/144", price: getPrice("Poly DIY 150/144"), image: "/temp.png" },
-            { name: "DIY Doped Dyed 75/72", price: getPrice("DIY Doped Dyed 75/72"), image: "/temp.png" },
-            { name: "DIY Doped Dyed 150/48", price: getPrice("DIY Doped Dyed 150/48"), image: "/temp.png" }
+            { name: "Poly DIY 50/72", price: getPrice("Poly DIY 50/72"), image: "/poly_diy_yarn.jpg" },
+            { name: "Poly DIY 75/72", price: getPrice("Poly DIY 75/72"), image: "/poly_diy_yarn.jpg" },
+            { name: "Poly DIY 150/144", price: getPrice("Poly DIY 150/144"), image: "/poly_diy_yarn.jpg" },
+            { name: "DIY Doped Dyed 75/72", price: getPrice("DIY Doped Dyed 75/72"), image: "/poly_diy_yarn.jpg" },
+            { name: "DIY Doped Dyed 150/48", price: getPrice("DIY Doped Dyed 150/48"), image: "/poly_diy_yarn.jpg" }
           ]
         },
         {
           name: "Recycled Yarn (RPET)",
           price: 0,
-          image: "/temp.png",
+          image: "/RPET.jpg",
           description: "ด้ายรีไซเคิล ผลิตจากขวดน้ำ PET Bottle",
           products: [
-            { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/temp.png" },
-            { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/temp.png" },
-            { name: "DIY 75/72/2", price: getPrice("DIY 75/72/2"), image: "/temp.png" }
+            { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/RPET.jpg" },
+            { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/RPET.jpg" },
+            { name: "DIY 75/72/2", price: getPrice("DIY 75/72/2"), image: "/RPET.jpg" }
           ]
         },
         {
           name: "Functional Yarn",
           price: 0,
-          image: "/temp.png",
+          image: "/functional_yarn.jpg",
           description: "ด้ายพิเศษ",
           products: [
-            { name: "Functional Yarn", price: getPrice("Functional Yarn"), image: "/temp.png" }
+            { name: "Functional Yarn", price: getPrice("Functional Yarn"), image: "/functional_yarn.jpg" }
           ]
         }
       ]
@@ -102,22 +102,22 @@ export default function Product() {
         {
           name: "Woven Fabric",
           price: 0,
-          image: "/temp.png",
+          image: "/woven_fabric.jpg",
           description: "ผ้าทอ",
           products: [
-            { name: "Woven Fabric", price: getPrice("Woven Fabric"), image: "/temp.png" }
+            { name: "Woven Fabric", price: getPrice("Woven Fabric"), image: "/woven_fabric.jpg" }
           ]
         },
         {
           name: "Knitted Fabric",
           price: 0,
-          image: "/temp.png",
+          image: "/knitted_yarn.jpg",
           description: "ผ้าถัก",
           products: [
-            { name: "ผ้าเรียบ Poky Single Jersy", price: getPrice("ผ้าเรียบ Poky Single Jersy"), image: "/temp.png" },
+            { name: "ผ้าเรียบ Poky Single Jersy", price: getPrice("ผ้าเรียบ Poky Single Jersy"), image: "/knitted_yarn.jpg" },
             { name: "ผ้าจูติ PIQUE", price: getPrice("ผ้าจูติ PIQUE"), image: "/temp.png" },
-            { name: "ผ้าอินเตอร์ล็อค Interlock", price: getPrice("ผ้าอินเตอร์ล็อค Interlock"), image: "/temp.png" },
-            { name: "ผ้า Drytech (Cotton Poly)", price: getPrice("ผ้า Drytech (Cotton Poly)"), image: "/temp.png" }
+            { name: "ผ้าอินเตอร์ล็อค Interlock", price: getPrice("ผ้าอินเตอร์ล็อค Interlock"), image: "/knitted_yarn.jpg" },
+            { name: "ผ้า Drytech (Cotton Poly)", price: getPrice("ผ้า Drytech (Cotton Poly)"), image: "/knitted_yarn.jpg" }
           ]
         }
       ]
@@ -129,48 +129,48 @@ export default function Product() {
         {
           name: "T-shirt",
           price: 350,
-          image: "/temp.png",
+          image: "/tshirt.jpg",
           description: "เสื้อคอกลม",
           products: [
-            { name: "แบบ Cotton", price: getPrice("แบบ Cotton"), image: "/temp.png" },
-            { name: "แบบ Poly", price: getPrice("แบบ Poly"), image: "/temp.png" }
+            { name: "แบบ Cotton", price: getPrice("แบบ Cotton"), image: "/tshirt.jpg" },
+            { name: "แบบ Poly", price: getPrice("แบบ Poly"), image: "/tshirt.jpg" }
           ]
         },
         {
           name: "Drytech",
           price: 890,
-          image: "/temp.png",
+          image: "/drytech.jpg",
           description: "เสื้อโปโล",
           products: [
-            { name: "Drytech เสื้อโปโล", price: getPrice("Drytech เสื้อโปโล"), image: "/temp.png" }
+            { name: "Drytech เสื้อโปโล", price: getPrice("Drytech เสื้อโปโล"), image: "/drytech.jpg" }
           ]
         },
         {
           name: "Recycled Clothing",
           price: 890,
-          image: "/temp.png",
+          image: "/recycled.jpg",
           description: "เสื้อโปโลและเสื้อคอกลม",
           products: [
-            { name: "เสื้อโปโล", price: getPrice("เสื้อโปโล"), image: "/temp.png" },
-            { name: "เสื้อคอกลม", price: getPrice("เสื้อคอกลม"), image: "/temp.png" }
+            { name: "เสื้อโปโล", price: getPrice("เสื้อโปโล"), image: "/recycled.jpg" },
+            { name: "เสื้อคอกลม", price: getPrice("เสื้อคอกลม"), image: "/recycled.jpg" }
           ]
         },
         {
           name: "Shirting Uniform",
           price: 890,
-          image: "/temp.png",
+          image: "/shirting.jpg",
           description: "เสื้อเชิ้ต",
           products: [
-            { name: "เสื้อเชิ้ต", price: getPrice("เสื้อเชิ้ต"), image: "/temp.png" }
+            { name: "เสื้อเชิ้ต", price: getPrice("เสื้อเชิ้ต"), image: "/shirting.jpg" }
           ]
         },
         {
           name: "Custom Clothing",
           price: 890,
-          image: "/temp.png",
+          image: "/jersey.jpg",
           description: "เสื้อพิมพ์ลาย",
           products: [
-            { name: "เสื้อพิมพ์ลาย Custom", price: getPrice("เสื้อพิมพ์ลาย Custom"), image: "/temp.png" }
+            { name: "เสื้อพิมพ์ลาย Custom", price: getPrice("เสื้อพิมพ์ลาย Custom"), image: "/jersey.jpg" }
           ]
         }
       ]

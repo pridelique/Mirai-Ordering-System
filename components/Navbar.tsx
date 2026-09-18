@@ -28,14 +28,12 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
-  // ฟังก์ชันจัดการ Smooth Scroll เด้งไปยัง Section แบบนุ่มนวล
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     const element = document.getElementById(targetId)
     
     if (element) {
-      e.preventDefault() // หยุดการโหลดหน้าแบบปกติหากอยู่หน้าเดียวกัน
+      e.preventDefault() 
       
-      // ดึงระดับความสูงของ Navbar ออก 60px เพื่อไม่ให้บังเนื้อหาตอนเลื่อนไปถึง
       const offset = 60 
       const elementPosition = element.getBoundingClientRect().top
       const offsetPosition = elementPosition + window.scrollY - offset
@@ -45,8 +43,8 @@ export default function Navbar() {
         behavior: "smooth"
       })
 
-      setOpen(false) // ปิด dropdown บน desktop
-      setMenuOpen(false) // ปิดเมนูบน mobile
+      setOpen(false) 
+      setMenuOpen(false) 
     }
   }
 
