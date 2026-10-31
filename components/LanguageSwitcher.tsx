@@ -6,7 +6,6 @@ export default function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // ตรวจสอบภาษาปัจจุบันจาก URL Path
   const isThai = pathname.startsWith('/th');
   const isEnglish = pathname.startsWith('/en');
 
@@ -17,30 +16,23 @@ export default function LanguageSwitcher() {
     router.push(newPath);
   };
 
+  const base = 'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors';
+  const active = 'bg-ink text-white';
+  const idle = 'text-ink-faint hover:text-ink';
+
   return (
-    <div className="flex items-center gap-1 bg-gray-800 p-0.5 rounded-lg border border-gray-750/50">
-      {/* ปุ่มภาษาไทย */}
+    <div className="flex items-center rounded-full bg-paper p-0.5">
       <button
         onClick={() => switchLanguage('th')}
-        className={`px-2.5 py-1 rounded-md text-[10px] font-bold tracking-tight transition-all duration-200 cursor-pointer ${
-          isThai
-            ? 'bg-gray-700 text-white shadow-sm'
-            : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700/40'
-        }`}
+        aria-pressed={isThai}
+        className={`${base} ${isThai ? active : idle}`}
       >
         TH
       </button>
-
-      <span className="w-[1px] h-3 bg-gray-600"></span>
-
-      {/* ปุ่มภาษาอังกฤษ */}
       <button
         onClick={() => switchLanguage('en')}
-        className={`px-2.5 py-1 rounded-md text-[10px] font-bold tracking-tight transition-all duration-200 cursor-pointer ${
-          isEnglish
-            ? 'bg-gray-700 text-white shadow-sm'
-            : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700/40'
-        }`}
+        aria-pressed={isEnglish}
+        className={`${base} ${isEnglish ? active : idle}`}
       >
         EN
       </button>

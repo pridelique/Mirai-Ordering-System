@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { supabase } from "@/app/lib/supabase" 
 import { useTranslations } from "next-intl"
+import { errorBoxClass, ghostButtonClass, tints } from "@/components/ui"
 
 interface OrderHistoryItem {
   id: number
@@ -80,28 +81,33 @@ export default function HistoryPage() {
   }
 
   const renderStatusBadge = (status: string) => {
+    const badge = "inline-flex w-max items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
+    const dot = "h-1.5 w-1.5 rounded-full"
     switch (status) {
       case "completed":
         return (
-          <span className="text-[10px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded font-medium block w-max">
+          <span className={`${badge} bg-butter text-blush-ink`}>
+            <span className={`${dot} bg-blush-ink/60`} />
             {t("status.completed")}
           </span>
         )
       case "confirmed":
         return (
-          <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded font-medium block w-max">
+          <span className={`${badge} bg-sage text-sage-ink`}>
+            <span className={`${dot} bg-loom`} />
             {t("status.confirmed")}
           </span>
         )
       case "shipped":
         return (
-          <span className="text-[10px] text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded font-medium block w-max">
+          <span className={`${badge} bg-sky text-sky-ink`}>
+            <span className={`${dot} bg-sky-ink/70`} />
             {t("status.shipped")}
           </span>
         )
       default:
         return (
-          <span className="text-[10px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded font-medium block w-max">
+          <span className={`${badge} bg-rule text-ink-soft`}>
             {status}
           </span>
         )
@@ -109,119 +115,107 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-800 text-white pt-24 pb-12">
-      <div className="mx-auto max-w-5xl px-6 lg:px-8">
-        
-        <div className="text-left sm:text-center pb-6">
-          <h2 className="text-xs sm:text-sm font-semibold text-indigo-400">Mirai Textile</h2>
-          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">{t("title")}</p>
+    <div className="min-h-screen px-3 pb-16 pt-20 sm:px-4 sm:pt-24">
+      <div className="mx-auto max-w-6xl">
+        <header className="tile-in rounded-[2rem] bg-sky p-7 sm:p-10">
+          <p className="inline-flex rounded-full bg-surface/70 px-3 py-1 text-[13px] font-medium text-sky-ink">Mirai Textile</p>
+          <h1 className="mt-5 font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">{t("title")}</h1>
           {session?.user?.email && (
-            <p className="mt-1 text-xs text-indigo-300">{t("account")} <span className="underline">{session.user.email}</span></p>
+            <p className="mt-3 text-sm text-ink-soft">{t("account")} <span className="font-medium text-ink">{session.user.email}</span></p>
           )}
-        </div>
+        </header>
 
-        <div className="mt-0 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
-          
+        <section className="mt-3">
           {error && (
-            <div className="mb-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
+            <div className={`${errorBoxClass} mb-3`}>
               {error}
             </div>
           )}
 
           {isLoading ? (
-            <div className="text-center py-12">
-              <p className="text-sm text-gray-400 animate-pulse">{t("loadingMessage")}</p>
+            <div className="rounded-[2rem] bg-surface px-6 py-20 text-center">
+              <p className="animate-pulse text-sm text-ink-soft">{t("loadingMessage")}</p>
             </div>
           ) : orders.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-sm text-gray-400">{t("emptyHistory")}</p>
+            <div className="rounded-[2rem] bg-surface px-6 py-20 text-center">
+              <p className="text-sm text-ink-soft">{t("emptyHistory")}</p>
               <button 
                 onClick={() => router.push("/")}
-                className="mt-4 text-xs font-semibold text-indigo-400 hover:text-indigo-300 underline bg-transparent border-0 cursor-pointer"
+                className={`${ghostButtonClass} mt-5`}
               >
                 {t("goToHome")}
               </button>
             </div>
           ) : (
-            <ul className="divide-y divide-gray-700">
-              {orders.map((item) => (
-                <li key={item.id} className="flex py-6 items-start sm:items-center justify-between gap-4">
-                  
-                  <div className="flex flex-1 min-w-0">
-                    <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-gray-700 bg-gray-800">
-                      {item.image ? (
-                        <img src={item.image} alt={item.item_name} className="h-full w-full object-cover" />
-                      ) : (
-                        <div className="h-full w-full flex items-center justify-center text-[10px] text-gray-500">{t("noImage")}</div>
-                      )}
-                    </div>
-
-                    <div className="ml-4 flex flex-1 flex-col justify-between py-1">
-                      <div>
-                        <div className="flex items-start justify-between text-xs font-semibold text-white">
-                          <h3 className="truncate pr-2">{item.item_name}</h3>
-                        </div>
-                        <p className="text-[10px] text-gray-400 mt-0.5">{t("qty")} {item.quantity}</p>
-                        
-                        <div className="mt-2">
-                          {renderStatusBadge(item.status)}
-                        </div>
-
-                        {item.shipping_address && (
-                          <p className="text-[10px] text-gray-400 mt-2 bg-gray-800/50 p-1.5 rounded border border-gray-700 max-w-md truncate">
-                            {t("shippingAddress")} <span className="text-gray-300">{item.shipping_address}</span>
-                          </p>
-                        )}
-                      </div>
-                      
-                      <div className="mt-3">
-                        <p className="text-[9px] text-gray-500">{t("orderId")} #{item.id}</p>
-                        <p className="text-[9px] text-gray-400">{t("purchaseDate")} {getAndFormatDate(item)}</p> 
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-end justify-between self-stretch h-full min-w-[100px]">
-                    <p className="text-xs font-bold text-indigo-400">฿{(item.price * item.quantity).toLocaleString()}</p>
-                    
-                    {item.slip_url ? (
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 border border-gray-600 rounded-lg overflow-hidden bg-gray-950 relative group mt-2">
-                        <img 
-                          src={item.slip_url} 
-                          alt="Slip Attachment" 
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform" 
-                        />
-                        <a 
-                          href={item.slip_url} 
-                          target="_blank" 
-                          rel="noreferrer" 
-                          className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[8px] font-medium text-white transition-opacity text-center px-1"
-                        >
-                          {t("viewSlip")}
-                        </a>
-                      </div>
+            <ul className="grid gap-3">
+              {orders.map((item, index) => (
+                <li key={item.id} className="flex items-start gap-4 rounded-[2rem] bg-surface p-3 pr-4 sm:gap-5 sm:p-4 sm:pr-5">
+                  <div className={`h-20 w-20 shrink-0 overflow-hidden rounded-3xl sm:h-28 sm:w-28 ${tints[index % tints.length]}`}>
+                    {item.image ? (
+                      <img src={item.image} alt={item.item_name} className="h-full w-full object-contain p-1" />
                     ) : (
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 border border-dashed border-gray-700 rounded-lg flex items-center justify-center bg-gray-950 mt-2">
-                        <span className="text-[8px] text-gray-600 text-center">{t("noSlip")}</span>
-                      </div>
+                      <div className="flex h-full w-full items-center justify-center text-xs text-ink-faint">{t("noImage")}</div>
                     )}
                   </div>
 
+                  <div className="min-w-0 flex-1 py-1">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="truncate text-[15px] font-semibold text-ink">{item.item_name}</h3>
+                      <p className="shrink-0 text-[15px] font-semibold tabular-nums text-ink">฿{(item.price * item.quantity).toLocaleString()}</p>
+                    </div>
+                    <p className="mt-0.5 text-sm text-ink-soft">{t("qty")} <span className="tabular-nums text-ink">{item.quantity}</span></p>
+
+                    <div className="mt-3">
+                      {renderStatusBadge(item.status)}
+                    </div>
+
+                    {item.shipping_address && (
+                      <p className="mt-3 max-w-md truncate text-[13px] text-ink-faint">
+                        {t("shippingAddress")} <span className="text-ink-soft">{item.shipping_address}</span>
+                      </p>
+                    )}
+
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-faint">
+                      <p>{t("orderId")} <span className="tabular-nums text-ink-soft">#{item.id}</span></p>
+                      <p>{t("purchaseDate")} <span className="text-ink-soft">{getAndFormatDate(item)}</span></p>
+                    </div>
+                  </div>
+
+                  {item.slip_url ? (
+                    <a 
+                      href={item.slip_url} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="group relative h-16 w-14 shrink-0 overflow-hidden rounded-2xl bg-paper sm:h-20 sm:w-16"
+                    >
+                      <img 
+                        src={item.slip_url} 
+                        alt="Slip Attachment" 
+                        className="h-full w-full object-cover object-top" 
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-ink/70 px-1 text-center text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                        {t("viewSlip")}
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-2xl border border-dashed border-ink/15 px-1 sm:h-20 sm:w-16">
+                      <span className="text-center text-[10px] text-ink-faint">{t("noSlip")}</span>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
           )}
-        </div>
+        </section>
 
         <div className="mt-6 flex justify-end">
           <button 
             onClick={() => router.push("/cart")}
-            className="text-xs font-bold text-gray-400 hover:text-white transition-colors bg-gray-900 border border-gray-600 px-4 py-2 rounded-lg shadow focus:outline-none cursor-pointer"
+            className={ghostButtonClass}
           >
             ← Back To Cart
           </button>
         </div>
-
       </div>
     </div>
   )

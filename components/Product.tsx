@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react"
 import SearchBar from "@/components/SearchBar"
 import CategorySection from "@/components/CategorySection"
+import { useTranslations } from "next-intl"
 
 interface PriceMap {
   [key: string]: number;
@@ -10,6 +11,7 @@ interface PriceMap {
 export default function Product() {
   const [prices, setPrices] = useState<PriceMap>({});
   const [searchQuery, setSearchQuery] = useState("");
+  const tNav = useTranslations("Navbar");
 
   useEffect(() => {
     async function fetchPrices() {
@@ -38,59 +40,59 @@ export default function Product() {
         {
           name: "Cotton Yarn",
           price: 0,
-          image: "/cotton_yarn.jpg",
+          image: "/products/cotton_yarn.svg",
           description: "ด้ายฝ้ายธรรมชาติ",
           products: [
-            { name: "OE Yarn เบอร์ 7", price: getPrice("OE Yarn เบอร์ 7"), image: "/cotton_yarn.jpg" },
-            { name: "OE Yarn เบอร์ 10", price: getPrice("OE Yarn เบอร์ 10"), image: "/cotton_yarn.jpg" },
-            { name: "Ring Card Yarn เบอร์ 10", price: getPrice("Ring Card Yarn เบอร์ 10"), image: "/cotton_yarn.jpg" },
-            { name: "Ring Card Yarn เบอร์ 20", price: getPrice("Ring Card Yarn เบอร์ 20"), image: "/cotton_yarn.jpg" },
-            { name: "Ring Combed Yarn เบอร์ 30", price: getPrice("Ring Combed Yarn เบอร์ 30"), image: "/cotton_yarn.jpg" },
-            { name: "Ring Combed Yarn เบอร์ 40", price: getPrice("Ring Combed Yarn เบอร์ 40"), image: "/cotton_yarn.jpg" }
+            { name: "OE Yarn เบอร์ 7", price: getPrice("OE Yarn เบอร์ 7"), image: "/products/cotton_yarn.svg" },
+            { name: "OE Yarn เบอร์ 10", price: getPrice("OE Yarn เบอร์ 10"), image: "/products/cotton_yarn.svg" },
+            { name: "Ring Card Yarn เบอร์ 10", price: getPrice("Ring Card Yarn เบอร์ 10"), image: "/products/cotton_yarn.svg" },
+            { name: "Ring Card Yarn เบอร์ 20", price: getPrice("Ring Card Yarn เบอร์ 20"), image: "/products/cotton_yarn.svg" },
+            { name: "Ring Combed Yarn เบอร์ 30", price: getPrice("Ring Combed Yarn เบอร์ 30"), image: "/products/cotton_yarn.svg" },
+            { name: "Ring Combed Yarn เบอร์ 40", price: getPrice("Ring Combed Yarn เบอร์ 40"), image: "/products/cotton_yarn.svg" }
           ]
         },
         {
           name: "Polyester Yarn",
           price: 0,
-          image: "/polyester_yarn.jpg",
+          image: "/products/polyester_yarn.svg",
           description: "ด้ายโพลีเอสเตอร์",
           products: [
-            { name: "NE เบอร์ 20/1", price: getPrice("NE เบอร์ 20/1"), image: "/polyester_yarn.jpg" },
-            { name: "NE เบอร์ 30/1", price: getPrice("NE เบอร์ 30/1"), image: "/polyester_yarn.jpg" },
-            { name: "NE เบอร์ 40/1", price: getPrice("NE เบอร์ 40/1"), image: "/polyester_yarn.jpg" }
+            { name: "NE เบอร์ 20/1", price: getPrice("NE เบอร์ 20/1"), image: "/products/polyester_yarn.svg" },
+            { name: "NE เบอร์ 30/1", price: getPrice("NE เบอร์ 30/1"), image: "/products/polyester_yarn.svg" },
+            { name: "NE เบอร์ 40/1", price: getPrice("NE เบอร์ 40/1"), image: "/products/polyester_yarn.svg" }
           ]
         },
         {
-          name: "Poly DIY Yarn",
+          name: "Poly DTY Yarn",
           price: 0,
-          image: "/poly_diy_yarn.jpg",
-          description: "ด้ายโพลี DIY",
+          image: "/products/poly_diy_yarn.svg",
+          description: "ด้ายโพลี DTY",
           products: [
-            { name: "Poly DIY 50/72", price: getPrice("Poly DIY 50/72"), image: "/poly_diy_yarn.jpg" },
-            { name: "Poly DIY 75/72", price: getPrice("Poly DIY 75/72"), image: "/poly_diy_yarn.jpg" },
-            { name: "Poly DIY 150/144", price: getPrice("Poly DIY 150/144"), image: "/poly_diy_yarn.jpg" },
-            { name: "DIY Doped Dyed 75/72", price: getPrice("DIY Doped Dyed 75/72"), image: "/poly_diy_yarn.jpg" },
-            { name: "DIY Doped Dyed 150/48", price: getPrice("DIY Doped Dyed 150/48"), image: "/poly_diy_yarn.jpg" }
+            { name: "Poly DTY 50/72", price: getPrice("Poly DIY 50/72"), image: "/products/poly_diy_yarn.svg" },
+            { name: "Poly DTY 75/72", price: getPrice("Poly DIY 75/72"), image: "/products/poly_diy_yarn.svg" },
+            { name: "Poly DTY 150/144", price: getPrice("Poly DIY 150/144"), image: "/products/poly_diy_yarn.svg" },
+            { name: "DTY Doped Dyed 75/72", price: getPrice("DIY Doped Dyed 75/72"), image: "/products/poly_diy_yarn.svg" },
+            { name: "DTY Doped Dyed 150/48", price: getPrice("DIY Doped Dyed 150/48"), image: "/products/poly_diy_yarn.svg" }
           ]
         },
         {
           name: "Recycled Yarn (RPET)",
           price: 0,
-          image: "/RPET.jpg",
+          image: "/products/RPET.svg",
           description: "ด้ายรีไซเคิล ผลิตจากขวดน้ำ PET Bottle",
           products: [
-            { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/RPET.jpg" },
-            { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/RPET.jpg" },
-            { name: "DIY 75/72/2", price: getPrice("DIY 75/72/2"), image: "/RPET.jpg" }
+            { name: "DIY 50/72", price: getPrice("DIY 50/72"), image: "/products/RPET.svg" },
+            { name: "DIY 75/72", price: getPrice("DIY 75/72"), image: "/products/RPET.svg" },
+            { name: "DIY 75/72/2", price: getPrice("DIY 75/72/2"), image: "/products/RPET.svg" }
           ]
         },
         {
           name: "Functional Yarn",
           price: 0,
-          image: "/functional_yarn.jpg",
+          image: "/products/functional_yarn.svg",
           description: "ด้ายพิเศษ",
           products: [
-            { name: "Functional Yarn", price: getPrice("Functional Yarn"), image: "/functional_yarn.jpg" }
+            { name: "Functional Yarn", price: getPrice("Functional Yarn"), image: "/products/functional_yarn.svg" }
           ]
         }
       ]
@@ -102,22 +104,22 @@ export default function Product() {
         {
           name: "Woven Fabric",
           price: 0,
-          image: "/woven_fabric.jpg",
+          image: "/products/woven_fabric.svg",
           description: "ผ้าทอ",
           products: [
-            { name: "Woven Fabric", price: getPrice("Woven Fabric"), image: "/woven_fabric.jpg" }
+            { name: "Woven Fabric", price: getPrice("Woven Fabric"), image: "/products/woven_fabric.svg" }
           ]
         },
         {
           name: "Knitted Fabric",
           price: 0,
-          image: "/knitted_yarn.jpg",
+          image: "/products/knitted_fabric.svg",
           description: "ผ้าถัก",
           products: [
-            { name: "ผ้าเรียบ Poky Single Jersy", price: getPrice("ผ้าเรียบ Poky Single Jersy"), image: "/knitted_yarn.jpg" },
-            { name: "ผ้าจูติ PIQUE", price: getPrice("ผ้าจูติ PIQUE"), image: "/temp.png" },
-            { name: "ผ้าอินเตอร์ล็อค Interlock", price: getPrice("ผ้าอินเตอร์ล็อค Interlock"), image: "/knitted_yarn.jpg" },
-            { name: "ผ้า Drytech (Cotton Poly)", price: getPrice("ผ้า Drytech (Cotton Poly)"), image: "/knitted_yarn.jpg" }
+            { name: "ผ้าเรียบ Poky Single Jersy", price: getPrice("ผ้าเรียบ Poky Single Jersy"), image: "/products/knitted_fabric.svg" },
+            { name: "ผ้าจูติ PIQUE", price: getPrice("ผ้าจูติ PIQUE"), image: "/products/pique_fabric.svg" },
+            { name: "ผ้าอินเตอร์ล็อค Interlock", price: getPrice("ผ้าอินเตอร์ล็อค Interlock"), image: "/products/knitted_fabric.svg" },
+            { name: "ผ้า Drytech (Cotton Poly)", price: getPrice("ผ้า Drytech (Cotton Poly)"), image: "/products/knitted_fabric.svg" }
           ]
         }
       ]
@@ -129,48 +131,48 @@ export default function Product() {
         {
           name: "T-shirt",
           price: 350,
-          image: "/tshirt.jpg",
+          image: "/products/tshirt.svg",
           description: "เสื้อคอกลม",
           products: [
-            { name: "แบบ Cotton", price: getPrice("แบบ Cotton"), image: "/tshirt.jpg" },
-            { name: "แบบ Poly", price: getPrice("แบบ Poly"), image: "/tshirt.jpg" }
+            { name: "แบบ Cotton", price: getPrice("แบบ Cotton"), image: "/products/tshirt.svg" },
+            { name: "แบบ Poly", price: getPrice("แบบ Poly"), image: "/products/tshirt.svg" }
           ]
         },
         {
-          name: "Drytech",
+          name: "Drylux",
           price: 890,
-          image: "/drytech.jpg",
+          image: "/products/drytech.svg",
           description: "เสื้อโปโล",
           products: [
-            { name: "Drytech เสื้อโปโล", price: getPrice("Drytech เสื้อโปโล"), image: "/drytech.jpg" }
+            { name: "Drylux เสื้อโปโล", price: getPrice("Drytech เสื้อโปโล"), image: "/products/drytech.svg" }
           ]
         },
         {
-          name: "Recycled Clothing",
+          name: "DTY Recycled Clothing",
           price: 890,
-          image: "/recycled.jpg",
-          description: "เสื้อโปโลและเสื้อคอกลม",
+          image: "/products/recycled.svg",
+          description: "เสื้อโพลีใยยาว รีไซเคิล",
           products: [
-            { name: "เสื้อโปโล", price: getPrice("เสื้อโปโล"), image: "/recycled.jpg" },
-            { name: "เสื้อคอกลม", price: getPrice("เสื้อคอกลม"), image: "/recycled.jpg" }
+            { name: "เสื้อโปโล", price: getPrice("เสื้อโปโล"), image: "/products/recycled.svg" },
+            { name: "เสื้อคอกลม", price: getPrice("เสื้อคอกลม"), image: "/products/recycled.svg" }
           ]
         },
         {
           name: "Shirting Uniform",
           price: 890,
-          image: "/shirting.jpg",
+          image: "/products/shirting.svg",
           description: "เสื้อเชิ้ต",
           products: [
-            { name: "เสื้อเชิ้ต", price: getPrice("เสื้อเชิ้ต"), image: "/shirting.jpg" }
+            { name: "เสื้อเชิ้ต", price: getPrice("เสื้อเชิ้ต"), image: "/products/shirting.svg" }
           ]
         },
         {
-          name: "Custom Clothing",
+          name: "Submilation Clothing",
           price: 890,
-          image: "/jersey.jpg",
+          image: "/products/jersey.svg",
           description: "เสื้อพิมพ์ลาย",
           products: [
-            { name: "เสื้อพิมพ์ลาย Custom", price: getPrice("เสื้อพิมพ์ลาย Custom"), image: "/jersey.jpg" }
+            { name: "เสื้อพิมพ์ลาย Custom", price: getPrice("เสื้อพิมพ์ลาย Custom"), image: "/products/jersey.svg" }
           ]
         }
       ]
@@ -213,20 +215,35 @@ export default function Product() {
 
   const filteredCategories = getFilteredCategories();
 
+  const jumpLinks = [
+    { id: "yarn", key: "products.yarn", tint: "bg-butter hover:bg-butter-deep" },
+    { id: "fabric", key: "products.fabric", tint: "bg-lavender hover:bg-lavender-deep" },
+    { id: "clothing", key: "products.clothing", tint: "bg-sky hover:bg-sky-deep" },
+  ] as const;
+
   return (
     <>
-      <div id="product" className="bg-gray-900 mt-8 scroll-mt-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-4">
-            <h2 className="text-white font-semibold text-2xl sm:text-3xl text-left sm:text-center tracking-tight">
+      <section id="product" className="scroll-mt-24 px-3 pt-3 sm:px-4">
+        <div className="mx-auto max-w-6xl rounded-[2rem] bg-surface p-7 sm:p-10">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">
               Our Products
             </h2>
-          </div>
-          <div className="flex justify-start sm:justify-center">
             <SearchBar value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
           </div>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {jumpLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className={`rounded-full px-4 py-2 text-[13px] font-medium text-ink transition-colors ${link.tint}`}
+              >
+                {tNav(link.key)}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       {filteredCategories.map((category) => (
         <CategorySection

@@ -3,6 +3,7 @@ import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { fieldClass, labelClass, primaryButtonClass, errorBoxClass } from "@/components/ui"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -40,28 +41,30 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mt-8 flex min-h-screen items-center justify-center bg-gray-900 px-4">
-      <div className="px-6 bg-gray-800 p-4 rounded-lg text-white text-sm transition max-w-[300px] w-full border border-gray-600 hover:border-gray-400">
-        
-        <div className="text-center">
-          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">{t("title")}</h2>
+    <div className="flex min-h-screen items-center justify-center px-3 pb-12 pt-24 sm:px-4">
+      <div className="tile-in grid w-full max-w-4xl rounded-[2rem] bg-surface p-2.5 md:grid-cols-[0.9fr_1.1fr]">
+        <div className="hidden items-center justify-center rounded-3xl bg-sage md:flex">
+          <img src="/products/cotton_yarn.svg" alt="" aria-hidden="true" className="w-full max-w-sm object-contain p-8" />
         </div>
+      <div className="p-5 sm:p-9">
+        <h2 className="font-display text-4xl font-medium tracking-tight text-ink">{t("title")}</h2>
 
-        <form className="mt-2" onSubmit={handleSubmit}>
-          
+        <form className="mt-7" onSubmit={handleSubmit}>
           {error && (
-            <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
+            <div className={`${errorBoxClass} mb-5`}>
               {error}
             </div>
           )}
 
-          <div className="space-y-2 mb-2">
+          <div className="space-y-4">
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("emailLabel")}</label>
+              <label htmlFor="login-email" className={labelClass}>{t("emailLabel")}</label>
               <input
+                id="login-email"
                 type="email"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="email"
+                className={fieldClass}
                 placeholder="Mirai@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -70,11 +73,13 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("passwordLabel")}</label>
+              <label htmlFor="login-password" className={labelClass}>{t("passwordLabel")}</label>
               <input
+                id="login-password"
                 type="password"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="current-password"
+                className={fieldClass}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -86,23 +91,22 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading} 
-            className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-6
-              ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
+            className={`${primaryButtonClass} mt-7`}
           >
             {isLoading ? t("loadingBtn") : t("submitBtn")}
           </button>
 
-          <div className="text-right text-[10px] pt-2 mb-4">
-            <span className="text-gray-400">{t("noAccount")} </span>
+          <div className="mt-6 text-center text-sm">
+            <span className="text-ink-soft">{t("noAccount")} </span>
             <a 
               href="/register" 
-              className="font-medium text-blue-500 hover:text-blue-400 hover:underline transition-colors"
+              className="font-semibold text-ink underline decoration-lavender-deep decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
             >
               Register
             </a>
           </div>
         </form>
-
+      </div>
       </div>
     </div>
   )

@@ -2,85 +2,81 @@ import Image from "next/image"
 import Link from "next/link"
 
 export default function Footer() {
-  return (
-    <footer id="footer" className="bg-gray-800 border-t border-gray-600 mt-20 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-12 lg:px-16 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+  const heading = "text-[13px] font-semibold text-white"
+  const sub = "block text-[13px] text-white/60 transition-colors hover:text-white"
 
-        {/* 🔹 LEFT */}
-        <div className=" space-y-0">
+  return (
+    <footer id="footer" className="scroll-mt-20 px-3 pb-3 pt-3 sm:px-4 sm:pb-4">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink text-white">
+      <div className="grid gap-12 px-7 py-12 sm:px-10 sm:py-14 md:grid-cols-[1.3fr_2fr]">
+        <div>
           <div className="flex items-end gap-3">
             <Image
               src="/logo.png"
               alt="logo"
-              width={40}
-              height={30}
-              className="invert"
+              width={36}
+              height={33}
+              className="invert opacity-90"
             />
-
-            <p className="text-gray-400 text-xs leading-none">
-              Mirai Textile Co., Ltd.
+            <p className="text-[13px] leading-none text-white/70">
+              Mirai Co., Ltd. (บริษัท มิไร จำกัด)
             </p>
           </div>
-          <p className="text-white font-semibold text-[10px] mt-4">Factory 1</p>
-          <p className="block text-gray-400 text-[10px] mt-1 tracking-tight">
-            246 Moo 2 Khaosan Rd, Khet Dusit,
-          </p>
-          <p className="block text-gray-400 text-[10px] tracking-tight">
-            Phra Nakorn District, Bangkok 10200
-          </p>
 
-          <p className="text-gray-500 text-[10px] mt-3">
-            Email: contact@mirai-textile.com
+          <p className={`${heading} mt-8`}>Factory</p>
+          <address className="mt-2 text-[13px] not-italic leading-relaxed text-white/60">
+            <span className="block">1571 Arun Amarin Road, Bang Yi Khan,</span>
+            <span className="block">Bang Phlat, Bangkok 10700, Thailand</span>
+          </address>
+
+          <p className="mt-4 inline-block rounded-full bg-white/10 px-3 py-1.5 text-[13px] text-white/80">
+            Email: permkiat_e@hotmail.com
           </p>
         </div>
 
-        {/* 🔹 RIGHT (nav 3 columns) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 text-[10px]">
-
-          {/* Column 1 */}
-          <div className="space-y-1 text-white font-semibold">
-            <Link href="#about" className="block hover:text-gray-300">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+          <div className="space-y-2.5">
+            <Link href="#about" className={`${heading} block transition-colors hover:text-butter`}>
               About Us
             </Link>
-            <Link href="#product" className="block hover:text-gray-300">
+            <Link href="#product" className={`${heading} block transition-colors hover:text-butter`}>
               Order and Search
             </Link>
-            <Link href="#" className="block hover:text-gray-300">
+            <Link href="#" className={`${heading} block transition-colors hover:text-butter`}>
               Our Contact
             </Link>
           </div>
 
-          {/* Column 2 */}
-          <div className="space-y-1">
-            <p className="text-white font-semibold">Products</p>
-            <Link href="#yarn" className="block text-gray-400">
+          <div className="space-y-2.5">
+            <p className={heading}>Products</p>
+            <Link href="#yarn" className={sub}>
               - เส้นด้าย (Yarn)
             </Link>
-            <Link href="#fabric" className="block text-gray-400">
+            <Link href="#fabric" className={sub}>
               - ผ้าทอ / ผ้าถัก (Fabric)
             </Link>
-            <Link href="#clothing" className="block text-gray-400">
+            <Link href="#clothing" className={sub}>
               - เสื้อผ้าสำเร็จรูป (Clothing)
             </Link>
           </div>
 
-          {/* Column 3 */}
-          <div className="space-y-1">
-            <p className="text-white font-semibold">Support</p>
-            <Link href="#" className="block text-gray-400">
-              - คำถามที่พบบ่อย (FAQ)
+          <div className="space-y-2.5">
+            <p className={heading}>Support</p>
+            <Link href="#" className={sub}>
+              - Frequently Asked Questions (FAQ)
             </Link>
-            <Link href="#" className="block text-gray-400">
-              - ช่วยเหลือ (Help)
+            <Link href="#" className={sub}>
+              - Contact Admin (Help)
             </Link>
           </div>
-
         </div>
       </div>
 
-      {/* bottom line */}
-      <div className="border-t border-gray-600 py-4 text-center text-[10px] text-gray-500">
-        © {new Date().getFullYear()} Mirai Textile. All rights reserved.
+      <div className="border-t border-white/10">
+        <p className="px-7 py-5 text-xs text-white/45 sm:px-10">
+          © {new Date().getFullYear()} Mirai Textile. All rights reserved.
+        </p>
+      </div>
       </div>
     </footer>
   )

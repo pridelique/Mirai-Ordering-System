@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useSession } from "next-auth/react"
 import { useTranslations } from "next-intl"
+import { fieldClass, labelClass, primaryButtonClass, errorBoxClass, successBoxClass, overlayClass } from "@/components/ui"
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -80,35 +81,34 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-md px-4 py-6">
-      <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400 max-h-[90vh] flex flex-col">
-        
-        <div className="text-center flex-shrink-0">
-          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">{t("title")}</h2>
-          <p className="text-[11px] text-gray-400 mt-1">{t("subtitle")}</p>
+    <div className={overlayClass}>
+      <div role="dialog" aria-modal="true" className="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-[2rem] bg-surface p-2.5 text-ink shadow-[0_24px_60px_-24px_rgba(31,42,39,0.5)]">
+        <div className="shrink-0 rounded-3xl bg-lavender px-6 pb-6 pt-7">
+          <h2 className="font-display text-3xl font-medium tracking-tight">{t("title")}</h2>
+          <p className="mt-1 text-sm text-ink-soft">{t("subtitle")}</p>
         </div>
 
-        <form className="mt-4 flex-1 overflow-y-auto scrollbar-none space-y-4 pr-1" onSubmit={handleSubmit}>
-          
-          {error && (
-            <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
-              {error}
-            </div>
-          )}
+        <form className="flex min-h-0 flex-1 flex-col" onSubmit={handleSubmit}>
+          <div className="flex-1 space-y-4 overflow-y-auto px-4 py-6">
+            {error && (
+              <div className={errorBoxClass}>
+                {error}
+              </div>
+            )}
 
-          {success && (
-            <div className="rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20">
-              {success}
-            </div>
-          )}
+            {success && (
+              <div className={successBoxClass}>
+                {success}
+              </div>
+            )}
 
-          <div className="space-y-2">
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.name.label")}</label>
+              <label htmlFor="profile-name" className={labelClass}>{t("fields.name.label")}</label>
               <input
+                id="profile-name"
                 type="text"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                className={fieldClass}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 disabled={isLoading}
@@ -116,22 +116,24 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             </div>
 
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.email.label")}</label>
+              <label htmlFor="profile-email" className={labelClass}>{t("fields.email.label")}</label>
               <input
+                id="profile-email"
                 type="email"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 opacity-50 cursor-not-allowed"
+                className={fieldClass}
                 value={email}
                 disabled={true}
               />
             </div>
 
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.phone.label")}</label>
+              <label htmlFor="profile-phone" className={labelClass}>{t("fields.phone.label")}</label>
               <input
+                id="profile-phone"
                 type="tel"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                className={fieldClass}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 disabled={isLoading}
@@ -139,22 +141,24 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             </div>
 
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.address.label")}</label>
+              <label htmlFor="profile-address" className={labelClass}>{t("fields.address.label")}</label>
               <textarea
-                rows={2}
+                id="profile-address"
+                rows={3}
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 resize-none text-xs"
+                className={`${fieldClass} resize-none`}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 disabled={isLoading}
               />
             </div>
 
-            <div className="pt-1">
-              <label className="text-sm text-gray-300 block tracking-tight mb-1">{t("fields.password.label")}</label>
+            <div>
+              <label htmlFor="profile-password" className={labelClass}>{t("fields.password.label")}</label>
               <input
+                id="profile-password"
                 type="password"
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                className={fieldClass}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -163,28 +167,26 @@ export default function EditProfileModal({ isOpen, onClose }: EditProfileModalPr
             </div>
           </div>
 
-          <div className="pt-2 sticky bottom-0 bg-gray-800">
+          <div className="shrink-0 border-t border-rule bg-surface px-4 pb-3 pt-4">
             <button
               type="submit"
               disabled={isLoading}
-              className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400
-                ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
+              className={primaryButtonClass}
             >
               {isLoading ? t("loadingBtn") : t("submitBtn")}
             </button>
 
-            <div className="text-center text-[10px] pt-3">
+            <div className="pt-3 text-center">
               <button 
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
-                className="text-gray-400 hover:text-white transition-colors focus:outline-none bg-transparent border-0 cursor-pointer"
+                className="cursor-pointer text-[13px] text-ink-faint transition-colors hover:text-ink"
               >
                 ← Cancel & Go Back
               </button>
             </div>
           </div>
-
         </form>
       </div>
     </div>
