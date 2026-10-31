@@ -1,8 +1,5 @@
 import Navbar from "@/components/Navbar"
-import { Geist } from "next/font/google"
-import { Poppins } from "next/font/google"
-import { Inter } from "next/font/google"
-import { Manrope } from "next/font/google"
+import { Inter, Young_Serif, Mitr, IBM_Plex_Sans_Thai_Looped } from "next/font/google"
 import type { ReactNode } from "react"
 import { SessionProvider } from "next-auth/react"
 import { CartProvider } from "@/app/context/CartContext"
@@ -11,12 +8,28 @@ import { getMessages } from 'next-intl/server'
 
 import "../globals.css"
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-latin",
 })
-const poppins = Poppins({ subsets: ["latin"], weight: ["400","600"] })
-const inter = Inter({ subsets: ["latin"] })
-const manrope = Manrope({ subsets: ["latin"] })
+
+const plexThai = IBM_Plex_Sans_Thai_Looped({
+  subsets: ["thai"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-thai",
+})
+
+const youngSerif = Young_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display-latin",
+})
+
+const mitr = Mitr({
+  subsets: ["thai"],
+  weight: ["400", "500", "600"],
+  variable: "--font-heading-thai",
+})
 
 export default async function RootLayout({
   children,
@@ -30,12 +43,12 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={manrope.className}>
+      <body className={`${inter.variable} ${plexThai.variable} ${youngSerif.variable} ${mitr.variable} font-sans bg-paper text-ink`}>
         <SessionProvider>
           <CartProvider>
             <NextIntlClientProvider messages={messages}>
               <Navbar />
-              <main className="p-0">
+              <main>
                 {children}
               </main>
             </NextIntlClientProvider>

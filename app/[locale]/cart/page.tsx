@@ -7,6 +7,7 @@ import { generatePromptPayPayload } from "@/app/lib/promptpay"
 import { useRouter } from "next/navigation"
 import { supabase } from "@/app/lib/supabase" 
 import { useTranslations } from "next-intl"
+import { fieldClass, labelClass, primaryButtonClass, errorBoxClass, successBoxClass, panelClass, overlayClass, tints } from "@/components/ui"
 
 export default function CartPage() {
   const { data: session } = useSession()
@@ -140,188 +141,192 @@ export default function CartPage() {
     }
   }
 
+  const optionClass = "flex cursor-pointer items-center gap-3 rounded-2xl bg-surface/60 px-4 py-3 text-sm text-ink ring-1 ring-transparent transition-colors hover:bg-surface has-[:checked]:bg-surface has-[:checked]:ring-ink"
+
   return (
-    <div className="min-h-screen bg-gray-800 text-white pt-24 pb-12">
-      <div className="mx-auto max-w-5xl px-6 lg:px-8">
-        <div className="text-left sm:text-center pb-6">
-          <h2 className="text-xs sm:text-sm font-semibold text-indigo-400">Mirai Textile</h2>
-          <p className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">{t("title")}</p>
+    <div className="min-h-screen px-3 pb-16 pt-20 sm:px-4 sm:pt-24">
+      <div className="mx-auto max-w-6xl">
+        <header className="tile-in rounded-[2rem] bg-blush p-7 sm:p-10">
+          <p className="inline-flex rounded-full bg-surface/70 px-3 py-1 text-[13px] font-medium text-blush-ink">Mirai Textile</p>
+          <h1 className="mt-5 font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">{t("title")}</h1>
           {session?.user?.email && (
-            <p className="mt-1 text-xs text-indigo-300">{t("orderingAs")} <span className="underline">{session.user.email}</span></p>
+            <p className="mt-3 text-sm text-ink-soft">{t("orderingAs")} <span className="font-medium text-ink">{session.user.email}</span></p>
           )}
-        </div>
+        </header>
 
-        <div className="mt-0 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
-          {cart.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-sm text-gray-400">{t("emptyCartMessage")}</p>
-            </div>
-          ) : (
-            <ul className="divide-y divide-gray-700">
-              {cart.map((item, index) => (
-                <li key={index} className="flex py-6">
-                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-gray-700">
-                    <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
-                  </div>
-                  <div className="ml-4 flex flex-1 flex-col">
-                    <div className="flex justify-between text-xs font-semibold text-white">
-                      <h3>{item.name}</h3>
-                      <p className="text-indigo-400">฿{item.price * item.quantity}</p>
+        <div className="mt-3 grid items-start gap-3 lg:grid-cols-[1fr_380px]">
+          <section className={`${panelClass} p-2`}>
+            {cart.length === 0 ? (
+              <div className="px-6 py-20 text-center">
+                <p className="text-sm text-ink-soft">{t("emptyCartMessage")}</p>
+              </div>
+            ) : (
+              <ul className="space-y-2">
+                {cart.map((item, index) => (
+                  <li key={index} className="flex gap-4 rounded-2xl p-3 transition-colors hover:bg-paper sm:gap-5">
+                    <div className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl sm:h-24 sm:w-24 ${tints[index % tints.length]}`}>
+                      <img src={item.image} alt={item.name} className="h-full w-full object-contain p-1" />
                     </div>
-                    <div className="flex flex-1 items-end justify-between">
-                      <p className="text-[10px] text-gray-400">{t("qty")} {item.quantity}</p>
-                      <button 
-                        onClick={() => removeFromCart(item.id)}
-                        className="text-[10px] font-bold text-red-400 hover:text-red-300 transition"
-                      >
-                        {t("removeBtn")}
-                      </button>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <h3 className="text-[15px] font-semibold text-ink">{item.name}</h3>
+                        <p className="shrink-0 text-[15px] font-semibold tabular-nums text-ink">฿{item.price * item.quantity}</p>
+                      </div>
+                      <div className="mt-auto flex items-end justify-between pt-3">
+                        <p className="text-sm text-ink-soft">{t("qty")} <span className="tabular-nums text-ink">{item.quantity}</span></p>
+                        <button 
+                          onClick={() => removeFromCart(item.id)}
+                          className="cursor-pointer text-[13px] font-medium text-rose-ink underline decoration-rose-line underline-offset-4 transition-colors hover:decoration-rose-ink"
+                        >
+                          {t("removeBtn")}
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
-        <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
-          <h3 className="text-sm font-semibold text-white mb-4">{t("shipping.title")}</h3>
-          
-          <div className="space-y-1 mb-4">
-            <label className="flex items-center space-x-3 cursor-pointer">
-              <input 
-                type="radio" 
-                name="addressOption" 
-                value="profile"
-                checked={addressOption === "profile"}
-                onChange={() => setAddressOption("profile")}
-                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700"
-              />
-              <span className="text-xs text-gray-200">{t("shipping.profileAddress")}</span>
-            </label>
-
-            <label className="flex items-center space-x-3 cursor-pointer">
-              <input 
-                type="radio" 
-                name="addressOption" 
-                value="custom"
-                checked={addressOption === "custom"}
-                onChange={() => setAddressOption("custom")}
-                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700"
-              />
-              <span className="text-xs text-gray-200">{t("shipping.customAddress")}</span>
-            </label>
-          </div>
-
-          {addressOption === "custom" && (
-            <div className="mt-4 space-y-3 border-t border-gray-700 pt-4">
-              <div>
-                <label className="text-[11px] text-gray-400 block mb-1">{t("shipping.customName")}</label>
-                <input
-                  type="text"
-                  value={customName}
-                  onChange={(e) => setCustomName(e.target.value)}
-                  placeholder={t("shipping.placeholderName")}
-                  className="w-full rounded-md border border-gray-600 bg-gray-800 p-2 text-xs text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+          <aside className="rounded-[2rem] bg-butter p-6 sm:p-7 lg:sticky lg:top-24">
+            <h3 className="text-base font-semibold text-ink">{t("shipping.title")}</h3>
+            
+            <div className="mt-4 space-y-2">
+              <label className={optionClass}>
+                <input 
+                  type="radio" 
+                  name="addressOption" 
+                  value="profile"
+                  checked={addressOption === "profile"}
+                  onChange={() => setAddressOption("profile")}
+                  className="h-4 w-4 accent-ink"
                 />
-              </div>
+                <span>{t("shipping.profileAddress")}</span>
+              </label>
 
-              <div>
-                <label className="text-[11px] text-gray-400 block mb-1">{t("shipping.customPhone")}</label>
-                <input
-                  type="tel"
-                  value={customPhone}
-                  onChange={(e) => setCustomPhone(e.target.value)}
-                  placeholder={t("shipping.placeholderPhone")}
-                  className="w-full rounded-md border border-gray-600 bg-gray-800 p-2 text-xs text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+              <label className={optionClass}>
+                <input 
+                  type="radio" 
+                  name="addressOption" 
+                  value="custom"
+                  checked={addressOption === "custom"}
+                  onChange={() => setAddressOption("custom")}
+                  className="h-4 w-4 accent-ink"
                 />
-              </div>
-
-              <div>
-                <label className="text-[11px] text-gray-400 block mb-1">{t("shipping.customAddressField")}</label>
-                <textarea
-                  rows={3}
-                  value={customAddress}
-                  onChange={(e) => setCustomAddress(e.target.value)}
-                  placeholder={t("shipping.placeholderAddress")}
-                  className="w-full rounded-md border border-gray-600 bg-gray-800 p-2 text-xs text-white placeholder-gray-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none resize-none"
-                />
-              </div>
+                <span>{t("shipping.customAddress")}</span>
+              </label>
             </div>
-          )}
-        </div>
 
-        <div className="mt-6 rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-600">
-          <div className="flex justify-between items-center text-xs font-semibold text-white">
-            <p>{t("subtotal")}</p>
-            <p className="text-indigo-400">฿{subtotal.toLocaleString()}</p>
-          </div>
-          <button 
-            onClick={handleOpenPayment}
-            disabled={cart.length === 0}
-            className="mt-5 w-full rounded-md bg-indigo-500 py-2 text-xs font-bold text-white hover:bg-indigo-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {t("checkoutBtn")}
-          </button>
+            {addressOption === "custom" && (
+              <div className="mt-5 space-y-4">
+                <div>
+                  <label htmlFor="ship-name" className={labelClass}>{t("shipping.customName")}</label>
+                  <input
+                    id="ship-name"
+                    type="text"
+                    value={customName}
+                    onChange={(e) => setCustomName(e.target.value)}
+                    placeholder={t("shipping.placeholderName")}
+                    className={fieldClass}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ship-phone" className={labelClass}>{t("shipping.customPhone")}</label>
+                  <input
+                    id="ship-phone"
+                    type="tel"
+                    value={customPhone}
+                    onChange={(e) => setCustomPhone(e.target.value)}
+                    placeholder={t("shipping.placeholderPhone")}
+                    className={fieldClass}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="ship-address" className={labelClass}>{t("shipping.customAddressField")}</label>
+                  <textarea
+                    id="ship-address"
+                    rows={3}
+                    value={customAddress}
+                    onChange={(e) => setCustomAddress(e.target.value)}
+                    placeholder={t("shipping.placeholderAddress")}
+                    className={`${fieldClass} resize-none`}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6 flex items-baseline justify-between border-t border-ink/10 pt-5">
+              <p className="text-sm text-ink-soft">{t("subtotal")}</p>
+              <p className="font-display text-3xl font-medium tabular-nums text-ink">฿{subtotal.toLocaleString()}</p>
+            </div>
+
+            <button 
+              onClick={handleOpenPayment}
+              disabled={cart.length === 0}
+              className={`${primaryButtonClass} mt-5`}
+            >
+              {t("checkoutBtn")}
+            </button>
+          </aside>
         </div>
       </div>
 
       {showQRModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/80 backdrop-blur-sm px-4">
-          <div className="px-6 bg-gray-800 p-5 rounded-lg text-white text-sm transition max-w-[320px] w-full border border-gray-600 hover:border-gray-400">
-            
-            <div className="text-center">
-              <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">{t("modal.title")}</h2>
-              <p className="text-[11px] text-gray-400 mt-1">{t("modal.subtitle")}</p>
+        <div className={overlayClass}>
+          <div role="dialog" aria-modal="true" className="max-h-[92vh] w-full max-w-sm overflow-y-auto rounded-[2rem] bg-surface p-3 pb-6 text-ink shadow-[0_24px_60px_-24px_rgba(31,42,39,0.5)]">
+            <div className="-mx-3 -mt-3 rounded-3xl bg-sky px-5 pb-6 pt-7 text-center">
+              <h2 className="font-display text-3xl font-medium tracking-tight">{t("modal.title")}</h2>
+              <p className="mt-1 text-sm text-ink-soft">{t("modal.subtitle")}</p>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-5 px-4">
               {error && (
-                <div className="mb-3 rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20">
+                <div className={`${errorBoxClass} mb-4`}>
                   ⚠️ {error}
                 </div>
               )}
 
               {success && (
-                <div className="mb-3 rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20">
+                <div className={`${successBoxClass} mb-4`}>
                   ✅ {success}
                 </div>
               )}
 
-              <div className="mx-auto flex flex-col items-center justify-center bg-white pt-4 pb-2 rounded-lg shadow-inner mb-4 w-full max-w-[220px]">
-                <div className="relative bg-white rounded-lg flex items-center justify-center overflow-hidden w-[180px] h-[180px] p-0 border border-gray-200 shadow-sm mx-auto">
+              <div className="mx-auto mb-6 w-full max-w-[232px] rounded-3xl border border-rule bg-white p-4">
+                <div className="mx-auto flex h-[200px] w-[200px] items-center justify-center">
                   {qrValue && (
-                    <div className="absolute inset-0 flex items-center justify-center scale-1000 transform">
-                      <QRCodeSVG 
-                        value={qrValue} 
-                        size={180} 
-                        level="H" 
-                        marginSize={0} 
-                      />
-                    </div>
+                    <QRCodeSVG 
+                      value={qrValue} 
+                      size={200} 
+                      level="H" 
+                      marginSize={0} 
+                    />
                   )}
                 </div>
-                <div className="text-center text-gray-900 border-t border-gray-100 pt-2 w-full">
-                  <span className="text-xl font-extrabold text-indigo-600">฿{subtotal.toLocaleString()}</span>
+                <div className="mt-3 border-t border-rule pt-3 text-center">
+                  <span className="font-display text-2xl font-medium tabular-nums text-ink">฿{subtotal.toLocaleString()}</span>
                 </div>
               </div>
 
-              <div className="space-y-2 mb-4">
+              <div className="space-y-3">
                 <div>
-                  <label className="text-sm text-gray-300 block tracking-tight mb-1.5">{t("modal.slipLabel")}</label>
+                  <label htmlFor="slip-file" className={labelClass}>{t("modal.slipLabel")}</label>
                   <input
+                    id="slip-file"
                     type="file"
                     accept="image/*"
                     required
                     onChange={handleFileChange}
                     disabled={isSending}
-                    className="w-full text-xs text-gray-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-700 file:text-white hover:file:bg-gray-600 cursor-pointer disabled:opacity-50"
+                    className="w-full cursor-pointer rounded-2xl border border-dashed border-ink/20 bg-paper p-2 text-sm text-ink-soft file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-3.5 file:py-1.5 file:text-[13px] file:font-semibold file:text-white hover:file:bg-loom disabled:opacity-50"
                   />
                 </div>
 
                 {previewUrl && (
-                  <div className="mt-2 flex justify-center border border-gray-600 rounded-lg bg-gray-900/50 p-1.5 max-h-28 overflow-hidden">
-                    <img src={previewUrl} alt="Slip Preview" className="h-full object-contain rounded" />
+                  <div className="flex max-h-32 justify-center overflow-hidden rounded-2xl bg-paper p-2">
+                    <img src={previewUrl} alt="Slip Preview" className="h-full rounded object-contain" />
                   </div>
                 )}
               </div>
@@ -330,23 +335,21 @@ export default function CartPage() {
                 type="button"
                 onClick={handleConfirmPayment}
                 disabled={isSending || !slipFile}
-                className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-2
-                  ${isSending || !slipFile ? "opacity-50 cursor-not-allowed" : ""}`}
+                className={`${primaryButtonClass} mt-6`}
               >
                 {isSending ? t("modal.loadingBtn") : t("modal.confirmBtn")}
               </button>
 
-              <div className="text-center text-[10px] pt-3.5">
+              <div className="pt-4 text-center">
                 <button 
                   type="button"
                   onClick={() => setShowQRModal(false)}
                   disabled={isSending}
-                  className="text-gray-400 hover:text-white transition-colors focus:outline-none bg-transparent border-0 cursor-pointer"
+                  className="cursor-pointer text-[13px] text-ink-faint transition-colors hover:text-ink"
                 >
                   ← {t("modal.cancelBtn")}
                 </button>
               </div>
-
             </div>
           </div>
         </div>

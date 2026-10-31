@@ -5,8 +5,15 @@ import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import { useSession, signOut } from "next-auth/react"
 import EditProfileModal from "@/components/EditProfileModal"
-import LanguageSwitcher from "@/components/LanguageSwitcher" 
+import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { useTranslations } from "next-intl"
+
+const sectionLinks = [
+  { id: "product", key: "products.search", tint: "bg-paper hover:bg-rule" },
+  { id: "yarn", key: "products.yarn", tint: "bg-butter hover:bg-butter-deep" },
+  { id: "fabric", key: "products.fabric", tint: "bg-lavender hover:bg-lavender-deep" },
+  { id: "clothing", key: "products.clothing", tint: "bg-sky hover:bg-sky-deep" },
+] as const
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -17,7 +24,6 @@ export default function Navbar() {
   const t = useTranslations("Navbar")
   const dropdownRef = useRef<HTMLDivElement>(null)
 
-  // ปิด Dropdown อัตโนมัติเมื่อคลิกนอกพื้นที่
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -30,11 +36,11 @@ export default function Navbar() {
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     const element = document.getElementById(targetId)
-    
+
     if (element) {
-      e.preventDefault() 
-      
-      const offset = 60 
+      e.preventDefault()
+
+      const offset = 72
       const elementPosition = element.getBoundingClientRect().top
       const offsetPosition = elementPosition + window.scrollY - offset
 
@@ -43,282 +49,239 @@ export default function Navbar() {
         behavior: "smooth"
       })
 
-      setOpen(false) 
-      setMenuOpen(false) 
+      setOpen(false)
+      setMenuOpen(false)
     }
   }
 
-  if (status === "loading") return <div>{t("loading")}</div>
+  if (status === "loading") {
+    return (
+      <div className="fixed inset-x-3 top-3 z-50 mx-auto flex h-14 max-w-6xl items-center rounded-full bg-surface/80 px-6 text-sm text-ink-faint backdrop-blur-md sm:inset-x-4">
+        {t("loading")}
+      </div>
+    )
+  }
+
+  const navLink = "text-ink-soft transition-colors hover:text-ink"
+  const sideLink = "block rounded-2xl px-4 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-paper"
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full bg-gray-900 font-bold text-[10px] tracking-tight z-50 border-b border-gray-600">
-        <nav className="mx-auto max-w-7xl py-4 flex items-center justify-between">
-          <div className="flex-1 flex items-center gap-4 px-5">
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 rounded-full border border-ink/5 bg-surface/80 pl-5 pr-2 text-[13px] font-medium shadow-[0_10px_30px_-20px_rgba(31,42,39,0.45)] backdrop-blur-md">
+          <div className="flex min-w-0 flex-1 items-center gap-4">
             <Link href="/#about" className="shrink-0" onClick={(e) => scrollToSection(e, "about")}>
               <Image
                 src="/logo.png"
                 alt="logo"
-                width={30}
-                height={23}
-                className="invert"
+                width={28}
+                height={26}
+                className="opacity-90"
               />
             </Link>
-            
+
             {session && (
-              <span className="text-white text-[10px] truncate sm:max-w-none">
-                {t("hello")}, {session.user?.name}
+              <span className="truncate text-ink-faint">
+                {t("hello")}, <span className="text-ink">{session.user?.name}</span>
               </span>
             )}
           </div>
 
-          <div className="hidden sm:flex items-center gap-9 text-white">
-            <Link href="/#about" className="hover:text-gray-300 transition-colors" onClick={(e) => scrollToSection(e, "about")}>
+          <div className="hidden items-center gap-7 sm:flex">
+            <Link href="/#about" className={navLink} onClick={(e) => scrollToSection(e, "about")}>
               {t("menu.about")}
             </Link>
 
-            {/* Dropdown Desktop */}
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setOpen(!open)}
-                className={`flex items-center gap-1 hover:text-gray-300 transition-colors focus:outline-none bg-transparent border-0 cursor-pointer font-bold text-[10px] ${open ? 'text-indigo-400 hover:text-indigo-300' : ''}`}
+                aria-expanded={open}
+                className={`flex cursor-pointer items-center gap-1 transition-colors ${open ? "text-ink" : "text-ink-soft hover:text-ink"}`}
               >
                 {t("menu.product")}
-                <svg 
-                  className={`w-3 h-3 transition-transform duration-200 ${open ? 'rotate-180 text-indigo-400' : 'text-gray-400'}`} 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
+                <svg
+                  className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
                   stroke="currentColor"
+                  aria-hidden="true"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
 
               {open && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-52 bg-gray-800/95 backdrop-blur-md border border-gray-700 p-2 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 z-50 flex flex-col gap-0.5">
-                  
-                  <Link 
-                    href="/#product" 
-                    className="flex items-center px-4 py-2.5 rounded-xl hover:bg-gray-700/60 text-gray-200 hover:text-white font-medium transition-all duration-200"
-                    onClick={(e) => scrollToSection(e, "product")}
-                  >
-                    {t("products.search")}
-                  </Link>
-
-                  <Link 
-                    href="/#yarn" 
-                    className="flex items-center px-4 py-2.5 rounded-xl hover:bg-gray-700/60 text-gray-200 hover:text-white font-medium transition-all duration-200"
-                    onClick={(e) => scrollToSection(e, "yarn")}
-                  >
-                    {t("products.yarn")}
-                  </Link>
-
-                  <Link 
-                    href="/#fabric" 
-                    className="flex items-center px-4 py-2.5 rounded-xl hover:bg-gray-700/60 text-gray-200 hover:text-white font-medium transition-all duration-200"
-                    onClick={(e) => scrollToSection(e, "fabric")}
-                  >
-                    {t("products.fabric")}
-                  </Link>
-
-                  <Link 
-                    href="/#clothing" 
-                    className="flex items-center px-4 py-2.5 rounded-xl hover:bg-gray-700/60 text-gray-200 hover:text-white font-medium transition-all duration-200"
-                    onClick={(e) => scrollToSection(e, "clothing")}
-                  >
-                    {t("products.clothing")}
-                  </Link>
-
+                <div className="absolute left-1/2 top-full z-50 mt-5 grid w-60 -translate-x-1/2 gap-1 rounded-3xl border border-ink/5 bg-surface p-2 shadow-[0_16px_40px_-20px_rgba(31,42,39,0.45)]">
+                  {sectionLinks.map((item) => (
+                    <Link
+                      key={item.id}
+                      href={`/#${item.id}`}
+                      className={`rounded-2xl px-4 py-2.5 text-[13px] text-ink transition-colors ${item.tint}`}
+                      onClick={(e) => scrollToSection(e, item.id)}
+                    >
+                      {t(item.key)}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
 
-            <LanguageSwitcher />
-            
-            <Link href="/cart" className="hover:text-gray-300 transition-colors">
+            <Link href="/cart" className={navLink}>
               {t("menu.cart")}
             </Link>
 
-            <Link href="/history" className="hover:text-gray-300 transition-colors">
+            <Link href="/history" className={navLink}>
               {t("menu.history")}
             </Link>
+
+            <LanguageSwitcher />
           </div>
 
-          <div className="flex-1 flex justify-end text-white px-5 font-bold tracking-tight">
-            <div>
-              {session ? (
-                <div className="hidden sm:flex items-center gap-3">
-                  <button
-                    onClick={() => setIsEditOpen(true)}
-                    className="hover:text-gray-300 transition-colors bg-transparent border-0 cursor-pointer font-bold text-[10px]"
-                  >
-                    {t("auth.editProfile")}
-                  </button>
-                  <button 
-                    onClick={() => signOut()} 
-                    className="hover:text-gray-300 transition-colors bg-transparent border-0 cursor-pointer font-bold text-[10px]"
-                  >
-                    {t("auth.logOut")}
-                  </button>
-                </div>
-              ) : (
-                <Link href="/login" className="hidden sm:block hover:text-gray-300 transition-colors">
-                  {t("auth.logIn")}
-                </Link>
-              )}
-            </div>
+          <div className="flex flex-1 items-center justify-end gap-4">
+            {session ? (
+              <div className="hidden items-center gap-5 sm:flex">
+                <button
+                  onClick={() => setIsEditOpen(true)}
+                  className={`cursor-pointer ${navLink}`}
+                >
+                  {t("auth.editProfile")}
+                </button>
+                <button
+                  onClick={() => signOut()}
+                  className="cursor-pointer rounded-full bg-paper px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-white"
+                >
+                  {t("auth.logOut")}
+                </button>
+              </div>
+            ) : (
+              <Link href="/login" className="hidden rounded-full bg-ink px-4 py-2 text-white transition-colors hover:bg-loom sm:block">
+                {t("auth.logIn")}
+              </Link>
+            )}
 
             <button
               onClick={() => setMenuOpen(true)}
-              className="sm:hidden flex flex-col justify-center gap-1 bg-transparent border-0 cursor-pointer"
+              aria-label="Menu"
+              className="flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full bg-paper sm:hidden"
             >
-              <span className="block w-4 h-[1.5px] bg-white"></span>
-              <span className="block w-4 h-[1.5px] bg-white"></span>
-              <span className="block w-4 h-[1.5px] bg-white"></span>
+              <span className="block h-[1.5px] w-5 bg-ink"></span>
+              <span className="block h-[1.5px] w-5 bg-ink"></span>
+              <span className="block h-[1.5px] w-5 bg-ink"></span>
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile Sidebar Menu */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 flex">
           <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-xs"
+            className="absolute inset-0 bg-ink/30 backdrop-blur-[2px]"
             onClick={() => setMenuOpen(false)}
           />
 
-          <div className="relative ml-auto w-64 bg-gray-800 border-l border-gray-600 h-full pt-3 pl-1 pr-1 text-white shadow-2xl">
-            <button
-              onClick={() => setMenuOpen(false)}
-              className="absolute top-4 right-6 text-md bg-transparent border-0 text-white cursor-pointer"
-            >
-              ✕
-            </button>
+          <div className="relative m-3 ml-auto flex w-72 flex-col rounded-[2rem] bg-surface px-3 pb-5 pt-4 text-ink shadow-[0_20px_50px_-20px_rgba(31,42,39,0.5)]">
+            <div className="flex items-center justify-between pl-3">
+              <LanguageSwitcher />
+              <button
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-paper text-ink-soft hover:text-ink"
+              >
+                ✕
+              </button>
+            </div>
 
-            <div className="mt-12 border-t border-b border-gray-600 pt-6 pb-6 mb-6 space-y-2">
-              <div className="pl-5 py-2 flex">
-                <LanguageSwitcher />
-              </div>
-
+            <div className="mt-5 space-y-0.5 border-y border-rule py-3">
               <Link
                 href="/#about"
-                className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
+                className={sideLink}
                 onClick={(e) => scrollToSection(e, "about")}
               >
-                <p className="ml-6">{t("menu.about")}</p>
+                {t("menu.about")}
               </Link>
 
-              {/* ส่วนที่ปรับปรุงดีไซน์รายการสินค้าใน Mobile Sidebar */}
               <div>
                 <button
                   onClick={() => setMobileProductOpen(!mobileProductOpen)}
-                  className="w-full text-left block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition bg-transparent border-0 cursor-pointer"
+                  aria-expanded={mobileProductOpen}
+                  className={`${sideLink} flex w-full cursor-pointer items-center justify-between text-left`}
                 >
-                  <p className="ml-6 flex items-center justify-between pr-6">
-                    {t("menu.product_mobile")}
-                    <svg className={`w-3 h-3 transition-transform duration-200 ${mobileProductOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </p>
+                  {t("menu.product_mobile")}
+                  <svg className={`h-3.5 w-3.5 text-ink-faint transition-transform duration-200 ${mobileProductOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
 
                 {mobileProductOpen && (
-                  <div className="mt-1 space-y-0.5 text-[10px] text-gray-300 animate-in fade-in duration-200">
-                    <Link
-                      href="/#product"
-                      onClick={(e) => scrollToSection(e, "product")}
-                      className="block pl-10 py-2.5 rounded-lg hover:bg-gray-700/50 hover:text-white transition-all duration-200"
-                    >
-                      {t("products.search")}
-                    </Link>
-
-                    <Link
-                      href="/#yarn"
-                      onClick={(e) => scrollToSection(e, "yarn")}
-                      className="block pl-10 py-2.5 rounded-lg hover:bg-gray-700/50 hover:text-white transition-all duration-200"
-                    >
-                      {t("products.yarn")}
-                    </Link>
-
-                    <Link
-                      href="/#fabric"
-                      onClick={(e) => scrollToSection(e, "fabric")}
-                      className="block pl-10 py-2.5 rounded-lg hover:bg-gray-700/50 hover:text-white transition-all duration-200"
-                    >
-                      {t("products.fabric")}
-                    </Link>
-
-                    <Link
-                      href="/#clothing"
-                      onClick={(e) => scrollToSection(e, "clothing")}
-                      className="block pl-10 py-2.5 rounded-lg hover:bg-gray-700/50 hover:text-white transition-all duration-200"
-                    >
-                      {t("products.clothing")}
-                    </Link>
+                  <div className="mx-1 mb-2 mt-1 grid gap-1">
+                    {sectionLinks.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`/#${item.id}`}
+                        onClick={(e) => scrollToSection(e, item.id)}
+                        className={`block rounded-2xl px-4 py-2.5 text-sm text-ink ${item.tint}`}
+                      >
+                        {t(item.key)}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
-              
+
               <Link
                 href="/cart"
-                className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
+                className={sideLink}
                 onClick={() => setMenuOpen(false)}
               >
-                <p className="ml-6">{t("menu.cart")}</p>
+                {t("menu.cart")}
               </Link>
 
               <Link
                 href="/history"
-                className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition"
+                className={sideLink}
                 onClick={() => setMenuOpen(false)}
               >
-                <p className="ml-6">{t("menu.history")}</p>
+                {t("menu.history")}
               </Link>
             </div>
-            
-            <div className="mt-2">
+
+            <div className="mt-4 space-y-0.5">
               {session && (
-                <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
-                  <button
-                    onClick={() => {
-                      setMenuOpen(false)
-                      setIsEditOpen(true)
-                    }}
-                    className="ml-6 block text-left bg-transparent border-0 text-white cursor-pointer font-semibold text-xs"
-                  >
-                    {t("auth.editProfile")}
-                  </button>
-                </div>
+                <button
+                  onClick={() => {
+                    setMenuOpen(false)
+                    setIsEditOpen(true)
+                  }}
+                  className={`${sideLink} w-full cursor-pointer text-left`}
+                >
+                  {t("auth.editProfile")}
+                </button>
               )}
-            </div>
 
-            <div className="mt-2">
               {session ? (
-                <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
-                  <button 
-                    onClick={() => signOut()} 
-                    className="ml-6 block text-left bg-transparent border-0 text-white cursor-pointer font-semibold text-xs"
-                  >
-                    {t("auth.logOut")}
-                  </button>
-                </div>
+                <button
+                  onClick={() => signOut()}
+                  className={`${sideLink} w-full cursor-pointer text-left text-ink-soft`}
+                >
+                  {t("auth.logOut")}
+                </button>
               ) : (
-                <div className="block text-xs font-semibold text-white py-2 rounded-lg hover:bg-gray-700 transition">
-                  <Link href="/login" className="ml-6">
-                    {t("auth.logIn")}
-                  </Link>
-                </div>
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-2 block rounded-full bg-ink px-4 py-3 text-center text-[15px] font-medium text-white transition-colors hover:bg-loom"
+                >
+                  {t("auth.logIn")}
+                </Link>
               )}
             </div>
-
           </div>
         </div>
       )}
 
-      <EditProfileModal 
-        isOpen={isEditOpen} 
-        onClose={() => setIsEditOpen(false)} 
+      <EditProfileModal
+        isOpen={isEditOpen}
+        onClose={() => setIsEditOpen(false)}
       />
     </>
   )

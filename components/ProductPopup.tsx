@@ -17,9 +17,11 @@ type Product = {
 
 export default function ProductPopup({
   product,
+  tint = "bg-sage",
   onClose,
 }: {
   product: Product
+  tint?: string
   onClose: () => void
 }) {
   const [qty, setQty] = useState(1)
@@ -46,116 +48,118 @@ export default function ProductPopup({
   }
 
   return (
-      <div className="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-10">
-      
-      <div className="bg-gray-800 rounded-lg w-full md:max-w-2xl p-6 sm:p-8 relative border border-gray-600 hover:border-gray-400 text-white text-sm transition-all duration-200 shadow-xl">
-        
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/35 backdrop-blur-sm sm:items-center sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        className="relative grid max-h-[92vh] w-full overflow-y-auto rounded-t-[2rem] bg-surface p-2.5 text-ink shadow-[0_24px_60px_-24px_rgba(31,42,39,0.5)] sm:max-w-3xl sm:grid-cols-2 sm:rounded-[2rem]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button 
           onClick={onClose} 
-          className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors text-md focus:outline-none"
+          aria-label="Close"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-paper text-ink-soft transition-colors hover:bg-ink hover:text-white"
         >
           ✕
         </button>
 
-        <div className="gap-6 grid sm:grid-cols-2">
-          <div className="flex items-center justify-center">
-            <img 
-              src={selectedSubProduct?.image || product.image} 
-              className="w-full h-48 sm:h-72 object-cover rounded-lg border border-gray-700 shadow-inner" 
-              alt={product.name}
-            />
-          </div>
+        <div className={`flex items-center justify-center rounded-3xl ${tint}`}>
+          <img 
+            key={selectedSubProduct?.image || product.image}
+            src={selectedSubProduct?.image || product.image} 
+            className="tile-in h-56 w-full object-contain p-4 sm:h-full sm:min-h-[24rem]" 
+            alt={product.name}
+          />
+        </div>
 
-          <div className="flex flex-col justify-between">
-            <div>
-              <p className="text-[11px] text-gray-400 tracking-tight mb-1">
-                {product.description}
+        <div className="flex flex-col p-5 sm:p-7">
+          <p className="text-sm text-ink-soft">
+            {product.description}
+          </p>
+          
+          <h2 className="mt-1 pr-10 font-display text-4xl font-medium leading-tight tracking-tight">
+            {product.name}
+          </h2>
+
+          {product.products && product.products.length > 0 && (
+            <div className="mt-7">
+              <p className="mb-2.5 text-sm font-medium text-ink">
+                Select Product
               </p>
-              
-              <h2 className="text-2xl font-semibold tracking-tight text-white mb-4">
-                {product.name}
-              </h2>
+              <div className="flex flex-wrap gap-2">
+                {product.products.map((item) => {
+                  const isSelected = selectedSubProduct?.name === item.name
+                  return (
+                    <button
+                      key={item.name}
+                      onClick={() => setSelectedSubProduct(item)}
+                      aria-pressed={isSelected}
+                      className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                        isSelected
+                          ? "bg-ink font-medium text-white"
+                          : "bg-paper text-ink-soft hover:text-ink"
+                      }`}
+                    >
+                      {item.name}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
-              {product.products && product.products.length > 0 && (
-                <div className="mt-3">
-                  <label className="text-sm text-gray-300 block tracking-tight mb-2">
-                    Select Product
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {product.products.map((item) => {
-                      const isSelected = selectedSubProduct?.name === item.name
-                      return (
-                        <button
-                          key={item.name}
-                          onClick={() => setSelectedSubProduct(item)}
-                          className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all duration-200 focus:outline-none ${
-                            isSelected
-                              ? "bg-indigo-500 border-indigo-500 text-white shadow-sm"
-                              : "bg-gray-700 border-gray-600 text-gray-300 hover:border-gray-400 hover:text-white"
-                          }`}
-                        >
-                          {item.name}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
+          <div className="mt-auto pt-8">
+            <div className="flex items-baseline justify-between rounded-2xl bg-paper px-4 py-3">
+              <span className="text-sm text-ink-soft">Total Price</span>
+              <p className="font-display text-3xl font-medium tabular-nums">
+                ฿{(selectedSubProduct?.price ?? product.price) * qty}
+              </p>
             </div>
 
-            <div className="mt-6 space-y-4">
-              <div className="flex items-baseline justify-between border-t border-gray-700/50 pt-3">
-                <span className="text-xs text-gray-400">Total Price</span>
-                <p className="text-xl font-semibold text-indigo-400">
-                  ฿{(selectedSubProduct?.price ?? product.price) * qty}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                
-                <div className="flex items-center border border-gray-600 bg-gray-700 rounded-lg overflow-hidden h-10 transition-colors duration-200 hover:border-gray-400">
-                  <button 
-                    type="button"
-                    onClick={() => setQty(Math.max(0, qty - 1))} 
-                    className="px-3 h-full hover:bg-gray-600 text-gray-300 hover:text-white transition-colors font-semibold"
-                  >
-                    -
-                  </button>
-                  <span className="w-8 text-center font-semibold text-sm select-none">
-                    {qty}
-                  </span>
-                  <button 
-                    type="button"
-                    onClick={() => setQty(qty + 1)} 
-                    className="px-3 h-full hover:bg-gray-600 text-gray-300 hover:text-white transition-colors font-semibold"
-                  >
-                    +
-                  </button>
-                </div>
-
-                <button 
-                  onClick={handleConfirmAdd} 
-                  disabled={qty === 0} 
-                  className={`flex-1 h-10 rounded-lg bg-indigo-500 px-4 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:bg-gray-700 disabled:text-gray-400 disabled:cursor-not-allowed disabled:opacity-50`}
-                >
-                  Add to cart
-                </button>
-              </div>
-
-              <div className="text-center text-[10px] pt-1">
+            <div className="mt-3 flex items-center gap-2.5">
+              <div className="flex h-12 items-center rounded-full bg-paper">
                 <button 
                   type="button"
-                  onClick={onClose}
-                  className="text-gray-400 hover:text-white transition-colors focus:outline-none bg-transparent border-0 cursor-pointer"
+                  onClick={() => setQty(Math.max(0, qty - 1))} 
+                  className="h-full cursor-pointer rounded-l-full px-4 text-ink-soft transition-colors hover:text-ink"
                 >
-                  ← Cancel & Go Back
+                  -
+                </button>
+                <span className="w-8 select-none text-center text-sm font-semibold tabular-nums">
+                  {qty}
+                </span>
+                <button 
+                  type="button"
+                  onClick={() => setQty(qty + 1)} 
+                  className="h-full cursor-pointer rounded-r-full px-4 text-ink-soft transition-colors hover:text-ink"
+                >
+                  +
                 </button>
               </div>
 
+              <button 
+                onClick={handleConfirmAdd} 
+                disabled={qty === 0} 
+                className="h-12 flex-1 cursor-pointer rounded-full bg-ink px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-loom active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Add to cart
+              </button>
+            </div>
+
+            <div className="pt-4 text-center">
+              <button 
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer text-[13px] text-ink-faint transition-colors hover:text-ink"
+              >
+                ← Cancel & Go Back
+              </button>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   )

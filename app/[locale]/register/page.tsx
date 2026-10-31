@@ -2,6 +2,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { fieldClass, labelClass, primaryButtonClass, errorBoxClass, successBoxClass } from "@/components/ui"
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -61,75 +62,77 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mt-20 mb-10 flex min-h-screen items-center justify-center bg-gray-900 px-4">
-      <div className="px-6 bg-gray-800 p-4 rounded-lg text-white text-sm transition max-w-[300px] w-full border border-gray-600 hover:border-gray-400">
-        
-        <div className="text-center">
-          <h2 className="mt-2 text-2xl sm:text-3xl text-center font-semibold tracking-tight text-white">{t("title")}</h2>
+    <div className="flex min-h-screen items-center justify-center px-3 pb-12 pt-24 sm:px-4">
+      <div className="tile-in grid w-full max-w-4xl rounded-[2rem] bg-surface p-2.5 md:grid-cols-[0.9fr_1.1fr]">
+        <div className="hidden items-center justify-center rounded-3xl bg-lavender md:flex">
+          <img src="/products/knitted_fabric.svg" alt="" aria-hidden="true" className="w-full max-w-sm object-contain p-8" />
         </div>
+      <div className="p-5 sm:p-9">
+        <h2 className="font-display text-4xl font-medium tracking-tight text-ink">{t("title")}</h2>
 
-        <form className="mt-2" onSubmit={handleSubmit}>
-          
+        <form className="mt-7" onSubmit={handleSubmit}>
           {error && (
-            <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400 border border-red-500/20 mb-3">
+            <div className={`${errorBoxClass} mb-5`}>
               {error}
             </div>
           )}
 
           {success && (
-            <div className="rounded-lg bg-green-500/10 p-3 text-sm text-green-400 border border-green-500/20 mb-3">
+            <div className={`${successBoxClass} mb-5`}>
               {success}
             </div>
           )}
 
-          <div className="space-y-2 mb-2">
+          <div className="space-y-4">
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.name.label")}</label>
+              <label htmlFor="reg-name" className={labelClass}>{t("fields.name.label")}</label>
               <input
+                id="reg-name"
                 type="text"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="name"
+                className={fieldClass}
                 placeholder={t("fields.name.placeholder")}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 disabled={isLoading}
               />
             </div>
-
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.email.label")}</label>
+              <label htmlFor="reg-email" className={labelClass}>{t("fields.email.label")}</label>
               <input
+                id="reg-email"
                 type="email"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="email"
+                className={fieldClass}
                 placeholder="Mirai@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
               />
             </div>
-
-            {/* ช่องกรอกเบอร์โทรศัพท์ (Required) */}
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.phone.label")}</label>
+              <label htmlFor="reg-phone" className={labelClass}>{t("fields.phone.label")}</label>
               <input
+                id="reg-phone"
                 type="tel"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="tel"
+                className={fieldClass}
                 placeholder="xxxxxxxxxx"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 disabled={isLoading}
               />
             </div>
-
-            {/* ช่องกรอกที่อยู่ (เปลี่ยนเป็น Required แล้ว) */}
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.address.label")}</label>
+              <label htmlFor="reg-address" className={labelClass}>{t("fields.address.label")}</label>
               <textarea
-                rows={2}
+                id="reg-address"
+                rows={3}
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400 resize-none"
+                className={`${fieldClass} resize-none`}
                 placeholder={t("fields.address.placeholder")}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
@@ -137,49 +140,53 @@ export default function RegisterPage() {
               />
             </div>
 
-            <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.password.label")}</label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+              <label htmlFor="reg-password" className={labelClass}>{t("fields.password.label")}</label>
               <input
+                id="reg-password"
                 type="password"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="new-password"
+                className={fieldClass}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isLoading}
               />
             </div>
-
             <div>
-              <label className="text-sm text-gray-300 block tracking-tight">{t("fields.confirmPassword.label")}</label>
+              <label htmlFor="reg-confirm" className={labelClass}>{t("fields.confirmPassword.label")}</label>
               <input
+                id="reg-confirm"
                 type="password"
                 required
-                className="w-full rounded-lg bg-gray-700 border border-gray-600 px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                autoComplete="new-password"
+                className={fieldClass}
                 placeholder="••••••••"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={isLoading}
               />
             </div>
+            </div>
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className={`w-full rounded-lg bg-indigo-500 px-3 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-6
-              ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
+            className={`${primaryButtonClass} mt-7`}
           >
             {isLoading ? t("loadingBtn") : t("submitBtn")}
           </button>
 
-          <div className="text-right text-[10px] pt-2 mb-4">
-            <a href="/login" className="text-gray-400 hover:text-white transition-colors">
+          <div className="mt-6 text-center text-sm">
+            <a href="/login" className="text-ink-soft transition-colors hover:text-ink">
               ← Back To Log In
             </a>
           </div>
         </form>
-
+      </div>
       </div>
     </div>
   )
