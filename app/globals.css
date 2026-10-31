@@ -42,7 +42,7 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -54,7 +54,7 @@ body {
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-latin), var(--font-heading-thai), ui-sans-serif, system-ui, sans-serif;
   }
 }
 

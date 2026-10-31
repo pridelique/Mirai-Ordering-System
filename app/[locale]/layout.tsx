@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar"
-import { Inter, Young_Serif, Mitr, IBM_Plex_Sans_Thai_Looped } from "next/font/google"
+import { Inter, Young_Serif, Mitr, Prompt } from "next/font/google"
 import type { ReactNode } from "react"
 import { SessionProvider } from "next-auth/react"
 import { CartProvider } from "@/app/context/CartContext"
@@ -13,7 +13,7 @@ const inter = Inter({
   variable: "--font-latin",
 })
 
-const plexThai = IBM_Plex_Sans_Thai_Looped({
+const plexThai = Prompt({
   subsets: ["thai"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-thai",
@@ -43,8 +43,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={`${inter.variable} ${plexThai.variable} ${youngSerif.variable} ${mitr.variable} font-sans bg-paper text-ink`}>
-        <SessionProvider>
+      <body className={`${inter.variable} ${plexThai.variable} ${youngSerif.variable} ${mitr.variable} font-sans bg-paper text-ink`} style={{ fontFamily: "var(--font-latin), var(--font-thai), sans-serif" }}>        <SessionProvider>
           <CartProvider>
             <NextIntlClientProvider messages={messages}>
               <Navbar />
