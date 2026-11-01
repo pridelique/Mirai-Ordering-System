@@ -2,7 +2,6 @@
 import { useSession } from "next-auth/react"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { supabase } from "@/app/lib/supabase" 
 import { useTranslations } from "next-intl"
 import { errorBoxClass, ghostButtonClass, tints } from "@/components/ui"
 
@@ -32,19 +31,9 @@ export default function HistoryPage() {
       setIsLoading(true)
       setError("")
       
-      const { data, error: supabaseError } = await supabase
-        .from("cart")
-        .select("*")
-        .eq("user_email", email)
-        .in("status", ["completed", "confirmed", "shipped"]) 
-        .order("id", { ascending: false })
-
-      if (supabaseError) throw supabaseError
-      
-      if (data) {
-        console.log("Supabase Raw Data:", data)
-        setOrders(data)
-      }
+      const res = await fetch("/api/orders")
+      if (!res.ok) throw new Error("Failed to load orders")
+      setOrders(await res.json())
 
     } catch (err: any) {
       console.error("Fetch History Error:", err)

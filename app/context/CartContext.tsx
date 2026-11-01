@@ -1,7 +1,6 @@
 "use client"
 import { createContext, useContext, useState, ReactNode, useEffect } from "react"
 import { useSession } from "next-auth/react"
-import { supabase } from "@/app/lib/supabase" 
 
 interface CartItem {
   id: string;
@@ -29,24 +28,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const fetchCart = async () => {
     if (!session?.user?.email) return
     try {
-      const { data, error } = await supabase
-        .from("cart")
-        .select("*")
-        .eq("user_email", session.user.email)
-        .eq("status", "pending")
-
-      if (error) throw error
-
-      if (data) {
-        const formattedItems = data.map((row: any) => ({
+      const res = await fetch("/api/cart")
+      if (!res.ok) throw new Error("Failed to load cart")
+      const data = await res.json()
+      setCart(
+        data.map((row: any) => ({
           id: row.id.toString(),
           name: row.item_name,
           price: Number(row.price),
           image: row.image,
           quantity: Number(row.quantity)
         }))
-        setCart(formattedItems)
-      }
+      )
     } catch (err) {
       console.error("Fetch Cart Error:", err)
     }
@@ -74,43 +67,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
 
     try {
-      const { data: cartItems, error } = await supabase
-        .from("cart")
-        .select("*")
-        .eq("user_email", session.user.email)
-        .eq("item_name", item.name)
-        .eq("status", "pending")
-
-      if (error) throw error
-      const existingData = cartItems && cartItems.length > 0 ? cartItems[0] : null
-
-      if (existingData) {
-        // ถ้ามีอยู่แล้ว ให้ทำการอัปเดตบวกจำนวนเพิ่มเข้าไป
-        const { error: updateError } = await supabase
-          .from("cart")
-          .update({ quantity: existingData.quantity + qty })
-          .eq("id", existingData.id)
-        
-        if (updateError) throw updateError
-      } else {
-        const { error: insertError } = await supabase.from("cart").insert([
-          {
-            user_email: session.user.email,
-            item_name: item.name,
-            price: item.price,
-            quantity: qty,
-            image: item.image,
-            status: "pending"
-          }
-        ])
-
-        if (insertError) throw insertError
-      }
-      
-
-      fetchCart()
+      const res = await fetch("/api/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: item.name, price: item.price, image: item.image, qty }),
+      })
+      if (!res.ok) throw new Error("Failed to add item")
     } catch (error) {
       console.error("Add to Cart Error detail:", error)
+    } finally {
+      fetchCart()
     }
   }
 
@@ -118,34 +84,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCart((prev) => prev.filter((item) => item.id !== id))
 
     try {
-      const { error } = await supabase
-        .from("cart")
-        .update({ status: "canceled" })
-        .eq("id", id)
-
-      if (error) throw error
+      const res = await fetch("/api/cart", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      })
+      if (!res.ok) throw new Error("Failed to remove item")
     } catch (error) {
       console.error("Remove Error:", error)
+      fetchCart()
     }
   }
 
   const checkout = async () => {
-    if (!session?.user?.email || cart.length === 0) return
-
-    try {
-      const { error } = await supabase
-        .from("cart")
-        .update({ status: "completed" })
-        .eq("user_email", session.user.email)
-        .eq("status", "pending")
-
-      if (error) throw error
-      
-      setCart([]) 
-    } catch (error) {
-      console.error("Checkout Error:", error)
-      throw error
-    }
+    setCart([])
   }
 
   const clearCart = () => setCart([])

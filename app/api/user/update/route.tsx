@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { supabase } from "@/app/lib/supabase"
+import { supabaseAdmin } from "@/app/lib/supabase-server"
 import { auth } from "@/auth" 
 import bcrypt from "bcryptjs"
 
@@ -30,7 +30,7 @@ export async function PUT(request: Request) {
       updateData.password = hashedPassword
     }
 
-    const { error } = await supabase
+    const { error } = await supabaseAdmin
       .from("users")
       .update(updateData)
       .eq("email", userEmail)

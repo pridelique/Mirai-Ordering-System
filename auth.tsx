@@ -1,6 +1,6 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
-import { supabase } from "@/app/lib/supabase"
+import { supabaseAdmin } from "@/app/lib/supabase-server"
 import bcrypt from "bcryptjs"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -24,7 +24,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             return null;
           }
 
-          const { data: user, error } = await supabase
+          const { data: user, error } = await supabaseAdmin
             .from("users")
             .select("*")
             .eq("email", email)

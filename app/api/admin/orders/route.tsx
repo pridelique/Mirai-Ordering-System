@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { supabase } from "@/app/lib/supabase"
+import { supabaseAdmin } from "@/app/lib/supabase-server"
 import { auth } from "@/auth"
 
 const STATUSES = ["completed", "confirmed", "shipped"]
@@ -14,7 +14,7 @@ export async function GET() {
     return NextResponse.json({ message: "Forbidden" }, { status: 403 })
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseAdmin
     .from("cart")
     .select("*")
     .in("status", STATUSES)
@@ -39,7 +39,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ message: "Invalid order or status" }, { status: 400 })
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseAdmin
     .from("cart")
     .update({ status })
     .eq("id", id)

@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { NextResponse } from "next/server";
-import { supabase } from "@/app/lib/supabase"; 
+import { supabaseAdmin } from "@/app/lib/supabase-server";
 import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Please enter all information" }, { status: 400 });
     }
 
-    const { data: existingUser, error: checkError } = await supabase
+    const { data: existingUser, error: checkError } = await supabaseAdmin
       .from("users")
       .select("email")
       .eq("email", email)
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password.toString(), salt);
 
-    const { error: insertError } = await supabase
+    const { error: insertError } = await supabaseAdmin
       .from("users")
       .insert([
         {

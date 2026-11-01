@@ -5,7 +5,6 @@ import { useState, useEffect, ChangeEvent } from "react"
 import { QRCodeSVG } from "qrcode.react" 
 import { generatePromptPayPayload } from "@/app/lib/promptpay" 
 import { useRouter } from "next/navigation"
-import { supabase } from "@/app/lib/supabase" 
 import { useTranslations } from "next-intl"
 import { fieldClass, labelClass, primaryButtonClass, errorBoxClass, successBoxClass, panelClass, overlayClass, tints } from "@/components/ui"
 
@@ -75,62 +74,27 @@ export default function CartPage() {
     setError("")
     setSuccess("")
     try {
-      let finalName = ""
-      let finalPhone = ""
-      let finalAddress = ""
+      const formData = new FormData()
+      formData.append("slip", slipFile)
+      formData.append("addressOption", addressOption)
+      formData.append("name", customName)
+      formData.append("phone", customPhone)
+      formData.append("address", customAddress)
 
-      if (addressOption === "profile") {
-        const { data: userData, error: userError } = await supabase
-          .from("users")
-          .select("name, phone, address")
-          .eq("email", session.user.email)
-          .single()
+      const res = await fetch("/api/payment", { method: "POST", body: formData })
+      const data = await res.json().catch(() => ({}))
 
-        if (userError || !userData?.address || !userData?.name || !userData?.phone) {
-          throw new Error(t("errors.incompleteProfile"))
-        }
-        finalName = userData.name
-        finalPhone = userData.phone
-        finalAddress = userData.address
-      } else {
-        finalName = customName
-        finalPhone = customPhone
-        finalAddress = customAddress
+      if (!res.ok) {
+        const code = ["noSlip", "incompleteProfile"].includes(data.code) ? data.code : "default"
+        throw new Error(t(`errors.${code}`))
       }
 
-      const fileExt = slipFile.name.split('.').pop()
-      const fileName = `${session.user.email}_${Date.now()}.${fileExt}`
-
-      const { error: uploadError } = await supabase.storage
-        .from('slips')
-        .upload(fileName, slipFile)
-
-      if (uploadError) throw uploadError
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('slips')
-        .getPublicUrl(fileName)
-
-      const { error: updateError } = await supabase
-        .from("cart")
-        .update({ 
-          status: "completed",
-          slip_url: publicUrl,
-          name: finalName,
-          phone: finalPhone,
-          shipping_address: finalAddress 
-        })
-        .eq("user_email", session.user.email)
-        .eq("status", "pending")
-
-      if (updateError) throw updateError
-
       setSuccess(t("successMessage"))
-      await checkout() 
-      
+      await checkout()
+
       setTimeout(() => {
         setShowQRModal(false)
-        router.push("/") 
+        router.push("/")
       }, 2000)
 
     } catch (err: any) {
