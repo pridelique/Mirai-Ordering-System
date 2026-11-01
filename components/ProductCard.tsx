@@ -18,6 +18,10 @@ export default function ProductCard({ product, tint, wide = false, onOpen }: {
   wide?: boolean
   onOpen: () => void
 }) {
+  const prices = (product.products ?? []).map((p) => p.price).filter((p) => p > 0)
+  const min = prices.length ? Math.min(...prices) : product.price
+  const max = prices.length ? Math.max(...prices) : product.price
+  const priceLabel = min === max ? `฿${min.toLocaleString()}` : `฿${min.toLocaleString()}–${max.toLocaleString()}`
   return (
     <article className="group flex flex-col rounded-3xl bg-surface p-2.5 sm:p-3">
       <button
@@ -33,7 +37,7 @@ export default function ProductCard({ product, tint, wide = false, onOpen }: {
           className="h-full w-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1"
         />
         <span className="absolute right-2 top-2 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold tabular-nums text-ink shadow-[0_2px_8px_-4px_rgba(31,42,39,0.3)]">
-          ฿{product.price}
+          {priceLabel}
         </span>
       </button>
 
