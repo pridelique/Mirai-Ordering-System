@@ -180,5 +180,43 @@
       "default": "An error occurred while updating your profile.",
       "tryLater": "An error occurred. Please try again later."
     }
+  },
+    "FAQ": {
+    "title": "คำถามที่พบบ่อย (FAQ)",
+    "subtitle": "Answers about ordering, payment, and delivery. Can't find what you need? Contact our admin.",
+    "items": [
+      {
+        "q": "Do I need an account to order?",
+        "a": "Yes. You need to log in before adding items to your cart. If you don't have an account, click Log In, then Register with your name, email, phone number, and shipping address."
+      },
+      {
+        "q": "How do I place an order?",
+        "a": "Click More Information on a product, choose the item and quantity, then click Add to cart. When you're done, open your cart to check your items and shipping address, then click Proceed to Checkout."
+      },
+      {
+        "q": "How can I pay?",
+        "a": "Pay with PromptPay by scanning the QR code shown at checkout. The amount is filled in for you. After transferring, upload your payment slip on the same screen to confirm your order."
+      },
+      {
+        "q": "What do the order statuses mean?",
+        "a": "Awaiting Slip Verification: we received your slip and are checking it.\nSlip Verified (Preparing to Ship): your payment is confirmed and we're preparing your order.\nShipped Successfully: your order is on its way.\nYou can see the status of every order under History."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "[Add delivery time and areas you ship to]"
+      },
+      {
+        "q": "Is there a minimum order?",
+        "a": "[Add minimum order quantity and bulk pricing terms]"
+      },
+      {
+        "q": "Can I order custom printed shirts?",
+        "a": "[Add how to order, e.g. how to send artwork and production time]"
+      },
+      {
+        "q": "How do I contact the admin?",
+        "a": "Email us at permkiat_e@hotmail.com [add phone or LINE if available]"
+      }
+    ]
   }
 }

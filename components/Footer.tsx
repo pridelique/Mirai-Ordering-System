@@ -49,7 +49,7 @@ export default function Footer() {
 
           <div className="space-y-2.5">
             <p className={heading}>Support</p>
-            <Link href="#" className={sub}>
+            <Link href="#faq" className={sub}>
               - FAQ
             </Link>
             <Link href="#" className={sub}>

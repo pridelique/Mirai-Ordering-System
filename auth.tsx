@@ -51,6 +51,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             email: user.email,
             phone: user.phone || "",
             address: user.address || "",
+            role: user.role || "user"
           };
 
         } catch (error) {
@@ -66,6 +67,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.name = user.name;
         token.phone = (user as any).phone;
         token.address = (user as any).address;
+        token.role = (user as any).role;
       }
       if (trigger === "update" && session?.user) {
         if (session.user.name !== undefined) token.name = session.user.name;
@@ -79,6 +81,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.name = token.name as string;
         (session.user as any).phone = token.phone as string;
         (session.user as any).address = token.address as string;
+        (session.user as any).role = token.role as string;
       }
       return session;
     }
