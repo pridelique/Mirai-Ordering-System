@@ -22,6 +22,7 @@ export default function Navbar() {
   const [isEditOpen, setIsEditOpen] = useState(false)
   const { data: session, status } = useSession()
   const t = useTranslations("Navbar")
+  const isAdmin = (session?.user as any)?.role === "admin"
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -133,6 +134,12 @@ export default function Navbar() {
             <Link href="/history" className={navLink}>
               {t("menu.history")}
             </Link>
+            
+            {isAdmin && (
+              <Link href="/admin" className="rounded-full bg-lavender px-3 py-1.5 text-ink transition-colors hover:bg-lavender-deep">
+                Admin
+              </Link>
+            )}
 
             <LanguageSwitcher />
           </div>
@@ -243,6 +250,16 @@ export default function Navbar() {
               >
                 {t("menu.history")}
               </Link>
+              
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="block rounded-2xl bg-lavender px-4 py-3 text-[15px] font-medium text-ink"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Admin
+                </Link>
+              )}
             </div>
 
             <div className="mt-4 space-y-0.5">
