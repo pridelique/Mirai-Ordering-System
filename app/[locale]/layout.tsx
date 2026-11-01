@@ -5,6 +5,7 @@ import { SessionProvider } from "next-auth/react"
 import { CartProvider } from "@/app/context/CartContext"
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
+import ChatWidget from "@/components/ChatWidget"
 
 import "../globals.css"
 
@@ -50,6 +51,7 @@ export default async function RootLayout({
               <main>
                 {children}
               </main>
+              <ChatWidget />
             </NextIntlClientProvider>
           </CartProvider>
         </SessionProvider>

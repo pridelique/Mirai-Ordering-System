@@ -218,5 +218,17 @@
         "a": "Email us at permkiat_e@hotmail.com [add phone or LINE if available]"
       }
     ]
+  },
+    "Chat": {
+    "button": "Chat with us",
+    "title": "Chat with admin",
+    "subtitle": "Ask about products, orders, or delivery.",
+    "empty": "No messages yet",
+    "placeholder": "Type a message...",
+    "send": "Send",
+    "close": "Close",
+    "admin": "Admin",
+    "loginRequired": "Log in to chat with our admin.",
+    "error": "Message not sent. Try again."
   }
 }

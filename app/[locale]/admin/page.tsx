@@ -2,6 +2,7 @@
 import { useSession } from "next-auth/react"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslations } from "next-intl"
+import Link from "next/link"
 import { errorBoxClass, tints } from "@/components/ui"
 
 type Order = {
@@ -123,10 +124,18 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen px-3 pb-16 pt-20 sm:px-4 sm:pt-24">
       <div className="mx-auto max-w-6xl">
-        <header className="tile-in rounded-[2rem] bg-lavender p-7 sm:p-10">
-          <p className="inline-flex rounded-full bg-surface/70 px-3 py-1 text-[13px] font-medium text-ink-soft">Admin</p>
-          <h1 className="mt-5 font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">Orders</h1>
-          <p className="mt-3 text-sm text-ink-soft">{session?.user?.email}</p>
+        <header className="tile-in flex flex-col gap-5 rounded-[2rem] bg-lavender p-7 sm:flex-row sm:items-end sm:justify-between sm:p-10">
+          <div>
+            <p className="inline-flex rounded-full bg-surface/70 px-3 py-1 text-[13px] font-medium text-ink-soft">Admin</p>
+            <h1 className="mt-5 font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">Orders</h1>
+            <p className="mt-3 text-sm text-ink-soft">{session?.user?.email}</p>
+          </div>
+          <nav className="flex gap-2">
+            <span className="rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-white">Orders</span>
+            <Link href="/admin/chat" className="rounded-full bg-surface/70 px-4 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:text-ink">
+              Chat
+            </Link>
+          </nav>
         </header>
 
         <section className="mt-3 rounded-[2rem] bg-surface p-3 sm:p-4">
