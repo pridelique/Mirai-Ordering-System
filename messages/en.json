@@ -203,19 +203,15 @@
       },
       {
         "q": "How long does delivery take?",
-        "a": "[Add delivery time and areas you ship to]"
-      },
-      {
-        "q": "Is there a minimum order?",
-        "a": "[Add minimum order quantity and bulk pricing terms]"
+        "a": "We ship nationwide. Once your slip is verified, we prepare and ship your order within 1–2 business days. Delivery takes about 2–5 business days depending on your area. You can track your order status under History."
       },
       {
         "q": "Can I order custom printed shirts?",
-        "a": "[Add how to order, e.g. how to send artwork and production time]"
+        "a": "Yes. Chat with our admin before ordering to share the quantity and details, then email your artwork (PDF, AI, or high-resolution PNG) to permkiat_e@hotmail.com. We'll send you a proof to approve before production. Once approved, order Submilation Clothing in the Clothing section. Production takes about 7–14 business days after approval."
       },
       {
         "q": "How do I contact the admin?",
-        "a": "Email us at permkiat_e@hotmail.com [add phone or LINE if available]"
+        "a": "Email us at permkiat_e@hotmail.com or start a chat with our admin."
       }
     ]
   },
