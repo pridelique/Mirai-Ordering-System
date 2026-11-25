@@ -11,6 +11,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Please enter all information" }, { status: 400 });
     }
 
+    if (String(password).length < 6) {
+      return NextResponse.json({ message: "Password must be at least 6 characters" }, { status: 400 });
+    }
+
     const { data: existingUser, error: checkError } = await supabaseAdmin
       .from("users")
       .select("email")

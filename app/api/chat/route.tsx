@@ -14,7 +14,13 @@ export async function GET(request: Request) {
   }
 
   const { searchParams } = new URL(request.url)
-  const after = Number(searchParams.get("after") || 0)
+  const rawAfter = searchParams.get("after")
+  const after = rawAfter === null ? 0 : Number(rawAfter)
+
+  if (!Number.isInteger(after) || after < 0) {
+    return NextResponse.json({ message: "Invalid parameter" }, { status: 400 })
+  }
+
   const markRead = searchParams.get("read") === "1"
 
   if (markRead) {

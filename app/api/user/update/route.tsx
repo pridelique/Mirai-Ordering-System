@@ -25,6 +25,9 @@ export async function PUT(request: Request) {
     }
 
     if (password && password.trim() !== "") {
+      if (String(password).length < 6) {
+        return NextResponse.json({ message: "Password must be at least 6 characters" }, { status: 400 })
+      }
       const salt = await bcrypt.genSalt(10)
       const hashedPassword = await bcrypt.hash(password.toString(), salt)
       updateData.password = hashedPassword

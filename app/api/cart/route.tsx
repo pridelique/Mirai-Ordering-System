@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { supabaseAdmin } from "@/app/lib/supabase-server"
 import { auth } from "@/auth"
+import { getPriceMap } from "@/app/lib/prices"
 
 async function getEmail() {
   const session = await auth()
@@ -33,11 +34,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Please log in first" }, { status: 401 })
   }
 
-  const { name, price, image, qty } = await request.json()
+  const { name, image, qty } = await request.json()
   const quantity = Number(qty)
 
   if (!name || !Number.isInteger(quantity) || quantity <= 0) {
     return NextResponse.json({ message: "Invalid item" }, { status: 400 })
+  }
+
+  const priceMap = await getPriceMap()
+  const price = priceMap[name]
+
+  if (typeof price !== "number") {
+    return NextResponse.json({ message: "Unknown item" }, { status: 400 })
   }
 
   const { data: rows, error: findError } = await supabaseAdmin
@@ -64,7 +72,7 @@ export async function POST(request: Request) {
         {
           user_email: email,
           item_name: name,
-          price: Number(price) || 0,
+          price,
           quantity,
           image,
           status: "pending",
