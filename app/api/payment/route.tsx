@@ -4,6 +4,27 @@ import { auth } from "@/auth"
 
 const MAX_SLIP_SIZE = 10 * 1024 * 1024
 
+const IMAGE_SIGNATURES: { ext: string; bytes: number[] }[] = [
+  { ext: "jpg", bytes: [0xff, 0xd8, 0xff] },
+  { ext: "png", bytes: [0x89, 0x50, 0x4e, 0x47] },
+  { ext: "gif", bytes: [0x47, 0x49, 0x46, 0x38] },
+  { ext: "webp", bytes: [0x52, 0x49, 0x46, 0x46] },
+]
+
+async function detectImageType(file: File): Promise<string | null> {
+  const buffer = Buffer.from(await file.arrayBuffer())
+  for (const sig of IMAGE_SIGNATURES) {
+    const match = buffer.length >= sig.bytes.length && sig.bytes.every((b, i) => buffer[i] === b)
+    if (!match) continue
+    if (sig.ext === "webp") {
+      if (buffer.length >= 12 && buffer.toString("ascii", 8, 12) === "WEBP") return "webp"
+      continue
+    }
+    return sig.ext
+  }
+  return null
+}
+
 export async function POST(request: Request) {
   const session = await auth()
   const email = session?.user?.email
@@ -20,6 +41,11 @@ export async function POST(request: Request) {
     }
     if (!slip.type.startsWith("image/") || slip.size > MAX_SLIP_SIZE) {
       return NextResponse.json({ code: "default", message: "Slip must be an image under 10 MB" }, { status: 400 })
+    }
+
+    const detectedExt = await detectImageType(slip)
+    if (!detectedExt) {
+      return NextResponse.json({ code: "default", message: "Slip must be a valid image" }, { status: 400 })
     }
 
     let finalName = ""
@@ -59,12 +85,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ code: "default", message: "Cart is empty" }, { status: 400 })
     }
 
-    const ext = slip.name.split(".").pop() || "jpg"
-    const fileName = `${email}_${Date.now()}.${ext}`
+    const fileName = `${email}_${Date.now()}.${detectedExt}`
 
     const { error: uploadError } = await supabaseAdmin.storage
       .from("slips")
-      .upload(fileName, slip, { contentType: slip.type })
+      .upload(fileName, slip, { contentType: detectedExt === "jpg" ? "image/jpeg" : `image/${detectedExt}` })
 
     if (uploadError) throw uploadError
 
